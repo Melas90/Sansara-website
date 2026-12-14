@@ -1,0 +1,42 @@
+<!-- @route /lab/tried-game/ -->
+<!-- @copy system -->
+<!doctype html>
+<html lang="en">
+<head>
+  <!-- @include _partials/head.html -->
+  <link rel="stylesheet" href="/assets/home.css">
+  <link rel="stylesheet" href="/assets/system.css">
+  <link rel="stylesheet" href="/assets/lab/system-imp.css">
+  <link rel="stylesheet" href="/assets/tried-game.css">
+  <script src="/assets/tried-game.js" defer></script>
+  <!-- Lab, 2026-12-10 (owner: "instead of they tap the things that they already tried, they need to grab things on a
+       table and draw it into the trash or into the money… like a game… and then send to us"; "they stay longer on the
+       landing page and it's interactive"; later: "an additional bucket, I didn't try", "not a score, it's just an
+       assessment", "could we put pixel here?", "make it a bit dynamic, that they move", "drag the items into the
+       boxes"). "What have you already tried?" as a game: fifteen cards drift slowly round a table; the visitor catches each and
+       drags it into one of four boxes (didn't work at all, worked a little bit, worked excellently, I never tried), or taps it and chooses; what usually happens shows after
+       each, with a figure where we have one; the cleared table is the start of the assessment, and "Send to us" opens
+       the form with it in the message. Words: lab/copy.md (section Game) and the System page's (section Tried).
+       Later (owner: "implement everything with the things that we have seen in Impeccable… each bucket a small colour
+       grading, because they are all brown now"): body.imp + lab/system-imp.css, the same fixes as /lab/system-impeccable/
+       (stress words upright, footer titles a step darker); each box has its own tone (tried-game.css). -->
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body class="c ph sy sy-en imp sy-one" data-lead-first data-lead-calendar="{{{ shared.lead.calendar_url }}}" data-lead-topic="The System" data-lead-submit="{{{ hero.lead_submit }}}">
+  <!-- @include _partials/header.html -->
+  <main id="main">
+    <section class="section band-dark tg" id="tried" aria-labelledby="tg-title">
+      <div class="container">
+        <!-- @include _partials/tried-game-play.html -->
+        <div class="sy-tried-close tg-close">
+          <p class="sy-tried-turn">{{ tried.turn }}</p>
+          <ul class="sy-tried-paths">{{#each tried.paths}}<li>{{#if @first}}{{else}}<span class="sy-tried-or hand" aria-hidden="true">{{ tried.or }}</span>{{/if}}<b>{{ title }}</b><span>{{ text }}</span></li>{{/each}}</ul>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- @include _partials/lead.html -->
+  <!-- @include _partials/book.html -->
+  <!-- @include _partials/footer.html -->
+</body>
+</html>

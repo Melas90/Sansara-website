@@ -6,7 +6,7 @@ how it was checked, and what is still open. Newest first. The deploy procedure i
 
 ## Next release (planned 2026-12-15)
 
-Nothing on `develop` yet. Still open from the backlog: privacy policy and legal notice, cookie consent for the Pixel
+Not for release yet: the draft page `/consulting/monthly/` (the monthly consultancy on the System design, 2026-11-30) is built into `dist/` but is unapproved, noindex and unlinked; leave it out of an upload, or approve it first (see `decisions.md`, 2026-11-30). Still open from the backlog: privacy policy and legal notice, cookie consent for the Pixel
 (now also for Calendly, which loads ahead of the tap on /client-loop/).
 
 ## 2026-11-03

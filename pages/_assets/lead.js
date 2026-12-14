@@ -44,7 +44,12 @@
   const submitLabel = form.querySelector('[type=submit] .btn-label');
   if (document.body.dataset.leadSubmit) submitLabel.textContent = document.body.dataset.leadSubmit;
   const noteToggle = form.querySelector('.lead-note-toggle');
+  // the note is open once its link was pressed, or when it already has words in it (2026-12-10: the "already tried" game
+  // in the lab writes the visitor's sorted table into it before the form opens)
+  let noteOpened = false;
+  const noteOpen = () => noteOpened || Boolean(form.elements.message?.value.trim());
   noteToggle?.addEventListener('click', () => {
+    noteOpened = true;
     const field = document.getElementById(noteToggle.getAttribute('aria-controls'));
     field.hidden = false;
     noteToggle.closest('.lead-note').hidden = true;
@@ -64,7 +69,8 @@
     stepTwo.forEach((el) => {
       if (n === 1) { el.hidden = true; return; }
       if (el === interestField) el.hidden = knownTopic;
-      else if (el.id === 'l-message-field') el.hidden = !noteToggle?.closest('.lead-note').hidden;
+      else if (el.id === 'l-message-field') el.hidden = !noteOpen();
+      else if (el.classList.contains('lead-note')) el.hidden = noteOpen();
       else el.hidden = false;
     });
   };
@@ -116,7 +122,9 @@
     hj(trigger?.dataset.source === 'scroll pop-up' ? 'Form: opened by scroll pop-up' : 'Form: opened by a button');
     dialog.showModal();
     document.documentElement.classList.add('lead-open');
-    form.querySelector('input:not([type=hidden])')?.focus();
+    // the first field a person fills in, never the bots' trap (bot-field, tabindex -1, which comes first in the form):
+    // focusing that sent whatever was typed as bot-field (since 27 Sep; found in the review of 14 Dec)
+    form.querySelector('input:not([type=hidden]):not([tabindex="-1"])')?.focus();
   };
 
   /* Book straight on Calendly (owner, 2026-10-29: "click the button and choose your time"): on a page whose <body> has
@@ -186,9 +194,11 @@
     if (document.readyState === 'complete') arm(); else addEventListener('load', arm, { once: true });
   }
   let bookOpener = null;
+  let bookDoor = 'link'; // the data-source of what opened the calendar, sent with a booking (below)
   let slowTimer = 0;
   const openCalendar = (trigger) => {
     bookOpener = trigger;
+    bookDoor = trigger?.dataset?.source || 'link';
     book.inert = false;
     book.showModal();
     document.documentElement.classList.add('lead-open');
@@ -206,6 +216,7 @@
   };
   if (book) {
     book.addEventListener('close', () => {
+      book.classList.remove('is-swap');
       document.documentElement.classList.remove('lead-open');
       if (book.classList.contains('is-warming')) book.inert = true;
       bookOpener?.focus?.();
@@ -213,7 +224,27 @@
     book.addEventListener('click', (e) => { if (e.target === book) book.close(); });
     book.querySelector('[data-book-close]')?.addEventListener('click', () => book.close());
   }
-  const open = (trigger) => (calendarUrl && book ? openCalendar(trigger) : openForm(trigger));
+  /* Form first (owner, 2026-12-10: "people still like some chit chat… leave us your data, or you can book your call here
+     directly. But first, the form"): on a page whose <body> also has data-lead-first, every button opens the form, and
+     "Or book your call here directly" under it ([data-book-open]) swaps the form for the booking pop-up. The calendar is
+     still built ahead of the tap, so it is ready when they choose it. */
+  const formFirst = document.body.hasAttribute('data-lead-first');
+  // one button can be the direct door on a form-first page (Miguel, 2026-12-14, the hero's "Book your free call": "Direct
+  // booking call"): [data-book-direct] opens the calendar, every other button keeps the form first
+  const open = (trigger) => (calendarUrl && book && (!formFirst || trigger?.hasAttribute('data-book-direct')) ? openCalendar(trigger) : openForm(trigger));
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-book-open]');
+    if (!t || !calendarUrl || !book) return; // no booking pop-up here: the link opens Calendly in a new tab
+    e.preventDefault();
+    hj('Form: chose to book directly');
+    const via = opener; // focus goes back to the page's own button when the calendar closes, not to the closed form
+    // the same pop-up changing what's inside, not a second one opening: no backdrop flash, no second entrance (Kowalski's
+    // review, 2026-12-10); only the inner panel fades in (site.css .is-swap)
+    book.classList.add('is-swap');
+    if (dialog.open) dialog.close();
+    openCalendar(t);
+    bookOpener = via || t;
+  });
   if (calendarUrl) {
     const booked = new Set();
     addEventListener('message', (e) => {
@@ -221,11 +252,15 @@
       const id = e.data.payload?.invitee?.uri || 'booking';
       if (booked.has(id)) return;
       booked.add(id);
+      // which door the booking came through (2026-12-14, to compare the hero's direct booking with the form's "book
+      // directly" link): the opening button's data-source, as content_category; content_name stays as the ads read it
+      const door = bookDoor;
       if (typeof window.fbq === 'function') {
-        window.fbq('track', 'Lead', { content_name: 'calendly booking' });
-        window.fbq('track', 'Schedule', { content_name: 'calendly booking' });
+        window.fbq('track', 'Lead', { content_name: 'calendly booking', content_category: door });
+        window.fbq('track', 'Schedule', { content_name: 'calendly booking', content_category: door });
       }
       hj('Calendly: booked');
+      hj(`Calendly: booked via ${door}`);
     });
     // "Questions first?" under the buttons: WhatsApp, reported as Contact like the other WhatsApp links
     document.addEventListener('click', (e) => {

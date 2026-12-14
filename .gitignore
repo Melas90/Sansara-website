@@ -3,3 +3,11 @@ node_modules/
 .env
 .DS_Store
 .lighthouseci/
+
+# Impeccable design skill (third-party, Apache 2.0), installed locally 2026-12-05; not part of the site
+.claude/skills/impeccable/
+.claude/agents/impeccable-*
+.impeccable/
+
+# Netlify CLI state (site link, local cache); not part of the site
+.netlify/

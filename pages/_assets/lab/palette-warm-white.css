@@ -1,0 +1,14 @@
+/*
+ * Lab, 2026-12-04 · Proposal B "Warm white": today's orange, on a paper that is warm white instead of yellow cream
+ * (the cream ground is half of the look generated pages share). Raw values allowed: a lab proposal, not tokens yet.
+ */
+:root {
+  --bg: #fffdfa;
+  --card: #faf6f0;
+  --sand: #f8f4ee;
+  --sand-2: #f2ece3;
+  --sand-3: #f8e5d3;
+  --peach: #fdeadb;
+  --on-dark-muted: rgba(255, 253, 250, 0.74);
+  --line-on-dark: rgba(255, 253, 250, 0.18);
+}

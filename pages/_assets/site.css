@@ -369,6 +369,12 @@ html:not(.js) .close-btn { display: none; }
 .lead-next-row { margin-top: 20px; }
 .lead-wa-direct { margin-top: 16px; font-size: var(--text-small); }
 .lead-wa-direct a { color: var(--orange-dk); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; min-height: var(--target); align-items: center; }
+/* the calendar as the second choice under the form (System pages, 2026-12-10): one plain underlined line in ink, above
+   the WhatsApp link, so it reads as a real option but not as a second button */
+.lead-or-book { margin-top: 18px; font-size: 15px; }
+.lead-or-book a { display: inline-flex; align-items: center; min-height: var(--target); font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.lead-or-book a:hover { color: var(--orange-dk); }
+.lead-or-book + .lead-wa-direct { margin-top: 0; }
 .lead-legal a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 /* On a phone the photo is a small portrait beside the title; from 760 px the full column is used instead */
 .lead-avatar { display: block; flex: none; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; }
@@ -404,6 +410,9 @@ html.motion .lead-dialog[open] { animation: lead-in var(--base) var(--ease); }
 html.motion .lead-dialog[open]::backdrop { animation: lead-fade var(--base) var(--ease); }
 @keyframes lead-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
 @keyframes lead-fade { from { opacity: 0; } }
+/* form → calendar (System pages, 2026-12-10): the frame and photo stay put, only the inner panel fades in */
+html.motion .lead-dialog.is-swap[open], html.motion .lead-dialog.is-swap[open]::backdrop { animation: none; }
+html.motion .lead-dialog.is-swap[open] .lead-inner { animation: lead-fade var(--fast) var(--ease); }
 html.lead-open { overflow: hidden; }
 /* without JavaScript the pop-up is a plain section at the end of the page */
 html:not(.js) .lead-dialog { display: block; position: static; margin: var(--section) auto; box-shadow: none; }

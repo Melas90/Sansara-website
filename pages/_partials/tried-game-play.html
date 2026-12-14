@@ -1,0 +1,69 @@
+<!--
+  "What have you already tried?" as a game (owner, 2026-12-10): the heading, the drifting table, the four boxes, the
+  reply line, the pop-up and the send bar. Used by /lab/tried-game/ and, where the copy has game.on, by the System
+  page's body (_partials/system-body.html), each inside its own <section class="tg">. Words: game.* (lab/copy.md for
+  now) and tried.title. Styles: lab/tried-game.css; script: lab/tried-game.js. The page brings both.
+-->
+        <div class="tg-head">
+          <p class="hand tg-note" aria-hidden="true">{{ game.note }}</p>
+          <h2 id="tg-title">{{ tried.title }}</h2>
+          <p class="tg-how">{{ game.how }} <span class="tg-tap">{{ game.tap }}</span></p>
+        </div>
+
+        <div class="tg-play" data-tg data-label-none="{{ game.none }}" data-label-little="{{ game.little }}" data-label-great="{{ game.great }}" data-label-never="{{ game.never }}"
+             data-reply-little="{{ game.little_reply }}" data-reply-great="{{ game.great_reply }}" data-reply-never="{{ game.never_reply }}">
+          <ul class="tg-table" aria-label="{{ game.table_label }}">
+            {{#each game.items}}<li class="tg-slip">
+              <button type="button" class="tg-card" aria-expanded="false">{{ title }}</button>
+              <span class="tg-reply" hidden>{{ reply }}</span>
+              {{#if fact}}<span class="tg-fact" hidden>{{ fact }}</span><span class="tg-source" hidden>{{ source }}</span>{{/if}}
+              <span class="tg-pick" hidden><button type="button" data-pick="none">{{ game.none }}</button><button type="button" data-pick="little">{{ game.little }}</button><button type="button" data-pick="great">{{ game.great }}</button><button type="button" data-pick="never">{{ game.never }}</button></span>
+            </li>{{/each}}
+          </ul>
+
+          <div class="tg-bins">
+            <div class="tg-bin tg-bin-none" data-drop="none">
+              <svg class="tg-ico" viewBox="0 0 64 64" aria-hidden="true"><g class="tg-lid"><path d="M13 19h38"/><path d="M26 19v-5h12v5"/></g><path d="M18 24l3 31h22l3-31"/><path d="M27 31v17M37 31v17"/></svg>
+              <span class="tg-bin-label hand">{{ game.none }}</span>
+              <span class="tg-count" aria-hidden="true">0</span>
+            </div>
+            <div class="tg-bin tg-bin-little" data-drop="little">
+              <svg class="tg-ico" viewBox="0 0 64 64" aria-hidden="true"><g class="tg-lid"><rect x="20" y="9" width="24" height="7" rx="2"/></g><path d="M23 16v5c-5 3-8 8-8 14v13a8 8 0 0 0 8 8h18a8 8 0 0 0 8-8V35c0-6-3-11-8-14v-5"/><circle cx="32" cy="48" r="4.5"/></svg>
+              <span class="tg-bin-label hand">{{ game.little }}</span>
+              <span class="tg-count" aria-hidden="true">0</span>
+            </div>
+            <div class="tg-bin tg-bin-great" data-drop="great">
+              <svg class="tg-ico" viewBox="0 0 64 64" aria-hidden="true"><g class="tg-rays"><path d="M54 6v7M50.5 9.5h7M10 14v6M7 17h6"/></g><g class="tg-lid"><path d="M25 13h14l-4 7h-6z"/></g><path d="M29 20c-10 5-16 13-16 22 0 8 6 14 19 14s19-6 19-14c0-9-6-17-16-22"/><path d="M36.5 35a5.5 5.5 0 1 0 0 9M27.5 38h7M27.5 41h7"/></svg>
+              <span class="tg-bin-label hand">{{ game.great }}</span>
+              <span class="tg-count" aria-hidden="true">0</span>
+            </div>
+            <div class="tg-bin tg-bin-never" data-drop="never">
+              <svg class="tg-ico" viewBox="0 0 64 64" aria-hidden="true"><g class="tg-rays"><path d="M32 3v6M13 10l4 4M51 10l-4 4M6 28h6M52 28h6"/></g><path d="M25 45c0-6-7-9-7-18a14 14 0 0 1 28 0c0 9-7 12-7 18z"/><path d="M25 51h14M27 57h10"/></svg>
+              <span class="tg-bin-label hand">{{ game.never }}</span>
+              <span class="tg-count" aria-hidden="true">0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tg-said" aria-live="polite"></div>
+
+        <!-- the cleared table pops up (owner: "share with us… share and send it to us"): what went where, then the form -->
+        <dialog class="tg-pop" aria-labelledby="tg-pop-title">
+          <button class="close-btn tg-pop-close" type="button" data-tg-close aria-label="{{ game.pop_close }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <p class="hand tg-pop-note" aria-hidden="true">{{ game.pop_note }}</p>
+          <h2 class="tg-pop-title" id="tg-pop-title">{{ game.pop_title }}</h2>
+          <div class="tg-done-cols"><div><p class="tg-done-label hand">{{ game.none }}</p><ul data-list="none"></ul></div><div><p class="tg-done-label hand">{{ game.little }}</p><ul data-list="little"></ul></div><div><p class="tg-done-label hand">{{ game.great }}</p><ul data-list="great"></ul></div><div><p class="tg-done-label hand">{{ game.never }}</p><ul data-list="never"></ul></div></div>
+          <p class="tg-pop-text">{{ game.pop_text }}</p>
+          <div class="tg-pop-actions">
+            <a class="btn btn-primary" href="#lead" data-lead-open data-tg-send data-topic="The System" data-source="tried game pop-up">{{ game.pop_send }}<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <button type="button" class="tg-again" data-tg-again>{{ game.again }}</button>
+          </div>
+        </dialog>
+
+        <div class="tg-bar" hidden>
+          <p class="tg-progress"><b data-sorted>0</b> / <span data-total></span> {{ game.sorted }}</p>
+          <a class="btn btn-light" href="#lead" data-lead-open data-tg-send data-topic="The System" data-source="tried game">{{ game.send }}<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+          <button type="button" class="tg-again" data-tg-again>{{ game.again }}</button>
+          <p class="tg-send-note">{{ game.send_note }}</p>
+        </div>
+
