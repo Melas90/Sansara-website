@@ -110,6 +110,7 @@
            funnel before. Before, the order was therapist, business coach, Alice. -->
       <figure class="sy-wa-phone" aria-label="{{{ quote.by }}}">
         {{#if quote.for}}<p class="sy-wa-for"><span class="sr-only">{{ works.label }}: </span>{{ quote.for }}</p>{{/if}}
+        {{#if quote.who}}<p class="sy-wa-about">{{ quote.who }}</p>{{/if}}
         <div class="fq-phone"><div class="fq-phone-in">
           <div class="fq-status" aria-hidden="true"><span>{{{ quote.time }}}</span><span class="fq-island"></span><span class="fq-sig"><i></i><i></i><i></i><i></i></span></div>
           <div class="sy-wa-head" aria-hidden="true"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="sy-wa-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></span><span class="sy-wa-who"><strong>{{ quote.by }}</strong><small>{{ quote.channel }}</small></span><svg class="sy-wa-ico" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M6.6 3.5l2.7 3.2-1.8 2.4a12 12 0 0 0 7.4 7.4l2.4-1.8 3.2 2.7-1.6 3a3 3 0 0 1-3.2 1.3A18 18 0 0 1 2.3 8.3 3 3 0 0 1 3.6 5.1z"/></svg></div>
@@ -122,6 +123,7 @@
            the frame of our subtitled edit where she recommends us. English only (copy section Quote 3). -->
       <figure class="sy-wa-phone" aria-label="{{{ quote_3.by }}}">
         {{#if quote_3.for}}<p class="sy-wa-for"><span class="sr-only">{{ works.label }}: </span>{{ quote_3.for }}</p>{{/if}}
+        {{#if quote_3.who}}<p class="sy-wa-about">{{ quote_3.who }}</p>{{/if}}
         <div class="fq-phone"><div class="fq-phone-in">
           <div class="fq-status" aria-hidden="true"><span>{{{ quote_3.time }}}</span><span class="fq-island"></span><span class="fq-sig"><i></i><i></i><i></i><i></i></span></div>
           <div class="sy-wa-head" aria-hidden="true"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="sy-wa-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></span><span class="sy-wa-who"><strong>{{ quote_3.by }}</strong><small>{{ quote_3.channel }}</small></span><svg class="sy-wa-ico" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M6.6 3.5l2.7 3.2-1.8 2.4a12 12 0 0 0 7.4 7.4l2.4-1.8 3.2 2.7-1.6 3a3 3 0 0 1-3.2 1.3A18 18 0 0 1 2.3 8.3 3 3 0 0 1 3.6 5.1z"/></svg></div>
@@ -141,6 +143,7 @@
       <!-- a second client: a business coach after the first call booked through the Loop (owner, 2026-10-22) -->
       <figure class="sy-wa-phone" aria-label="{{{ quote_2.by }}}">
         {{#if quote_2.for}}<p class="sy-wa-for"><span class="sr-only">{{ works.label }}: </span>{{ quote_2.for }}</p>{{/if}}
+        {{#if quote_2.who}}<p class="sy-wa-about">{{ quote_2.who }}</p>{{/if}}
         <div class="fq-phone"><div class="fq-phone-in">
           <div class="fq-status" aria-hidden="true"><span>{{{ quote_2.time }}}</span><span class="fq-island"></span><span class="fq-sig"><i></i><i></i><i></i><i></i></span></div>
           <div class="sy-wa-head" aria-hidden="true"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="sy-wa-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></span><span class="sy-wa-who"><strong>{{ quote_2.by }}</strong><small>{{ quote_2.channel }}</small></span><svg class="sy-wa-ico" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M6.6 3.5l2.7 3.2-1.8 2.4a12 12 0 0 0 7.4 7.4l2.4-1.8 3.2 2.7-1.6 3a3 3 0 0 1-3.2 1.3A18 18 0 0 1 2.3 8.3 3 3 0 0 1 3.6 5.1z"/></svg></div>
@@ -158,31 +161,14 @@
        this is and what it isn't, "please no AI slop"). The page's own pieces only: an "Honest answer" box like the
        objections further down, beside a WhatsApp phone in the shape of the consultancy page's "Real situations" (her
        message in green, our reply, what she leaves with). The phone is her use case of 2026-12-10. English only: the
-       Spanish copy has no Website section, so /es/sistema/ shows nothing here. Copy: system/copy.md, Website. -->
-  <section class="section sy-site" id="website" aria-labelledby="website-title">
-    <div class="container sy-site-grid">
-      <article class="sy-obj sy-site-obj reveal">
-        <p class="hand sy-sticker">{{ why.honest }}</p>
-        <h2 id="website-title">{{ website.title }}</h2>
-        <p>{{ website.answer }}</p>
-        <p class="sy-site-isnt">{{ website.isnt_title }}</p>
-        <ul>{{#each website.isnt}}<li>{{ this }}</li>{{/each}}</ul>
-        <p class="sy-obj-close">{{ website.close }}</p>
-      </article>
-      <figure class="sy-site-case reveal">
-        <figcaption class="hand sy-site-note">{{ website.case_note }}</figcaption>
-        <div class="fq-phone"><div class="fq-phone-in">
-          <div class="fq-status" aria-hidden="true"><span>9:41</span><span class="fq-island"></span><span class="fq-sig"><i></i><i></i><i></i><i></i></span></div>
-          <div class="sy-wa-head" aria-hidden="true"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="sy-wa-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></span><span class="sy-wa-who"><strong>Miguel &amp; Chrissy</strong><small>Sansara Media</small></span></div>
-          <div class="sy-wa-chat sy-case-chat">
-            <p class="sy-case-sent">{{ website.case_sent }}</p>
-            <p class="sy-wa-msg">{{ website.case_reply }}</p>
-            <p class="sy-wa-msg sy-case-more"><b>{{ website.case_leave_label }}</b> {{ website.case_leave }}</p>
-          </div>
-        </div></div>
-      </figure>
-    </div>
-  </section>
+       Spanish copy has no Website section, so /es/sistema/ shows nothing here. Copy: system/copy.md, Website.
+       2026-12-14, evening (Miguel: "the part of 'So you are building a website' goes together with 'But I could do
+       all of this myself', 'But I already have plenty of followers'"): where the page's copy has order.website (the
+       landing, client-loop/copy.md), this section is not here; it opens the Honest answers further down. /system/
+       keeps it here, where the owner put it. -->
+  {{#if order.website}}{{else}}
+  <!-- @include _partials/system-website.html -->
+  {{/if}}
   {{/if}}
 
   <!-- What have you already tried? (owner, 2026-11-02, after the "Audience and outcome" section of a site she liked): a
@@ -235,9 +221,15 @@
       <div class="reveal">
         <h2 id="match-title"><span class="mask"><span class="mask-in">{{ match.title }}</span></span></h2>
       </div>
-      <ul class="sy-match-rows reveal">
-        {{#each match.rows}}<li><span class="sy-match-top"><span class="sy-match-what" data-dir="{{{ dir }}}">{{ text }}</span>{{#if action}}<b>{{ action }}</b>{{/if}}</span><i aria-hidden="true"></i></li>{{/each}}
-      </ul>
+      <!-- 2026-12-14: whose four things they are (a hand note, match.note), the bars, then where each goes on the
+           reader's page (match.under) -->
+      <div class="sy-match-side reveal">
+        {{#if match.note}}<p class="hand sy-match-note">{{ match.note }}</p>{{/if}}
+        <ul class="sy-match-rows">
+          {{#each match.rows}}<li><span class="sy-match-top"><span class="sy-match-what" data-dir="{{{ dir }}}">{{ text }}</span>{{#if action}}<b>{{ action }}</b>{{/if}}</span><i aria-hidden="true"></i></li>{{/each}}
+        </ul>
+      </div>
+      {{#if match.under}}<p class="sy-match-under reveal">{{ match.under }}</p>{{/if}}
     </div>
   </section>{{/if}}
   <!-- How it works, as the 1 2 3 4 of working together (owner, 2026-10-26: "there is redundancy between Imagine instead
@@ -260,6 +252,7 @@
           {{#if icon}}<div class="sy-part-pic">{{#if picture}}<img src="/assets/images/icons-3d/{{{ picture }}}.webp" alt="" width="{{{ picture_w }}}" height="320" loading="lazy">{{else}}<svg class="li" aria-hidden="true"><use href="#li-{{{ icon }}}"/></svg>{{/if}}{{#if when}}<p class="hand sy-part-when">{{ when }}</p>{{/if}}</div>{{/if}}
           <div class="sy-part-top"><span class="sy-num" aria-hidden="true">{{ @n }}</span><h3>{{ title }}</h3></div>
           <ul>{{#each items}}<li>{{ this }}</li>{{/each}}</ul>
+          {{#if gets}}<p class="sy-part-gets"><b>{{ part.gets_label }}</b> {{ gets }}</p>{{/if}}
         </li>{{/each}}
       </ol>
       {{#if part.under}}<p class="sy-part-sum reveal">{{ part.under }}</p>{{/if}}
@@ -346,7 +339,7 @@
       {{#if price.risk_heading}}<h3 class="sy-h3 reveal">{{ price.risk_heading }}</h3>{{/if}}
       <div class="sy-end reveal">
         <div class="sy-end-vows">
-          {{#each price.risks}}<div class="sy-end-vow"><h4>{{ title }}</h4><p>{{ text }}</p></div>{{/each}}
+          {{#each price.risks}}{{#if question}}<article class="sy-obj sy-end-obj"><p class="hand sy-sticker">{{ why.honest }}</p><h4>{{ question }}</h4><p>{{ text }}</p>{{#if close}}<p class="sy-obj-close">{{ close }}</p>{{/if}}</article>{{else}}<div class="sy-end-vow"><h4>{{ title }}</h4><p>{{ text }}</p></div>{{/if}}{{/each}}
         </div>
         <div class="sy-end-cta">
           <a class="btn btn-primary" href="#lead" data-lead-open data-topic="The System" data-source="price: end">{{#if booking.button}}{{ booking.button }}{{else}}{{ hero.primary }}{{/if}}<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
@@ -392,6 +385,10 @@
   <!-- Why a loop: the joins, the do-it-yourself question, the handover. -->
   <!-- The intro ("Why a loop, not just services" / "Value doesn't leak in the pipes…" and its paragraph) was removed by the
        owner on 2026-10-26; the section opens on the objections. Copy stays in copy.md (Why). -->
+  {{#if website.title}}{{#if order.website}}
+  <!-- the landing: "So you're building me a website?" opens the Honest answers (Miguel, 2026-12-14) -->
+  <!-- @include _partials/system-website.html -->
+  {{/if}}{{/if}}
   <section class="section" id="why">
     <div class="container">
       <!-- What people say to us, answered (owner, 2026-10-26, after funnelarchitektinnen.de's "things people say"): each

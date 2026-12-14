@@ -133,7 +133,17 @@ initial: T
 original: Vinieron solo por la landing. Reservaron por sí mismas, sin que nosotros les contactáramos: no teníamos ni cómo. Antes íbamos cazando clientes uno a uno. Ahora es genial levantarse por la mañana y empezar a ver reservas.
 by: Therapist
 channel: WhatsApp
+<!-- 2026-12-14, evening (Miguel: "I will give a slightly more detail on therapists, network marketing, and anybody
+     burned by a funnel before … refine a bit the grammar and make it sound conversational and American English …
+     don't take my things literally"): `who` is one line under each phone's tag, who this client is and what they
+     wanted. The facts are his, as he dictated them; the wording is ours. The tags (`for`) stay, they are the items of
+     "This works for". His words: "owner of coaching and massage therapy with a physical business trying to scale
+     online and automate the way customers reach their business without having to constantly chase them through
+     WhatsApp"; "content creator starting to have their own network marketing business, trying to shape her offer and
+     her audience from the very scratch"; "a customer receiving the first high ticket sales with people coming to his
+     sales calls for the very first time". -->
 for: Therapists
+who: Owner of a brick-and-mortar coaching and massage therapy business, scaling online so clients book on their own instead of being chased on WhatsApp.
 time: 08:12
 placeholder: Message
 <!-- 2026-12-10 (owner: "the WhatsApp, a bit more native, with some icons of rockets and so on"): WhatsApp's own small
@@ -159,6 +169,7 @@ by: Business coach
 channel: Client message
 <!-- 2026-12-10: her own words, "after working with many agencies, trying different things and spending a lot of money" -->
 for: Anyone burned by a funnel before
+who: Business coach getting his first high-ticket sales, with people showing up to his sales calls for the very first time.
 react: 🙌
 time: 19:46
 
@@ -175,6 +186,7 @@ by: Alice
      the channel, as on the other two (it was: channel: Network marketing) -->
 channel: WhatsApp
 for: Network marketing
+who: Content creator starting her own network marketing business, shaping her offer and her audience from scratch.
 react: ❤️
 time: 18:28
 duration: 1:16
@@ -597,27 +609,59 @@ method_label: Our *method*.
      The bars carry no figures: they start uneven and grow to the same length ("match"). Place, title and whether the
      middle sentence comes in are hers to decide (decisions.md). To take the section off, delete it from here. -->
 <!-- Same day (owner, asked "the offer" as Miguel says it or "your offer" as the page speaks: "your offer"). -->
-title: We shape your offer, and make sure *four things match.*
+<!-- 2026-12-14, late evening (Miguel: "we shape your offer and make sure the things match. They don't need to match,
+     no? I think they need to be optimized"): his word; the bars already show two raised and two lowered, not four
+     equal. Before: "We shape your offer, and make sure *four things match.*" (the VSL's words, which stay in the film). -->
+<!-- 2026-12-14, night (Miguel): "We shape your offer and optimize it for your funnel." Before: "We shape your offer,
+     and *optimize four things.*" A no-break space between "your" and "funnel." keeps the last two
+     words on one line. -->
+title: We shape your offer and *optimize it for your funnel.*
 
 <!-- Same day (owner, on seeing the plain bars: "the bars we used in the VSL are more complete, with raise, maintain
      etc"): each line carries the word and the arrow of the VSL's fuller card (props-v2-with-value-tool.json): Raise,
      Raise, Sooner, Less; `dir` is the arrow beside the line (up or down). There is no "Maintain" in the video's card,
      so none here. Then (owner: "no need maintain, but not all bars need to get until the end"): the two "up" lines
      grow long, the two "down" lines shrink short; the lengths are a picture, not figures (system.css, .sy-match). -->
+<!-- 2026-12-14, late evening (Miguel, relaying Chrissy: "when we put these bars, we don't know how soon do they
+     want it… we need to make sure and specify that it is how soon your client wants it… I don't know if we are
+     talking to the reader of this landing page or to the client of the one that is reading"): the bars are about
+     the reader's clients, so a hand note above them says so (`note`) and the first line names them; the other
+     three keep "they". Before: "The result they want", "How soon they will get it", "How little effort it
+     takes". And (Miguel: "the offer needs to be mapped and connected with the landing page… something like that
+     below or next to the value bar"): one line under the bars (`under`) says where each of the four goes on the
+     reader's page. Our wording. -->
+note: for your clients
+<!-- Same evening, Miguel, on a line under the bars (first "Then each one gets its place on your page…", then "Get
+     these four right, and your clients run out of reasons to say no."): "remove… this is AI slop, to put this kind of a
+     small phrase below the section". No line under the bars; `under` stays empty. -->
+
 ### rows
-- text: The result they want
+- text: The result your clients want
   dir: up
   action: Raise
 - text: How sure they are it will work
   dir: up
   action: Raise
-- text: How soon they will get it
+- text: How soon they get it
   dir: down
   action: Sooner
-- text: How little effort it takes
+- text: How little effort it takes them
   dir: down
   action: Less
 
+<!-- 2026-12-14, evening (Miguel: "we don't have any part where we talk about the funnel itself… at which step do
+     we build the funnel"; week 1 = deciding how the offer is structured on the page and which funnel fits "either on a
+     free community, on a webinar, or freebie or a quiz", a preliminary design "in a wording close to these people";
+     step 2 = "critical decisions before build… we structure funnel, pages, customer journey"; step 3 = "release,
+     review, and changes… test how several strangers would follow the path, check that everything works and is
+     interconnected. We do a demonstration with you, and we hand it over"). The steps now say where the funnel is
+     decided and built. Before: step 1 "Week 1: we listen" (questionnaire; clients' words; what you've tried; two
+     strategy calls; "That's where your offer, your story and your proof come from"); step 2 "Fill in your page, with
+     us", "Weeks 2–3: gap, offer, funnel" (structure laid out; one question and one example; you fill in only what
+     you know best; we write the copy; never a blank page); step 3 "Say yes, and go live", "Week 4: build and check"
+     (WhatsApp group, no juniors; yes or change this; we check it the way a stranger would; everything in your name;
+     "You're not left alone. We're still there if something comes up", now the Honest answer under the price). The
+     week numbers stay as they were (live in four weeks); his "3 tickets" is not used: the page says five. -->
 ## Part
 
 <!-- 2026-12-13 (owner, a text she sent: "Your part", then: "it's for the Starter Loop with the bouncing elements", and
@@ -640,7 +684,13 @@ title: We shape your offer, and make sure *four things match.*
      twice"). The `when` notes
      (Miguel, "Yeah, it's fine"), after the VSL's five steps (we listen; find the gap; shape the offer; choose the
      funnel; build it and check it): Week 1: we listen / Weeks 2–3: gap, offer, funnel / Week 4: build and check. -->
+<!-- 2026-12-14, late evening (Miguel: "maybe we can highlight, maybe bold the square or something. What do they get
+     after each week, you know? Not just a phrase at the bottom"): each step ends on what she has in hand by then
+     (`gets`, under the label `gets_label`), in a highlighted strip. The facts come from the steps and the price's
+     list; the support tickets carry no number while three or five is open. Step 1's last line ("You end the week
+     with a first draft of your funnel") moved into its strip. -->
 eyebrow: Your part
+gets_label: You get
 title: Live in four weeks. *All you have to do is:*
 <!-- 2026-12-14 (Miguel: "we don't need to be so specific… can't [say] exactly the hours… some of the things we'll
      have to leave for the call"): the line under the cards is gone. It was: "About seven hours of your time, across four
@@ -661,35 +711,35 @@ title: Live in four weeks. *All you have to do is:*
   icon: chat
   picture: armchair-talk
   picture_w: 305
-  when: Week 1: we listen
+  when: Week 1: listen, then draft
   items:
   - "**One short questionnaire.** Tap answers and short typed answers, about 45 minutes"
-  - "**Your clients, in their words:** paste what they've said or written to you"
-  - "**What you've tried,** so we never propose what already failed"
+  - "**Your clients, in their words,** and what you've already tried"
   - "**Two strategy calls** with both of us"
-  - "That's where your offer, your story and your proof come from"
-- title: Fill in your page, with us
+  - "**We decide together** how your offer reads on the page, and **which funnel fits it:** a free community, a webinar, a freebie or a quiz"
+  gets: A first draft of your funnel: how your offer reads on your page, and which funnel fits it.
+- title: Approve the plan, then we build
   icon: pen
   picture: puzzle
   picture_w: 379
-  when: Weeks 2–3: gap, offer, funnel
+  when: Weeks 2–3: decide, then build
   items:
-  - "**You get the structure of your page,** already laid out"
-  - "**One question and one example** for every spot"
-  - "You fill in only what you know best: your story, your method, your clients' results"
-  - "**We write the copy** from what you fill in"
-  - "You never start from a blank page"
-- title: Say yes, and go live
+  - "**The key decisions come before the build:** your offer, the funnel, and the path a client takes from first click to booking"
+  - "**You fill in your page with us:** one question and one example for every spot, only what you know best"
+  - "**We write the copy** from what you fill in. You never start from a blank page"
+  - "**Then we build it:** the funnel, the pages and every step in between"
+  gets: Your funnel, built: the pages with your copy, the booking or checkout, and every step in between.
+- title: Test it, say yes, go live
   icon: key
   picture: staircase
   picture_w: 332
-  when: Week 4: build and check
+  when: Week 4: test, review, go live
   items:
-  - "**One WhatsApp group** with both of us. No juniors"
   - "Your offer, your funnel and your page each arrive for a **yes, or change this**"
-  - "We check it from start to finish, the way a stranger would see it"
-  - "**Everything in your name:** your page, your booking tool, your logins"
-  - "**You're not left alone.** We're still there if something comes up"
+  - "**We walk the whole path the way different strangers would,** and check every piece works and connects"
+  - "**A walkthrough with you,** then we hand it all over: your page, your booking tool, your logins"
+  - "**One WhatsApp group** with both of us the whole time. No juniors"
+  gets: Your funnel, tested and live, and in your hands: your logins, a written guide and your support tickets.
 
 ## Price
 
@@ -801,8 +851,15 @@ after: **After the Starter:** ads, follow-up and automations, once your funnel c
 
 ### risks
 
-- title: If it doesn't work, we keep working.
-  text: After launch, a stranger can book or pay you end to end. If they can't, we keep working at no cost until they can. We don't guarantee sales; nobody honest can. We guarantee a stranger can buy from you.
+<!-- 2026-12-14, evening (Miguel: "'if it doesn't work, we keep working', that's not correctly phrased. What if after
+     release there is mistakes or problems? What happened? Will I be left alone? … We could build a card like honest
+     answers with that part"): the promise becomes an Honest answer card (`question`, `text`, `close`). Its facts are
+     the old ones; before: title "If it doesn't work, we keep working.", text "After launch, a stranger can book or pay
+     you end to end. If they can't, we keep working at no cost until they can. We don't guarantee sales; nobody honest
+     can. We guarantee a stranger can buy from you." -->
+- question: “What if something goes wrong after launch? Am I on my own?”
+  text: No. Before you go live, we walk the whole path the way a stranger would. After launch, a stranger can book or pay you from start to finish, and if they can't, we keep working on it at no extra cost until they can.
+  close: We don't guarantee sales; nobody honest can. We guarantee a stranger can buy from you.
 <!-- 2026-12-13 (owner: "the piece for the call? remove that. Like price does not change"): the second promise is off
      the page. It read: "The price doesn't move." / "You hear it from the free call, before anything starts. It doesn't
      change after." -->
@@ -941,7 +998,10 @@ eyebrow: One free call
 title: Stop chasing clients. *Let them come, and keep coming back.*
 text: One call. We find where your loop is still open, and what it would take to close it. More on your calendar. Fewer hours in your DMs. A business that keeps going while you do.
 button: Talk to us
-small: Free, 30 minutes, nothing to prepare.
+<!-- 2026-12-14, night (Miguel, on "5 spots a month" from the VSL: "Yeah, 5 spots a month is a real limit."). The VSL's
+     words ("We only open 5 spots a month"), where the VSL says them: just before the last ask to book. Before: "Free,
+     30 minutes, nothing to prepare." A no-break space keeps "5 spots" on one line. -->
+small: Free, 30 minutes, nothing to prepare. We only open 5 spots a month.
 
 ## Lead
 

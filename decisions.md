@@ -991,3 +991,89 @@ leave your details, same-day reply (2026-11-10)".
   carries `result` (works, none, never, mixed), for audiences only. Tested at 1366 and 390 with six sortings (each
   outcome, all in one box twice): the right line each time, no JS errors, no sideways scroll. On a phone the pop-up
   scrolls to its button, as it did before with fifteen cards.
+- 2026-12-14, evening, second upload: live on Miguel's "ok to build and deploy" (Netlify deploy
+  `6b2030c824adcfd71c9520bc`, `main` = `7537f86`, tag `release-2026-12-14b`; see RELEASES.md). In it: the subtitle,
+  the six lines, the game's new words and result line, the film's play and progress events.
+- 2026-12-14, evening, Miguel, the film on the landing (local only, not live): "You can take image from the
+  unpublished VSL, which is seen better. You can see better without the light glare. What happened?" What happened:
+  the page plays the HDR upload (his "Put the HDR" of the morning). Compared on YouTube's own stills of both uploads
+  at the same moments: on a screen without HDR the HDR upload comes out darker, white titles and cards turn grey and
+  the lamp above his head stands out; the SDR upload (vMArDFz46p8, still Unlisted, plays in the embed, 456 s) shows
+  white as white. `vsltop.youtube` in client-loop/copy.md is back to the SDR id; the lab pages keep the HDR id. Waits
+  for his go for the upload. The poster is unchanged (it was taken from the same take and looks the same).
+- 2026-12-14, late evening, Miguel, a round of landing changes (local only, not live; he: "Start by this and I will
+  continue now"). (1) Order: "the part of 'So you are building a website' goes together with 'But I could do all of
+  this myself', 'But I already have plenty of followers'": on /client-loop/ the website answer now opens the Honest
+  answers, after the price (`## Order` / `website:` in client-loop/copy.md; the section is its own partial,
+  _partials/system-website.html). /system/ keeps it under the client messages, where the owner put it. (2) One line
+  under each client message's tag (`who` in Quote, Quote 2, Quote 3), his facts, our wording in American English:
+  the therapist is the owner of a brick-and-mortar coaching and massage therapy business scaling online so clients
+  book on their own instead of being chased on WhatsApp; Alice a content creator starting her own network marketing
+  business, shaping her offer and her audience from scratch; the business coach getting his first high-ticket sales,
+  with people showing up to his sales calls for the very first time. (3) "Four things match": "when people scroll
+  down, the bars move, so it's a bit dynamic": sy-match.js sets --p from the list's place on the screen, system.css
+  turns it into each bar's length, rows a little after each other, both ways; reduced motion keeps the end lengths,
+  no script keeps the old once-only move. (4) "Your part": "we don't have any part where we talk about the funnel
+  itself… at which step do we build the funnel": week 1 ends with a first draft of the funnel (his "preliminary
+  design", in coaches' words), choosing how the offer reads on the page and which funnel fits it (free community,
+  webinar, freebie or quiz, his list); step 2 is "Approve the plan, then we build" (his "critical decisions before
+  build": offer, funnel, the path from first click to booking; then funnel, pages and every step in between); step 3
+  "Test it, say yes, go live" (yes or change this, the path walked the way different strangers would, a walkthrough
+  with him, the handover). Week numbers kept (four weeks; he said "week 3" for the release). His "3 tickets" not
+  used: the page says five (his decision of the morning). (5) The promise "If it doesn't work, we keep working." ("not
+  correctly phrased… What if after release there is mistakes or problems? Will I be left alone?… a card like honest
+  answers") is an Honest answer card at the end of the price: "What if something goes wrong after launch? Am I on my
+  own?", the same facts; the sand panel drops its background around it (Impeccable: no card in a card). Checked:
+  verify ok, laptop and phone screenshots, the bars at five scroll points both widths, Impeccable on /client-loop/
+  (no new findings after the panel fix). Kowalski not run.
+- 2026-12-14, late evening, Miguel, the four bars and the steps (local only, not live). (1) Chrissy, relayed by him:
+  "when we put these bars, we don't know how soon do they want it… specify that it is how soon your client wants it…
+  are we talking to the reader of this landing page or to the client of the one that is reading?": a hand note "for
+  your clients" above the bars, the first line is "The result your clients want", and "How soon they get it", "How
+  little effort it takes them". (2) His: "the funnel needs to be depending on the offer, on the value equation… the
+  offer needs to be mapped and connected with the landing page", then "something like that below or next to the value
+  bar": one line under the bars, "Then each one gets its place on your page: the result in your headline, your proof,
+  your timeline, and what you do for them." (our wording). (3) His: "highlight, maybe bold the square… What do they get
+  after each week? Not just a phrase at the bottom": each step ends on a "You get" strip across the card's foot (not a
+  card in the card): week 1 a first draft of the funnel; weeks 2–3 the funnel built (pages with the copy, booking or
+  checkout, every step in between); week 4 tested and live, logins, a written guide and the support tickets (no
+  number while three or five is open). Step 1's "You end the week with a first draft" moved into its strip. The scroll
+  rule for the bars keeps winning over the once-only move (`:not(.is-scrub)`). Checked: verify ok, bars at five
+  scroll points at 1366 and 390, screenshots, Impeccable (no new findings). Open: his Step 1 wording (A now, B "We map
+  your offer onto your page, lever by lever…"), urgency only with a real number, tickets three or five.
+- 2026-12-14, late evening, Miguel, the four bars once more (local only). The heading is "We shape your offer, and
+  *optimize four things.*" (his: "They don't need to match, no? I think they need to be optimized"; the VSL keeps its
+  own words). The line under the bars ("this is not 'you get'. Why this is important, and make it a line") is now
+  "Get these four right, and your clients run out of reasons to say no.", across the section under heading and bars,
+  one line on a laptop, two on a phone. The bars follow the scroll on this version; the live site still has the
+  once-only move until the next upload. The content plan got a carousel idea for the same thought (C7 in
+  12-13-vsl-cutdowns/work/CONTENT-PLAN.md: the four things, each with its place on the page).
+- 2026-12-14, night, Miguel, two fixes on the same round (local only). The line under the bars is gone: "remove…
+  this is AI slop, to put this kind of a small phrase below the section"; no summary line under a section unless he
+  gives the words (`under` stays empty in copy.md, the template keeps the slot). The "You get" strips now line up across
+  the three step cards ("the horizontal lines are not aligned, so please align them"): the cards share four rows with
+  CSS subgrid (picture and week, title, list, strip), so the dashed line, the titles and the strip's top border sit at
+  one height, and the strip text starts at its top. Browsers without subgrid keep the earlier layout. On phone and
+  tablet the cards stack, one strip at the foot of each. Checked: verify ok, screenshots at 1366, 1024 and 390.
+- 2026-12-14, night, Miguel's answers, and the go for a third upload today ("you can update and deploy now"):
+  - Subtitle on the landing: unchanged, his "We engineer a system around your offer, connected to your traffic source
+    and tools…". I had read "Sub hero, yeah" as a yes to a new one ("We engineer the infrastructure to convert more
+    clients…") and built it; Miguel: "This was not the subhero. The subhero was good… I just wanted to mention about
+    the system, you know, around your offer." Put back the same night, never live.
+  - Bars heading, his words: "We shape your offer and *optimize it for your funnel.*" (a no-break space keeps "your
+    funnel." together).
+  - "5 spots a month" is a real limit. The VSL's sentence "We only open 5 spots a month." goes where the VSL says it, just
+    before the last ask to book: the small line under the closing button (System copy, so /system/ shows it too, same
+    Loop Starter offer).
+  - Release stays in week 4. "Different strangers" stays as written ("It doesn't really matter if it's real people or
+    outside people").
+  - Approved as built: the website section with the honest answers, the testimonial lines, the bars that follow the
+    scroll, the "You get" strips, the "What if something goes wrong after launch?" card.
+  - Still open: support tickets three or five (the page keeps five), his Step 1 wording A or B (the page keeps A).
+- 2026-12-14, night, the pen line on the headings (Miguel's screenshot: the orange line ran through "We shape / your offer
+  and", above "optimize it for your funnel."). Rough Notation draws once, where the words are at that moment, in the box
+  of the nearest positioned parent; the System headings had none, so the line hung from the page, and anything above
+  that grew afterwards left it behind. Reproduced in a browser by adding 130 px above the heading after the line was
+  drawn: the line moved 130 px away from its words. Headings with a pen are now their own box
+  (`position: relative`, system.css); in the same test the line stays under the words (bars heading, hero, at 1280 wide
+  and 1.5 zoom). The live site has had the same weakness since the pen came in; it goes out with this upload.

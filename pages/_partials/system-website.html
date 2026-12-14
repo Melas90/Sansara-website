@@ -1,0 +1,28 @@
+<!--
+  "So you're building me a website?": the Honest answer box beside the WhatsApp phone with her use case. Its own file
+  since 2026-12-14, because system-body.html shows it in one of two places (see there). Copy: system/copy.md, Website.
+-->
+  <section class="section sy-site" id="website" aria-labelledby="website-title">
+    <div class="container sy-site-grid">
+      <article class="sy-obj sy-site-obj reveal">
+        <p class="hand sy-sticker">{{ why.honest }}</p>
+        <h2 id="website-title">{{ website.title }}</h2>
+        <p>{{ website.answer }}</p>
+        <p class="sy-site-isnt">{{ website.isnt_title }}</p>
+        <ul>{{#each website.isnt}}<li>{{ this }}</li>{{/each}}</ul>
+        <p class="sy-obj-close">{{ website.close }}</p>
+      </article>
+      <figure class="sy-site-case reveal">
+        <figcaption class="hand sy-site-note">{{ website.case_note }}</figcaption>
+        <div class="fq-phone"><div class="fq-phone-in">
+          <div class="fq-status" aria-hidden="true"><span>9:41</span><span class="fq-island"></span><span class="fq-sig"><i></i><i></i><i></i><i></i></span></div>
+          <div class="sy-wa-head" aria-hidden="true"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="sy-wa-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></span><span class="sy-wa-who"><strong>Miguel &amp; Chrissy</strong><small>Sansara Media</small></span></div>
+          <div class="sy-wa-chat sy-case-chat">
+            <p class="sy-case-sent">{{ website.case_sent }}</p>
+            <p class="sy-wa-msg">{{ website.case_reply }}</p>
+            <p class="sy-wa-msg sy-case-more"><b>{{ website.case_leave_label }}</b> {{ website.case_leave }}</p>
+          </div>
+        </div></div>
+      </figure>
+    </div>
+  </section>
