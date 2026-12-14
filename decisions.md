@@ -1055,3 +1055,16 @@ leave your details, same-day reply (2026-11-10)".
   CSS subgrid (picture and week, title, list, strip), so the dashed line, the titles and the strip's top border sit at
   one height, and the strip text starts at its top. Browsers without subgrid keep the earlier layout. On phone and
   tablet the cards stack, one strip at the foot of each. Checked: verify ok, screenshots at 1366, 1024 and 390.
+- 2026-12-14, night, Miguel's answers, and the go for a third upload today ("you can update and deploy now"):
+  - Subtitle on the landing: "We engineer the infrastructure to convert more clients: a clearer path and less friction
+    to the purchase." (from his words; "as proven engineered" is out: "It doesn't mean anything").
+  - Bars heading, his words: "We shape your offer and *optimize it for your funnel.*" (a no-break space keeps "your
+    funnel." together).
+  - "5 spots a month" is a real limit. The VSL's sentence "We only open 5 spots a month." goes where the VSL says it, just
+    before the last ask to book: the small line under the closing button (System copy, so /system/ shows it too, same
+    Loop Starter offer).
+  - Release stays in week 4. "Different strangers" stays as written ("It doesn't really matter if it's real people or
+    outside people").
+  - Approved as built: the website section with the honest answers, the testimonial lines, the bars that follow the
+    scroll, the "You get" strips, the "What if something goes wrong after launch?" card.
+  - Still open: support tickets three or five (the page keeps five), his Step 1 wording A or B (the page keeps A).

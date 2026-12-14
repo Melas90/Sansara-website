@@ -612,7 +612,10 @@ method_label: Our *method*.
 <!-- 2026-12-14, late evening (Miguel: "we shape your offer and make sure the things match. They don't need to match,
      no? I think they need to be optimized"): his word; the bars already show two raised and two lowered, not four
      equal. Before: "We shape your offer, and make sure *four things match.*" (the VSL's words, which stay in the film). -->
-title: We shape your offer, and *optimize four things.*
+<!-- 2026-12-14, night (Miguel): "We shape your offer and optimize it for your funnel." Before: "We shape your offer,
+     and *optimize four things.*" A no-break space between "your" and "funnel." keeps the last two
+     words on one line. -->
+title: We shape your offer and *optimize it for your funnel.*
 
 <!-- Same day (owner, on seeing the plain bars: "the bars we used in the VSL are more complete, with raise, maintain
      etc"): each line carries the word and the arrow of the VSL's fuller card (props-v2-with-value-tool.json): Raise,
@@ -995,7 +998,10 @@ eyebrow: One free call
 title: Stop chasing clients. *Let them come, and keep coming back.*
 text: One call. We find where your loop is still open, and what it would take to close it. More on your calendar. Fewer hours in your DMs. A business that keeps going while you do.
 button: Talk to us
-small: Free, 30 minutes, nothing to prepare.
+<!-- 2026-12-14, night (Miguel, on "5 spots a month" from the VSL: "Yeah, 5 spots a month is a real limit."). The VSL's
+     words ("We only open 5 spots a month"), where the VSL says them: just before the last ask to book. Before: "Free,
+     30 minutes, nothing to prepare." A no-break space keeps "5 spots" on one line. -->
+small: Free, 30 minutes, nothing to prepare. We only open 5 spots a month.
 
 ## Lead
 
