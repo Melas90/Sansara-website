@@ -978,3 +978,16 @@ leave your details, same-day reply (2026-11-10)".
   new titles from now on. Open, his idea of the same evening: a result at the end that reads the boxes and points to
   the offer ("if nothing worked and they are frustrated it's ok, this offer is for you; if all worked and want to
   focus on scale, this is for them"); words proposed, not built.
+- 2026-12-14, evening, Miguel, the game's result reads the boxes ("ok to build and deploy"). His idea: "we can build
+  some logic on the baskets in a way that the result reinforces our offer, for example, if nothing worked and they
+  are frustrated it's ok this offer is for you, if all worked and want to focus on scale this is for them". Built in
+  the game itself (tried-game.js, tried-game-play.html, tried-game.css; words in system/copy.md, `game.result_*`):
+  when the table is clear, one serif line under "Share it with us." says what her table means. The fullest group
+  decides: "works" is "Worked a little bit" plus "Worked excellently", then "Didn't work at all", then "I never
+  tried"; a tie is "mixed". The four lines are ours, shown to him first; one word differs from what he saw ("A clean
+  start", not "A clean table", because every table is cleared at that point and the line under the game already says
+  "a clean start"). The line sits above the four lists, so a long list never pushes it out of sight. Its first
+  sentence opens the message that goes with the form ("Most of it works."), and the Pixel's TriedTableCleared event
+  carries `result` (works, none, never, mixed), for audiences only. Tested at 1366 and 390 with six sortings (each
+  outcome, all in one box twice): the right line each time, no JS errors, no sideways scroll. On a phone the pop-up
+  scrolls to its button, as it did before with fifteen cards.

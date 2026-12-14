@@ -159,6 +159,8 @@ html.motion .tg-pop[open]::backdrop { animation: lead-fade var(--base) var(--eas
 .tg-done-cols > div:nth-child(4) { --line-tone: var(--sand-3); --label-tone: var(--brown-2-text); border-top-style: dashed; }
 .tg-done-label { margin: 0 0 8px; font-size: 22px; line-height: 1; color: var(--label-tone); }
 .tg-done-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 15px; line-height: 1.35; color: var(--ink); }
+/* the line that reads the boxes: the serif of the turn line under the game, a step smaller than the pop-up's title */
+.tg-pop-result { margin: 0; max-width: 44ch; font-family: var(--font-serif); font-size: var(--text-h3); line-height: 1.25; color: var(--ink); }
 .tg-pop-text { margin: 0; max-width: 56ch; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
 .tg-pop-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
 .tg-pop .tg-again { color: var(--ink-2); }

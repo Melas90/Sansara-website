@@ -428,6 +428,16 @@ again: Start again
 pop_note: table cleared
 pop_title: Share it *with us.*
 pop_text: No score, no grade. Your table goes with your message, so our first chat starts where you are.
+<!-- 2026-12-14, evening (Miguel: "we can build some logic on the baskets in a way that the result reinforces our
+     offer, for example, if nothing worked and they are frustrated it's ok this offer is for you, if all worked and
+     want to focus on scale this is for them"; "ok to build and deploy"): one line in the pop-up reads the boxes. The
+     fullest group decides: "works" is "Worked a little bit" plus "Worked excellently"; a tie is "mixed". The four
+     lines are ours, shown to him before the build. Its first sentence also opens the message that goes with the
+     form. -->
+result_works: Most of it works. So this is about scale: we keep what works and build the path that makes it happen every month.
+result_none: Most of it didn't work. That's okay, and it's exactly who this is for: the pieces were never the problem, the path between them was.
+result_never: A clean start. Nothing to undo: we pick what fits your business and build that first.
+result_mixed: Some of it works, some doesn't. We keep the first and find out why for the second.
 pop_send: Send it to us
 pop_close: Close
 

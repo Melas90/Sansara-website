@@ -11,7 +11,8 @@
         </div>
 
         <div class="tg-play" data-tg data-label-none="{{ game.none }}" data-label-little="{{ game.little }}" data-label-great="{{ game.great }}" data-label-never="{{ game.never }}"
-             data-reply-little="{{ game.little_reply }}" data-reply-great="{{ game.great_reply }}" data-reply-never="{{ game.never_reply }}">
+             data-reply-little="{{ game.little_reply }}" data-reply-great="{{ game.great_reply }}" data-reply-never="{{ game.never_reply }}"
+             data-result-works="{{ game.result_works }}" data-result-none="{{ game.result_none }}" data-result-never="{{ game.result_never }}" data-result-mixed="{{ game.result_mixed }}">
           <ul class="tg-table" aria-label="{{ game.table_label }}">
             {{#each game.items}}<li class="tg-slip">
               <button type="button" class="tg-card" aria-expanded="false">{{ title }}</button>
@@ -52,6 +53,9 @@
           <button class="close-btn tg-pop-close" type="button" data-tg-close aria-label="{{ game.pop_close }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           <p class="hand tg-pop-note" aria-hidden="true">{{ game.pop_note }}</p>
           <h2 class="tg-pop-title" id="tg-pop-title">{{ game.pop_title }}</h2>
+          <!-- what her table says about the offer (Miguel, 2026-12-14), above the lists so a long list never pushes it
+               out of sight; filled by the script, empty without one -->
+          <p class="tg-pop-result" hidden></p>
           <div class="tg-done-cols"><div><p class="tg-done-label hand">{{ game.none }}</p><ul data-list="none"></ul></div><div><p class="tg-done-label hand">{{ game.little }}</p><ul data-list="little"></ul></div><div><p class="tg-done-label hand">{{ game.great }}</p><ul data-list="great"></ul></div><div><p class="tg-done-label hand">{{ game.never }}</p><ul data-list="never"></ul></div></div>
           <p class="tg-pop-text">{{ game.pop_text }}</p>
           <div class="tg-pop-actions">
