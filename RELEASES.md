@@ -9,6 +9,45 @@ how it was checked, and what is still open. Newest first. The deploy procedure i
 Nothing waits on `develop`. Still open from the backlog: privacy policy and legal notice, cookie consent for the
 Pixel (and for Calendly and YouTube on /client-loop/).
 
+## 2026-12-14, third upload
+
+Miguel, late the same night: "you can update and deploy now", then "Deploy." A third production upload in the December
+slot, on his go. From `feature/hero-button-band` (`41ae5aa`, `9e23798`, `f3b2e78`, `476ad8d`, `87a2054`, `e305d1f`,
+`3f81bce`, `adb0f95`). The why is in `decisions.md` (2026-12-14, late evening and night).
+
+- **Live:** https://sansara-media.com, Netlify deploy `6b20432d6c87da388c20db92`. **Code:** `main` = `0cd60eb`, tag
+  `release-2026-12-14c`.
+- **The film** is the SDR upload again (`vMArDFz46p8`): the HDR one turned grey, with the lamp's glare, on screens
+  without HDR.
+- **/client-loop/ order:** "So you're building me a website?" sits with the honest answers, near the bottom.
+- **The testimonials** each carry one line on who the client is (/system/ and /client-loop/).
+- **The bars:** "We shape your offer and *optimize it for your funnel.*", the note "for your clients", the bars follow
+  the scroll (`sy-match.js`); no line under them.
+- **Your part:** the steps say where the funnel is decided (week 1), approved and built (weeks 2–3) and tested and
+  handed over (week 4); each card ends on a "You get" strip, the three strips in line (CSS subgrid).
+- **The after-launch promise** is an honest answer: "What if something goes wrong after launch? Am I on my own?"
+- **The close:** "We only open 5 spots a month." under the button (the VSL's words; Miguel: a real limit).
+- **The pen** under the headings stays under its words when the page above grows (it was left 130 px above them).
+- **Not changed:** the subtitle (a new one was built for an hour by mistake and put back before the upload).
+- **Not in this release:** the monthly consultancy and pocket pages (untracked, another session).
+- **Checked before** (localhost and a worktree of `develop` at `0cd60eb`): `npm run verify` ok; production build, 15
+  pages, no `/lab/`, `/consulting/monthly/` or `/pocket/`; every page at 1366 and 390 px; the form with the POST
+  intercepted; the hero's "Book your free call" opens the calendar directly, "Talk to us" opens the form and its
+  "book directly" link the calendar (1366 and 390); the game's six sortings; the bars at five scroll points; the
+  film's events; the pen after a 130 px shift. An independent review (code, words, layout, each finding re-checked):
+  no blocker; findings below. Kowalski and Impeccable were not run on this round.
+- **Checked after:** the live landing serves the new lines, `sy-match.js` and the pen fix; /, /system/, /client-loop/
+  200, `/lab/`, `/consulting/monthly/`, `/pocket/` 404; every page at 1366 and 390 px; the live form with the POST
+  intercepted; the booking doors at both widths; the game, the bars, the film's events and the pen on the live page.
+  No test lead was sent for real.
+- **Known:** Chrissy has not seen today's changes; a third upload in one month is an exception to the calendar, on
+  Miguel's go.
+- **Open:** /system/'s scroll pop-up throws and never opens since the second upload (`lead.js:236` calls
+  `hasAttribute` on a plain object; one-line fix on `feature/hero-button-band`); the review's questions for Miguel
+  (Alice's "from scratch" next to "Probably not for you if… no offer people have paid for", "the pages" in step 2 next
+  to "One sales page" in the price list, step 1's strip repeating the bullet above it); support tickets three or five;
+  step 1 wording A or B.
+
 ## 2026-12-14, second upload
 
 Miguel, the same evening: "ok to build and deploy". A second production upload in the December slot, on his go, with
