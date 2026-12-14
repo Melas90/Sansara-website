@@ -512,6 +512,11 @@ html.motion .sy-stage { animation: sy-stage-on calc(var(--slow) * 8 / var(--spee
 .sy-not-sales .hand { font-size: 30px; margin-bottom: 4px; }
 /* the rising headline mask opens once the pen has drawn, or it clips the underline (as on the home, home.css) */
 .sy h1.is-marked .mask, .sy main h2.is-marked .mask { overflow: visible; }
+/* The pen is drawn once, where the words are at that moment, in the box of the nearest positioned parent. Without one
+   it hung from the page: anything above that grew later (the game, a late picture) moved the heading but not the pen
+   (Miguel, 2026-12-14: the line ran through "We shape your offer and", 130 px above its words). In the heading's own
+   box the two move together. */
+.sy h1:has(em), .sy main h2:has(em), .sy-get-title:has(em) { position: relative; }
 
 /* ---------- 2026-11-05, step by step with the owner, English System pages (body.sy-en) ---------- */
 /* The call button: flat ink again, as before, and without its arrow (the owner's partner, 2026-11-06: "a flat colour like

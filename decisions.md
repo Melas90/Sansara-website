@@ -1070,3 +1070,10 @@ leave your details, same-day reply (2026-11-10)".
   - Approved as built: the website section with the honest answers, the testimonial lines, the bars that follow the
     scroll, the "You get" strips, the "What if something goes wrong after launch?" card.
   - Still open: support tickets three or five (the page keeps five), his Step 1 wording A or B (the page keeps A).
+- 2026-12-14, night, the pen line on the headings (Miguel's screenshot: the orange line ran through "We shape / your offer
+  and", above "optimize it for your funnel."). Rough Notation draws once, where the words are at that moment, in the box
+  of the nearest positioned parent; the System headings had none, so the line hung from the page, and anything above
+  that grew afterwards left it behind. Reproduced in a browser by adding 130 px above the heading after the line was
+  drawn: the line moved 130 px away from its words. Headings with a pen are now their own box
+  (`position: relative`, system.css); in the same test the line stays under the words (bars heading, hero, at 1280 wide
+  and 1.5 zoom). The live site has had the same weakness since the pen came in; it goes out with this upload.
