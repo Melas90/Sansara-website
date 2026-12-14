@@ -1026,3 +1026,18 @@ leave your details, same-day reply (2026-11-10)".
   own?", the same facts; the sand panel drops its background around it (Impeccable: no card in a card). Checked:
   verify ok, laptop and phone screenshots, the bars at five scroll points both widths, Impeccable on /client-loop/
   (no new findings after the panel fix). Kowalski not run.
+- 2026-12-14, late evening, Miguel, the four bars and the steps (local only, not live). (1) Chrissy, relayed by him:
+  "when we put these bars, we don't know how soon do they want it… specify that it is how soon your client wants it…
+  are we talking to the reader of this landing page or to the client of the one that is reading?": a hand note "for
+  your clients" above the bars, the first line is "The result your clients want", and "How soon they get it", "How
+  little effort it takes them". (2) His: "the funnel needs to be depending on the offer, on the value equation… the
+  offer needs to be mapped and connected with the landing page", then "something like that below or next to the value
+  bar": one line under the bars, "Then each one gets its place on your page: the result in your headline, your proof,
+  your timeline, and what you do for them." (our wording). (3) His: "highlight, maybe bold the square… What do they get
+  after each week? Not just a phrase at the bottom": each step ends on a "You get" strip across the card's foot (not a
+  card in the card): week 1 a first draft of the funnel; weeks 2–3 the funnel built (pages with the copy, booking or
+  checkout, every step in between); week 4 tested and live, logins, a written guide and the support tickets (no
+  number while three or five is open). Step 1's "You end the week with a first draft" moved into its strip. The scroll
+  rule for the bars keeps winning over the once-only move (`:not(.is-scrub)`). Checked: verify ok, bars at five
+  scroll points at 1366 and 390, screenshots, Impeccable (no new findings). Open: his Step 1 wording (A now, B "We map
+  your offer onto your page, lever by lever…"), urgency only with a real number, tickets three or five.

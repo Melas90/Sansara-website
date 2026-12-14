@@ -616,17 +616,28 @@ title: We shape your offer, and make sure *four things match.*
      Raise, Sooner, Less; `dir` is the arrow beside the line (up or down). There is no "Maintain" in the video's card,
      so none here. Then (owner: "no need maintain, but not all bars need to get until the end"): the two "up" lines
      grow long, the two "down" lines shrink short; the lengths are a picture, not figures (system.css, .sy-match). -->
+<!-- 2026-12-14, late evening (Miguel, relaying Chrissy: "when we put these bars, we don't know how soon do they
+     want it… we need to make sure and specify that it is how soon your client wants it… I don't know if we are
+     talking to the reader of this landing page or to the client of the one that is reading"): the bars are about
+     the reader's clients, so a hand note above them says so (`note`) and the first line names them; the other
+     three keep "they". Before: "The result they want", "How soon they will get it", "How little effort it
+     takes". And (Miguel: "the offer needs to be mapped and connected with the landing page… something like that
+     below or next to the value bar"): one line under the bars (`under`) says where each of the four goes on the
+     reader's page. Our wording. -->
+note: for your clients
+under: Then each one gets its place on your page: the result in your headline, your proof, your timeline, and what you do for them.
+
 ### rows
-- text: The result they want
+- text: The result your clients want
   dir: up
   action: Raise
 - text: How sure they are it will work
   dir: up
   action: Raise
-- text: How soon they will get it
+- text: How soon they get it
   dir: down
   action: Sooner
-- text: How little effort it takes
+- text: How little effort it takes them
   dir: down
   action: Less
 
@@ -665,7 +676,13 @@ title: We shape your offer, and make sure *four things match.*
      twice"). The `when` notes
      (Miguel, "Yeah, it's fine"), after the VSL's five steps (we listen; find the gap; shape the offer; choose the
      funnel; build it and check it): Week 1: we listen / Weeks 2–3: gap, offer, funnel / Week 4: build and check. -->
+<!-- 2026-12-14, late evening (Miguel: "maybe we can highlight, maybe bold the square or something. What do they get
+     after each week, you know? Not just a phrase at the bottom"): each step ends on what she has in hand by then
+     (`gets`, under the label `gets_label`), in a highlighted strip. The facts come from the steps and the price's
+     list; the support tickets carry no number while three or five is open. Step 1's last line ("You end the week
+     with a first draft of your funnel") moved into its strip. -->
 eyebrow: Your part
+gets_label: You get
 title: Live in four weeks. *All you have to do is:*
 <!-- 2026-12-14 (Miguel: "we don't need to be so specific… can't [say] exactly the hours… some of the things we'll
      have to leave for the call"): the line under the cards is gone. It was: "About seven hours of your time, across four
@@ -692,7 +709,7 @@ title: Live in four weeks. *All you have to do is:*
   - "**Your clients, in their words,** and what you've already tried"
   - "**Two strategy calls** with both of us"
   - "**We decide together** how your offer reads on the page, and **which funnel fits it:** a free community, a webinar, a freebie or a quiz"
-  - "You end the week with **a first draft of your funnel**"
+  gets: A first draft of your funnel: how your offer reads on your page, and which funnel fits it.
 - title: Approve the plan, then we build
   icon: pen
   picture: puzzle
@@ -703,6 +720,7 @@ title: Live in four weeks. *All you have to do is:*
   - "**You fill in your page with us:** one question and one example for every spot, only what you know best"
   - "**We write the copy** from what you fill in. You never start from a blank page"
   - "**Then we build it:** the funnel, the pages and every step in between"
+  gets: Your funnel, built: the pages with your copy, the booking or checkout, and every step in between.
 - title: Test it, say yes, go live
   icon: key
   picture: staircase
@@ -713,6 +731,7 @@ title: Live in four weeks. *All you have to do is:*
   - "**We walk the whole path the way different strangers would,** and check every piece works and connects"
   - "**A walkthrough with you,** then we hand it all over: your page, your booking tool, your logins"
   - "**One WhatsApp group** with both of us the whole time. No juniors"
+  gets: Your funnel, tested and live, and in your hands: your logins, a written guide and your support tickets.
 
 ## Price
 

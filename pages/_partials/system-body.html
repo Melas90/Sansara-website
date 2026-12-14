@@ -221,9 +221,15 @@
       <div class="reveal">
         <h2 id="match-title"><span class="mask"><span class="mask-in">{{ match.title }}</span></span></h2>
       </div>
-      <ul class="sy-match-rows reveal">
-        {{#each match.rows}}<li><span class="sy-match-top"><span class="sy-match-what" data-dir="{{{ dir }}}">{{ text }}</span>{{#if action}}<b>{{ action }}</b>{{/if}}</span><i aria-hidden="true"></i></li>{{/each}}
-      </ul>
+      <!-- 2026-12-14: whose four things they are (a hand note, match.note), the bars, then where each goes on the
+           reader's page (match.under) -->
+      <div class="sy-match-side reveal">
+        {{#if match.note}}<p class="hand sy-match-note">{{ match.note }}</p>{{/if}}
+        <ul class="sy-match-rows">
+          {{#each match.rows}}<li><span class="sy-match-top"><span class="sy-match-what" data-dir="{{{ dir }}}">{{ text }}</span>{{#if action}}<b>{{ action }}</b>{{/if}}</span><i aria-hidden="true"></i></li>{{/each}}
+        </ul>
+        {{#if match.under}}<p class="sy-match-under">{{ match.under }}</p>{{/if}}
+      </div>
     </div>
   </section>{{/if}}
   <!-- How it works, as the 1 2 3 4 of working together (owner, 2026-10-26: "there is redundancy between Imagine instead
@@ -246,6 +252,7 @@
           {{#if icon}}<div class="sy-part-pic">{{#if picture}}<img src="/assets/images/icons-3d/{{{ picture }}}.webp" alt="" width="{{{ picture_w }}}" height="320" loading="lazy">{{else}}<svg class="li" aria-hidden="true"><use href="#li-{{{ icon }}}"/></svg>{{/if}}{{#if when}}<p class="hand sy-part-when">{{ when }}</p>{{/if}}</div>{{/if}}
           <div class="sy-part-top"><span class="sy-num" aria-hidden="true">{{ @n }}</span><h3>{{ title }}</h3></div>
           <ul>{{#each items}}<li>{{ this }}</li>{{/each}}</ul>
+          {{#if gets}}<p class="sy-part-gets"><b>{{ part.gets_label }}</b> {{ gets }}</p>{{/if}}
         </li>{{/each}}
       </ol>
       {{#if part.under}}<p class="sy-part-sum reveal">{{ part.under }}</p>{{/if}}
