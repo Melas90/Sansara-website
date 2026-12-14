@@ -927,3 +927,17 @@ leave your details, same-day reply (2026-11-10)".
   test browser, an unrelated public video too, so real playback can't reach 25 % there). It goes out as a second upload
   of the same release. And: "Do not deploy the consulting": the monthly consultancy page is not in the release
   (/consulting/monthly/ answers 404 live; its files are not committed).
+- 2026-12-14, evening, Miguel, the landing's subtitle (local only, not live). A lead who already sells (validated high
+  ticket, a mid ticket that works) read the top as "too oriented to the offer" and thought we don't do what he needs:
+  "the way it's phrased, the copy speaks to people that nothing is really working at all, so we push away the people
+  that already have something". His words, in steps: "we create a system around your offer", then "we engineer a
+  system", then "connected to your traffic source and tools … this is more specific now because we're talking about
+  tools, we're talking about system, we're talking about acquisition somehow". And: "I will remove the thing of
+  without losing control." New `vsltop.subtitle` in client-loop/copy.md: "We engineer a system around your offer,
+  connected to your traffic source and tools, made so clear that even someone who's never heard of you can't find a
+  reason not to buy or book your service." Plain text, no bold opener. "Tools" is backed by the page ("On the tools you
+  already use"); "connected to your traffic source" by the audience answer in the FAQ (bringing the people stays a
+  separate step). Measured: on a phone (390) the subtitle is on the first screen under the button; on laptops it starts
+  just below the first screen, where the old one started. /system/ keeps Chrissy's hero. Open: whether the subtitle
+  should move above the video on laptops (lab first), and his other candidate line, "Your accountable partner for your
+  coaching business, whether you're starting from scratch or scaling what already works."

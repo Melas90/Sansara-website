@@ -40,7 +40,11 @@ youtube: wjbboXqWhq8
 poster: /assets/video/client-loop-vsl.jpg
 label: Play the video
 title: The sales funnel your coaching business needs, live *in 4 weeks.*
-subtitle: **Without losing control.** Your offer, made so clear that even someone who's never heard of you can't find a reason not to buy or book your service.
+<!-- 2026-12-14, evening (Miguel, after a lead who already sells read the top as "too oriented to the offer"): the
+     subtitle talks about the system around the offer, the traffic source and the tools; "Without losing control." is
+     out ("I will remove the thing"). Before: "**Without losing control.** Your offer, made so clear that even someone
+     who's never heard of you can't find a reason not to buy or book your service." -->
+subtitle: We engineer a system around your offer, connected to your traffic source and tools, made so clear that even someone who's never heard of you can't find a reason not to buy or book your service.
 start: 1 · Start here
 start_note: Watch the video (7 min)
 <!-- 2026-12-14, later (Miguel: "Yeah, it's okay. Direct booking call."): this button opens the booking calendar
