@@ -785,3 +785,78 @@ html.motion .sy-vsl-play:active span { scale: 0.97; }
 .sy-vsl-play:focus-visible span { outline: 3px solid var(--bg); outline-offset: 4px; }
 .sy-vsl-player.is-playing > img, .sy-vsl-player.is-playing > .sy-vsl-play { display: none; }
 .sy-vsl-note { margin: 14px auto 0; max-width: 60ch; text-align: center; font-size: var(--text-small); color: var(--brown-2-text); }
+
+/* ---------- the video hero (2026-12-14) ----------
+   Where a page's copy has vsltop.youtube (the /client-loop/ landing), system-body.html shows this hero in place of the
+   photo hero: Atomic Funnels' order, centred (owner, 2026-12-13: "should the VSL go as hero like Atomic Funnels? or the
+   very first thing with a title"): the handwritten hello and the headline, the video, the button, then the subtitle.
+   .vt-b on <body> is that placing, .vt-c adds Miguel's label on the video and the numbered button (his mock-up of
+   2026-12-14). Built and reviewed in the lab (/lab/client-loop-vsl-c/); the lab's other placing, .vt-a, stays in
+   assets/lab/client-loop-vsl.css. */
+.sy-vtop { position: relative; }
+.sy-vtop-grid { display: grid; gap: 18px; justify-items: start; padding-block: 20px 48px;
+  grid-template-areas: "video" "for" "hello" "h1" "sub" "cta"; }
+.sy-vtop-grid > * { margin: 0; min-width: 0; }
+.sy-vtop-for { grid-area: for; }
+.sy-vtop-hello { grid-area: hello; }
+.sy-vtop-h1 { grid-area: h1; }
+.sy-vtop-video { grid-area: video; width: 100%; max-width: none; }
+.sy-vtop-sub { grid-area: sub; }
+.sy-vtop-cta { grid-area: cta; }
+.sy-vtop-video { margin-bottom: 10px; }
+.sy .sy-vtop h1 { font-size: clamp(38px, 5vw, 64px); line-height: 0.98; max-width: 14ch; color: var(--ink); }
+.sy-vtop .sy-sub { font-size: 19px; line-height: 1.5; max-width: 36ch; color: var(--brown); }
+.vt-b .sy-vtop-grid { justify-items: center; text-align: center; gap: 14px; padding-block: clamp(18px, 2.6vw, 32px) clamp(40px, 5vw, 64px);
+  grid-template-areas: "hello" "h1" "video" "cta" "sub"; }
+.vt-b .sy-vtop-for { display: none; }
+.vt-b .sy-vtop-hello { transform-origin: center; }
+.sy.vt-b .sy-vtop h1 { max-width: 22ch; font-size: clamp(34px, 3.7vw, 50px); }
+/* small enough that the button under it is still on the first screen of a laptop, as on Atomic's page: 760 wide at most,
+   and on a laptop also no taller than the window leaves after the ~336 px above it and ~88 px for the button
+   (2026-12-14, review of lab C: at 1366 x 768 the button was below the fold) */
+.vt-b .sy-vtop-video { max-width: 760px; margin: 8px 0 4px; }
+@media (min-width: 900px) { .vt-b .sy-vtop-video { max-width: min(760px, max(420px, calc((100svh - 424px) * 16 / 9))); } }
+/* the hello on one line down to a 320 px phone */
+.vt-b .sy-vtop-hello { font-size: clamp(27px, 8.6vw, 34px); white-space: nowrap; }
+/* the hero comes in on load, in its stagger order: the scroll trigger (motion.js) waits until an element is 8% inside
+   the bottom edge, which left the button and the subtitle hidden near the fold until the first scroll */
+html.motion .sy-vtop .reveal { opacity: 1; transform: none; animation: vtop-in calc(var(--slow) / var(--speed)) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger) / var(--speed)); }
+@keyframes vtop-in { from { opacity: 0; transform: translateY(var(--rise)); } }
+.vt-b .sy-vtop-cta { justify-content: center; margin-top: 0; }
+.vt-b .sy-vtop .sy-sub { max-width: 44ch; }
+
+/* .vt-c (2026-12-14, Miguel): B with his words, a label on the video and a numbered button, after his mock-up "5 CHOSEN".
+   The pen's underline only reads when the stressed words sit whole on the last line, so they never wrap. */
+.vt-c .sy-vtop h1 em { white-space: nowrap; }
+/* the label: bottom left on a small video (anywhere higher covers his face), left and centred on a large one. Sized by
+   the video's own width, not the window's: on a short laptop window the video is small too. */
+.vt-c .sy-vtop-video { container-type: inline-size; }
+.vt-c .sy-vtop-play { place-items: end start; padding: clamp(12px, 2.4vw, 24px); padding: clamp(12px, 3cqi, 24px); }
+@container (min-width: 620px) { .vt-c .sy-vtop-play { place-items: center start; padding-left: 3.5%; } }
+/* system.css paints every span in the play button as the orange circle: only the dot keeps that look */
+.vt-c .sy-vtop-play :is(.sy-vtop-pill, .sy-vtop-words) { width: auto; aspect-ratio: auto; border-radius: 0; background: none; box-shadow: none; transition: none; }
+html.motion .vt-c .sy-vtop-play :is(.sy-vtop-pill, .sy-vtop-words) { scale: none; }
+.vt-c .sy-vtop-play .sy-vtop-pill { display: flex; align-items: center; gap: 10px; max-width: 100%; padding: 5px 18px 5px 5px;
+  border-radius: var(--radius-pill); background: color-mix(in srgb, var(--ink) 72%, transparent); backdrop-filter: blur(8px);
+  color: var(--bg); text-align: left; }
+.vt-c .sy-vtop-play .sy-vtop-dot { width: 40px; flex: none; box-shadow: none; }
+.vt-c .sy-vtop-play .sy-vtop-words { display: grid; gap: 1px; justify-items: start; line-height: 1.2; }
+.vt-c .sy-vtop-words strong { font-size: 15px; font-weight: var(--weight-heading); color: inherit; }
+.vt-c .sy-vtop-words small { font-size: 13px; }
+@container (min-width: 620px) {
+  .vt-c .sy-vtop-play .sy-vtop-pill { gap: 14px; padding: 7px 24px 7px 7px; }
+  .vt-c .sy-vtop-play .sy-vtop-dot { width: 62px; }
+  .vt-c .sy-vtop-words strong { font-size: 20px; }
+  .vt-c .sy-vtop-words small { font-size: 15px; }
+}
+.vt-c .sy-vtop-play:focus-visible span { outline: none; }
+.vt-c .sy-vtop-play:focus-visible .sy-vtop-pill { outline: 3px solid var(--bg); outline-offset: 3px; }
+/* the button under the video: its step number in the orange circle where the arrow sits on the other buttons */
+.vt-c .sy-vtop-step { padding: 10px 26px 10px 10px; }
+/* and the second door under it: a quiet text link to our form (Miguel, 2026-12-14), so the button stays the one thing */
+.vt-c .sy-vtop-cta { flex-direction: column; align-items: center; gap: 2px; }
+.vt-c .sy-vtop-ask { display: inline-flex; align-items: center; min-height: var(--target); font-size: 15px; color: var(--brown);
+  text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.vt-c .sy-vtop-ask:hover { color: var(--orange-dk); }
+.vt-c .sy-vtop-n { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--orange); color: var(--ink); flex: none; }

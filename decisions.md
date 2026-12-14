@@ -899,3 +899,22 @@ leave your details, same-day reply (2026-11-10)".
   offer, funnel", "Week 4: build and check" (were PENDING, not shown). Checked at 1440 and 390: the handwritten notes
   fit beside the 3D icons. verify ok. All copy points from the review are now settled or applied, except the owners'
   permissions (title, Alice, quote 2, privacy page).
+- 12:40 — Miguel, in this chat: "Primero de todo, despliega la página web con el vídeo VSL… Desplégalo" (and, relayed
+  from the VSL chat, on what he takes on by going live today: "Yeah, I accept all these things that you're telling me":
+  Chrissy has not seen the new landing title; Alice's OK for face and name and the two other clients' permissions are
+  not on file; /privacy/ is "Coming soon"; this release takes the December slot, a day before the 15th). So:
+  - The December work is committed on feature/hero-button-band, without the "in your pocket" page and its lab pages
+    (unapproved; they stay on disk, untracked). `.netlify/` is ignored.
+  - develop merged into the branch: the form is the owner's of 10 Nov (kicker "Same-day reply", her intro, the channel
+    choice, "Website or Instagram", "Send, we'll reply today"). One link under it: on the System pages "Or book your call
+    here directly", which opens the booking pop-up in place (and still sends the Pixel's BookingClick). The System's own
+    draft intro for the form is dropped for hers. The "Prefer WhatsApp?" line under the form stays off, as since 10 Nov.
+  - The landing is lab C: `## Vsltop` in client-loop/copy.md (his words, the HDR upload), vt-b vt-c on <body>, the
+    hero's rules moved from the lab file into system.css (the lab file keeps placing A). /system/ keeps Chrissy's hero.
+    The subtitle is his settled one ("Without losing control. Your offer, made so clear…"); the afternoon's idea of a
+    line for people who already sell (after a lead's feedback) is not settled and not in.
+  Checked on /client-loop/: the hero at 1440×900, 1366×768, 390×844 and 320×640 (button on the first screen, no
+  sideways scroll after the whole page); hero button → calendar, header button and "Have a question first?" → form with
+  the cursor in the name field; the form up to its POST (intercepted): source, utm_*, fbclid, channel, website, the
+  WhatsApp number with its country code, bot-field empty; play loads the HDR upload, nothing from YouTube before the
+  click; Impeccable the same 7 known flags; verify ok.

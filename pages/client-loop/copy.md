@@ -25,7 +25,29 @@ note: <optional: one small line under the video>
      (wjbboXqWhq8). Poster: his smile at 7.3 s of the hook, 1600 x 900, from the VSL chat's play-button folder. The
      button stays the plain round one until he picks A, B or C.
      2026-12-14, Miguel: "Put the HDR": the HDR upload, Unlisted since 08:25 (the VSL chat). -->
-## Vsl
+
+<!-- 2026-12-14, Miguel: the video is the first thing on the landing (lab C, /lab/client-loop-vsl-c/), with his hero words.
+     `## Vsltop` replaces `## Vsl` (never both: vsl.js drives the first player on the page). These words win over the
+     System's hero.* on this page only; /system/ keeps Chrissy's hero. His reasons, as he gave them: "actually" dropped
+     ("doesn't bring much"); the 4 weeks in the big title, "like Atomic Funnels", because in the subtitle "you barely see
+     it"; "without losing control" because people don't trust agencies and don't want to hand everything over and not know
+     what is happening. The label on the video is his idea, after Atomic's "Step 1: Click to watch this video" (the film
+     is 7:36). To go back to the photo hero with the video under it, rename this section to `## Vsl` and take vt-b vt-c
+     off <body> in client-loop.html. -->
+## Vsltop
+
 youtube: wjbboXqWhq8
 poster: /assets/video/client-loop-vsl.jpg
 label: Play the video
+title: The sales funnel your coaching business needs, live *in 4 weeks.*
+subtitle: **Without losing control.** Your offer, made so clear that even someone who's never heard of you can't find a reason not to buy or book your service.
+start: 1 · Start here
+start_note: Watch the video (7 min)
+<!-- 2026-12-14, later (Miguel: "Yeah, it's okay. Direct booking call."): this button opens the booking calendar
+     straight away (`cta_direct`); every "Talk to us" button keeps the form first. Delete the line to send it to the form. -->
+cta: Book your free call
+cta_direct: yes
+<!-- the second door, under it (Miguel, same day: "Okay, I agree", to the VSL chat's proposal; his first idea was an
+     email link): a small link that opens our form, so questions land in the CRM and count as a Lead -->
+cta_ask: Have a question first? Write to us.
+cta_number: 2
