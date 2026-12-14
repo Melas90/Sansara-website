@@ -1108,3 +1108,16 @@ leave your details, same-day reply (2026-11-10)".
 - Same night, considered and dropped: the "Have a question first?" link opening WhatsApp instead of the form. Miguel:
   "forget about it. They leave us the data there because everything's connected with the CRM." The link keeps opening
   the form.
+- 2026-12-14, night, Miguel: "Is client loop, or is loop starter? We need to have the same exact same name everywhere, you
+  know, landing page, VSL, domain." The name is the Loop Starter (owner, 2026-12-13; the VSL says it 22 times; the price
+  card says it). "Client Loop" was the landing's working name and showed in three places: the address, the tab and
+  link-preview title, and the YouTube title ("The Client Loop — Sansara Media (SDR test)"). Local, not live:
+  - the landing lives at /loop-starter/ (`@route`); /client-loop/ forwards there with a 301 and its query string
+    (netlify.toml), so ads and shared links keep working; loop.sansara-media.com, once its DNS is fixed, opens
+    /loop-starter/;
+  - its title: "The Sansara Loop Starter, from discovery to a steady flow of clients" (the System's title with the
+    product's name; /system/ keeps its own);
+  - unchanged on purpose: the folder and file names, the poster's file name and the Meta event labels ("client loop
+    vsl"), which nobody sees and existing audiences count on. Meta has no custom conversion or website audience built
+    on the address (both Sansara ad accounts checked, read only).
+  - The YouTube title is Miguel's to change in YouTube Studio.

@@ -12,7 +12,22 @@
 # Netlify passes the query string along, so utm_* and fbclid from the ad reach the page.
 [[redirects]]
   from = "https://loop.sansara-media.com/"
-  to = "https://loop.sansara-media.com/client-loop/"
+  to = "https://loop.sansara-media.com/loop-starter/"
+  status = 301
+  force = true
+
+# The landing follows the product's name (Miguel, 2026-12-14: "the exact same name everywhere"): it lives at
+# /loop-starter/, and the old address forwards there with its query string (utm_*, fbclid), so running ads and shared
+# links keep working.
+[[redirects]]
+  from = "/client-loop/*"
+  to = "/loop-starter/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/client-loop"
+  to = "/loop-starter/"
   status = 301
   force = true
 
