@@ -9,6 +9,29 @@ how it was checked, and what is still open. Newest first. The deploy procedure i
 Nothing waits on `develop`. Still open from the backlog: privacy policy and legal notice, cookie consent for the
 Pixel (and for Calendly and YouTube on /client-loop/).
 
+## 2026-12-14, fifth upload
+
+Miguel: "We need to have the same exact same name everywhere… landing page, VSL, domain", then "Please upload." From
+`feature/hero-button-band` (`db16bb9`). The why is in `decisions.md` (2026-12-14, night).
+
+- **Live:** https://sansara-media.com/loop-starter/, Netlify deploy `6b2050a9f05506a4b76d32c8` (Netlify's own build of
+  `main`; no CLI upload this time, see Known). **Code:** `main` = `f1bad05`, tag `release-2026-12-14e`.
+- **The landing is the Loop Starter:** it lives at /loop-starter/, its tab and link-preview title is "The Sansara Loop
+  Starter, from discovery to a steady flow of clients". /client-loop/ forwards there (301, query string kept: `utm_*`,
+  `fbclid`), so ads and shared links keep working. The form is still `lead` (Netlify email and CRM unchanged); the
+  Meta event labels stay "client loop vsl"; no custom conversion or website audience in Meta used the old address.
+- **Checked before:** `npm run verify` ok; production build, no `/lab/`, `/consulting/monthly/`, `/pocket/` or
+  `/client-loop/` folder; a draft deploy (`6b204ea6eb462ce703a515aa`): the new address, the forwarding with ad tags,
+  the three booking spots.
+- **Checked after:** /loop-starter/ 200 with the new title; /client-loop/ and /client-loop 301 to it with the query
+  string; /, /system/ 200; `/lab/`, `/consulting/monthly/`, `/pocket/` 404; every page at 1366 and 390 px; the form on
+  the new page posts as `lead` (POST intercepted); the three booking spots on a phone; the film's events.
+- **Known:** the site IS connected to GitHub (`Melas90/Sansara-website`, branch `main`, `npm run build`): every push
+  to `main` builds and publishes production. Tonight's first four uploads were each published twice (Netlify's build,
+  then the CLI upload), so about twice the credits. From now on: push `main`, let Netlify build, no CLI upload.
+- **Open:** the YouTube title still reads "The Client Loop · Sansara Media (SDR test)" (Miguel: "Sansara Loop
+  Starter"); loop.sansara-media.com still points at the old host; the review's word questions and the tickets.
+
 ## 2026-12-14, fourth upload
 
 Miguel: "the additional button… And deploy, and that's all." A fourth production upload in the December slot, on his
