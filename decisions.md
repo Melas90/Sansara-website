@@ -1077,3 +1077,34 @@ leave your details, same-day reply (2026-11-10)".
   drawn: the line moved 130 px away from its words. Headings with a pen are now their own box
   (`position: relative`, system.css); in the same test the line stays under the words (bars heading, hero, at 1280 wide
   and 1.5 zoom). The live site has had the same weakness since the pen came in; it goes out with this upload.
+- 2026-12-14, after the third upload (local only, not live): the independent review's two fixes that change no words.
+  /system/'s scroll pop-up had thrown since the second upload and never opened: the direct-booking check called
+  `hasAttribute` on the plain object the pop-up passes (`lead.js:236`, now `hasAttribute?.(`); it opens the form again
+  (checked at 1366 and 390, no errors). The week labels on the step cards keep their last two words together (no-break
+  spaces in "then draft", "then build", "go live") and "2–3" whole (a word joiner after the dash), for the narrow
+  label column at 990 to 1024 px. The review's word questions (Alice's "from scratch", "the pages" in step 2, step 1's
+  strip repeating its last bullet) wait for Miguel.
+- 2026-12-14, night, Miguel (local only, not live): "When they click on Talk to Us, is there a way that they can also
+  have below the overview of the times available, like at the beginning when they book your call? Can we have an extra
+  button and the same kind of structure?" One section first, as the gradual-change rule asks: the free-call section on
+  the landing gets the hero's two doors, in the hero's words: "Book your free call" opens the calendar directly
+  (`data-book-direct`, source "free call: book directly"), "Have a question first? Write to us." opens the form
+  ("free call: question first"). /system/ keeps its one "Talk to us" (the switch is the landing's `vsltop.cta_direct`).
+  Chrissy chose form first on 2026-12-10 ("leave us your data, or you can book your call here directly. But first, the
+  form"); the form stays one tap away, but this section now leads with the calendar, like the hero. Price, the price's
+  end and the closing band keep "Talk to us" until Miguel has seen this one. Checked: both doors at 1366 and 390, no
+  errors.
+- Same night, Miguel: "When they fill the things on the basket and they put share with us, do we receive the items?"
+  Only if they then send the form: the game puts the sorted list into the form (hidden `answers` and the message box).
+  Netlify's `lead` form keeps both fields, and its email notification carries them. The CRM's intake keeps name,
+  contact, interest, source and UTMs only: the message and the list do not reach the CRM.
+- 2026-12-14, night, Miguel on the free-call section's two doors: "I think it's good as it is… It works. We can give it a
+  try." And: "maybe an additional button… I feel like there is very little buttons." Measured: on a phone the landing is
+  about 22 screens, and between the hero's button and the price's "Talk to us" a reader scrolled 9.8 screens with no
+  button in the page (6.6 on a laptop). One more, after the four weeks (the reader has just seen what each week gives
+  them), with the hero's two doors, centred, landing only (sources "four weeks: book directly" / "four weeks: question
+  first"). The longest stretch is now 7.5 screens on a phone (5.5 on a laptop): the testimonials, the game, the bars.
+  Checked: both doors at 1366 and 390, no errors. Not live.
+- Same night, considered and dropped: the "Have a question first?" link opening WhatsApp instead of the form. Miguel:
+  "forget about it. They leave us the data there because everything's connected with the CRM." The link keeps opening
+  the form.

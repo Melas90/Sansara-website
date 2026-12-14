@@ -711,7 +711,7 @@ title: Live in four weeks. *All you have to do is:*
   icon: chat
   picture: armchair-talk
   picture_w: 305
-  when: Week 1: listen, then draft
+  when: Week 1: listen, then draft
   items:
   - "**One short questionnaire.** Tap answers and short typed answers, about 45 minutes"
   - "**Your clients, in their words,** and what you've already tried"
@@ -722,7 +722,7 @@ title: Live in four weeks. *All you have to do is:*
   icon: pen
   picture: puzzle
   picture_w: 379
-  when: Weeks 2–3: decide, then build
+  when: Weeks 2–⁠3: decide, then build
   items:
   - "**The key decisions come before the build:** your offer, the funnel, and the path a client takes from first click to booking"
   - "**You fill in your page with us:** one question and one example for every spot, only what you know best"
@@ -733,7 +733,7 @@ title: Live in four weeks. *All you have to do is:*
   icon: key
   picture: staircase
   picture_w: 332
-  when: Week 4: test, review, go live
+  when: Week 4: test, review, go live
   items:
   - "Your offer, your funnel and your page each arrive for a **yes, or change this**"
   - "**We walk the whole path the way different strangers would,** and check every piece works and connects"
