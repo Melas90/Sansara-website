@@ -69,6 +69,16 @@ cta_number: 2
      all of this myself', 'But I already have plenty of followers' … that goes to the bottom"): on this landing the
      website answer opens the Honest answers, after the price. Take the section out to put it back under the client
      messages, as on /system/. -->
+<!-- 2026-12-14, night, Miguel: "Is client loop, or is loop starter? We need to have the same exact same name
+     everywhere, you know, landing page, VSL, domain." The product is the Loop Starter (owner, 2026-12-13; the VSL says it
+     22 times). The landing's address is /loop-starter/ (client-loop.html; /client-loop/ forwards there, netlify.toml)
+     and its title, the System's with the product's name, is its own here. Was: "The Sansara Client Loop, from discovery
+     to a steady flow of clients". The description is the System's, word for word. -->
+## Meta
+
+title: The Sansara Loop Starter, from discovery to a steady flow of clients
+description: For coaches, entrepreneurs and business owners. A free 30-minute call where we look at your business together and show you where clients are slipping away.
+
 ## Order
 
 website: with the honest answers
