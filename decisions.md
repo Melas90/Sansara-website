@@ -1098,3 +1098,13 @@ leave your details, same-day reply (2026-11-10)".
   Only if they then send the form: the game puts the sorted list into the form (hidden `answers` and the message box).
   Netlify's `lead` form keeps both fields, and its email notification carries them. The CRM's intake keeps name,
   contact, interest, source and UTMs only: the message and the list do not reach the CRM.
+- 2026-12-14, night, Miguel on the free-call section's two doors: "I think it's good as it is… It works. We can give it a
+  try." And: "maybe an additional button… I feel like there is very little buttons." Measured: on a phone the landing is
+  about 22 screens, and between the hero's button and the price's "Talk to us" a reader scrolled 9.8 screens with no
+  button in the page (6.6 on a laptop). One more, after the four weeks (the reader has just seen what each week gives
+  them), with the hero's two doors, centred, landing only (sources "four weeks: book directly" / "four weeks: question
+  first"). The longest stretch is now 7.5 screens on a phone (5.5 on a laptop): the testimonials, the game, the bars.
+  Checked: both doors at 1366 and 390, no errors. Not live.
+- Same night, considered and dropped: the "Have a question first?" link opening WhatsApp instead of the form. Miguel:
+  "forget about it. They leave us the data there because everything's connected with the CRM." The link keeps opening
+  the form.

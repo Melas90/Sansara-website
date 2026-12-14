@@ -256,6 +256,8 @@
         </li>{{/each}}
       </ol>
       {{#if part.under}}<p class="sy-part-sum reveal">{{ part.under }}</p>{{/if}}
+      <!-- 2026-12-14, Miguel: "I feel like there is very little buttons": on a phone, 10 screens without one between the hero and the price. After the four weeks, the hero's two doors (landing only). -->
+      {{#if vsltop.cta_direct}}<div class="sy-doors sy-doors-center reveal"><a class="btn btn-primary" href="#lead" data-lead-open data-book-direct data-topic="The System" data-source="four weeks: book directly">{{ vsltop.cta }}<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>{{#if vsltop.cta_ask}}<a class="sy-vtop-ask" href="#lead" data-lead-open data-topic="The System" data-source="four weeks: question first">{{ vsltop.cta_ask }}</a>{{/if}}</div>{{/if}}
     </div>
   </section>{{else}}  <section class="section c-band" id="how" aria-labelledby="how-title">
     <div class="container c-narrow">
