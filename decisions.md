@@ -1056,8 +1056,10 @@ leave your details, same-day reply (2026-11-10)".
   one height, and the strip text starts at its top. Browsers without subgrid keep the earlier layout. On phone and
   tablet the cards stack, one strip at the foot of each. Checked: verify ok, screenshots at 1366, 1024 and 390.
 - 2026-12-14, night, Miguel's answers, and the go for a third upload today ("you can update and deploy now"):
-  - Subtitle on the landing: "We engineer the infrastructure to convert more clients: a clearer path and less friction
-    to the purchase." (from his words; "as proven engineered" is out: "It doesn't mean anything").
+  - Subtitle on the landing: unchanged, his "We engineer a system around your offer, connected to your traffic source
+    and tools…". I had read "Sub hero, yeah" as a yes to a new one ("We engineer the infrastructure to convert more
+    clients…") and built it; Miguel: "This was not the subhero. The subhero was good… I just wanted to mention about
+    the system, you know, around your offer." Put back the same night, never live.
   - Bars heading, his words: "We shape your offer and *optimize it for your funnel.*" (a no-break space keeps "your
     funnel." together).
   - "5 spots a month" is a real limit. The VSL's sentence "We only open 5 spots a month." goes where the VSL says it, just

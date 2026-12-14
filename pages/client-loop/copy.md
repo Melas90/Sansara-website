@@ -50,12 +50,10 @@ title: The sales funnel your coaching business needs, live *in 4 weeks.*
      subtitle talks about the system around the offer, the traffic source and the tools; "Without losing control." is
      out ("I will remove the thing"). Before: "**Without losing control.** Your offer, made so clear that even someone
      who's never heard of you can't find a reason not to buy or book your service." -->
-<!-- 2026-12-14, night (Miguel, from his own words "we build the infrastructure to convert more clients actually, clearer
-     path and less friction to the purchase as proven engineered"; on the shortened version: "Sub hero, yeah. Remove this
-     as proof engineer. It doesn't mean anything."). Before: "We engineer a system around your offer, connected to your
-     traffic source and tools, made so clear that even someone who's never heard of you can't find a reason not to buy
-     or book your service." -->
-subtitle: We engineer the infrastructure to convert more clients: a clearer path and less friction to the purchase.
+<!-- 2026-12-14, night: for an hour this read "We engineer the infrastructure to convert more clients: a clearer path and
+     less friction to the purchase." (my reading of his "Sub hero, yeah"). Miguel: "This was not the subhero. The
+     subhero was good… I just wanted to mention about the system, you know, around your offer." Back to his words. -->
+subtitle: We engineer a system around your offer, connected to your traffic source and tools, made so clear that even someone who's never heard of you can't find a reason not to buy or book your service.
 start: 1 · Start here
 start_note: Watch the video (7 min)
 <!-- 2026-12-14, later (Miguel: "Yeah, it's okay. Direct booking call."): this button opens the booking calendar
