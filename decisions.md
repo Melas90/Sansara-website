@@ -918,3 +918,12 @@ leave your details, same-day reply (2026-11-10)".
   the cursor in the name field; the form up to its POST (intercepted): source, utm_*, fbclid, channel, website, the
   WhatsApp number with its country code, bot-field empty; play loads the HDR upload, nothing from YouTube before the
   click; Impeccable the same 7 known flags; verify ok.
+- 13:30, right after the release went out — Miguel: "remember the pixel… on the video. Because we want to trace the amount
+  of people that watch the video. When people reproduce it." The video already sent one ViewContent at 15 s of real
+  watching; added to vsl.js, as custom events for counting and audiences only (ads stay on Lead or a booking): VslPlay
+  once when the film really starts, VslProgress {percent} once each at 25, 50, 75 and 95 % of the film watched (jumps
+  ahead don't count); the same steps as Contentsquare page events on the landing. Checked: VslPlay and the 15 s event in
+  a real player; the percent steps against a simulated player (YouTube stops any video after about 45 s in the headless
+  test browser, an unrelated public video too, so real playback can't reach 25 % there). It goes out as a second upload
+  of the same release. And: "Do not deploy the consulting": the monthly consultancy page is not in the release
+  (/consulting/monthly/ answers 404 live; its files are not committed).
