@@ -4,10 +4,62 @@ One production release a month at most (owner, 2026-10-15). Each entry says what
 how it was checked, and what is still open. Newest first. The deploy procedure is in the
 `sansara-deploy` skill.
 
-## Next release (planned 2026-12-15)
+## Next release (planned 2027-01-15)
 
-Nothing on `develop` yet. Still open from the backlog: privacy policy and legal notice, cookie consent for the Pixel
-(and for Calendly, which loads ahead of the tap on /client-loop/).
+On `develop`, not live: `e2e9aa5`, the video's play and progress events (`VslPlay`, `VslProgress` at 25, 50, 75 and
+95 % in `vsl.js`), asked for by Miguel on 2026-12-14 after the release had gone out. It waits for his go for a second
+upload or for the next release. Still open from the backlog: privacy policy and legal notice, cookie consent for the
+Pixel (and for Calendly and YouTube on /client-loop/).
+
+## 2026-12-14
+
+Miguel: "Primero de todo, despliega la página web con el vídeo [VSL] … Desplégalo", the December release, a day ahead
+of the calendar. From `feature/hero-button-band` (`81e9c7e`, `b7a56ad`, merged with `develop` in `c4b8a01`). The why
+is in `decisions.md` (2026-12-10 to 2026-12-14).
+
+- **Live:** https://sansara-media.com, Netlify deploy `6b1ff6f3ab7bf8fb032eff0a`. **Code:** `main` = `225fd81`, tag
+  `release-2026-12-14`.
+- **/client-loop/, the top is the video** (`## Vsltop` in its `copy.md`, the `sy-vtop` branch of
+  `_partials/system-body.html`, rules at the end of `system.css`):
+  - title "The sales funnel your coaching business needs, live *in 4 weeks.*", subtitle "**Without losing control.**
+    Your offer, made so clear that even someone who's never heard of you can't find a reason not to buy or book your
+    service." (Miguel's words);
+  - the film (YouTube, unlisted, `wjbboXqWhq8`) with the label "1 · Start here: Watch the video (7 min)"; nothing from
+    YouTube loads before the tap, then the player comes from youtube-nocookie.com; the Pixel gets `ViewContent` after
+    15 s of watching;
+  - button "2 Book your free call" opens the calendar pop-up directly (`data-book-direct`; a booking sends `Lead` and
+    `Schedule` with `content_category` "hero: book directly"); under it "Have a question first? Write to us." opens the
+    form. Every other button on the page still opens the form.
+- **The System pages' words** (/system/ and /client-loop/, Miguel's decisions of 2026-12-14): two strategy calls with
+  both founders; five support tickets, no period named; "four weeks" in the steps and the FAQ; "we write the copy from
+  what you fill in"; the audience answer names the traffic sources and says bringing the people is a separate step;
+  "Do I need ads for this to work?" is out; week notes on the timeline. Chrissy's /system/ hero is unchanged ("live in
+  under 4 weeks").
+- **The lead pop-up:** the 2026-11-10 form, merged with this branch; the cursor now starts in the name field (it
+  started in the bots' trap field since 27 Sep); the booking pop-up remembers which door opened it.
+- **Not in this release:** the monthly consultancy page (/consulting/monthly/, "in your pocket"). Miguel: "Do not
+  deploy the consulting." Its files stay uncommitted in the `website-calendly` worktree.
+- **Checked before** (worktree of `develop` at `225fd81`): `npm run verify` ok; `CONTEXT=production npm run build`,
+  15 pages, no `/lab/`, no `/consulting/monthly/`; every page at 1366 and 390 px (no JS errors, broken images, sideways
+  scroll or PENDING); on a draft deploy (`6b1ff5f1800440f320ae8e7f`): the CSP lets YouTube and Calendly through, the
+  hero button opens the calendar, the question link opens the form with the cursor in the name, play loads the film;
+  the form end to end with the POST intercepted (`source`, `utm_*`, `fbclid`, `channel`, `website`, WhatsApp with the
+  country code, `bot-field` empty).
+- **Checked after:** /, /client-loop/, /system/, /es/sistema/, /about/, /services/ and /privacy/ answer 200, `/lab/`
+  and `/consulting/monthly/` 404; the landing serves the new title, the question link and the film's id; on the live
+  page the hero button opens the calendar, the question link opens the form ("Send, we'll reply today"), play starts
+  the film, no errors; every page at 1366 and 390 px again on the live site; the live form end to end with the POST
+  intercepted (WhatsApp channel, `source` "header on /client-loop/", `bot-field` empty, finish screen). No test lead
+  was sent for real.
+- **Known**, accepted by Miguel before the go: Chrissy had not seen the new title; the permissions of Alice and the
+  two clients shown in the film are not on file; /privacy/ still says "Coming soon" and does not name YouTube; the
+  December slot was used a day early. A headless test browser stops any YouTube video at about 45 s (also other
+  people's videos), so the 25 to 95 % marks were checked with a simulated player.
+- **Open:** Miguel's go for the video events (above); a test lead with the owner's OK; /system/ says "under 4 weeks",
+  the landing "in 4 weeks"; a line for people who already sell and want to scale (words not settled); the pen
+  underline crosses the second line of the FAQ and closing headlines on phones; `loop.sansara-media.com` still points
+  at the old host (see 2026-10-22c); the SDR test upload and a duplicate HDR draft on YouTube wait for Miguel's OK to
+  delete.
 
 ## 2026-11-10
 
