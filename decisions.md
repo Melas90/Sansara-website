@@ -1084,3 +1084,17 @@ leave your details, same-day reply (2026-11-10)".
   spaces in "then draft", "then build", "go live") and "2–3" whole (a word joiner after the dash), for the narrow
   label column at 990 to 1024 px. The review's word questions (Alice's "from scratch", "the pages" in step 2, step 1's
   strip repeating its last bullet) wait for Miguel.
+- 2026-12-14, night, Miguel (local only, not live): "When they click on Talk to Us, is there a way that they can also
+  have below the overview of the times available, like at the beginning when they book your call? Can we have an extra
+  button and the same kind of structure?" One section first, as the gradual-change rule asks: the free-call section on
+  the landing gets the hero's two doors, in the hero's words: "Book your free call" opens the calendar directly
+  (`data-book-direct`, source "free call: book directly"), "Have a question first? Write to us." opens the form
+  ("free call: question first"). /system/ keeps its one "Talk to us" (the switch is the landing's `vsltop.cta_direct`).
+  Chrissy chose form first on 2026-12-10 ("leave us your data, or you can book your call here directly. But first, the
+  form"); the form stays one tap away, but this section now leads with the calendar, like the hero. Price, the price's
+  end and the closing band keep "Talk to us" until Miguel has seen this one. Checked: both doors at 1366 and 390, no
+  errors.
+- Same night, Miguel: "When they fill the things on the basket and they put share with us, do we receive the items?"
+  Only if they then send the form: the game puts the sorted list into the form (hidden `answers` and the message box).
+  Netlify's `lead` form keeps both fields, and its email notification carries them. The CRM's intake keeps name,
+  contact, interest, source and UTMs only: the message and the list do not reach the CRM.
