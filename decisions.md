@@ -941,3 +941,53 @@ leave your details, same-day reply (2026-11-10)".
   just below the first screen, where the old one started. /system/ keeps Chrissy's hero. Open: whether the subtitle
   should move above the video on laptops (lab first), and his other candidate line, "Your accountable partner for your
   coaching business, whether you're starting from scratch or scaling what already works."
+- 2026-12-14, evening, Miguel, the balance between loss aversion and the reader who already sells (local only, not
+  live). His words: "in this landing page copy, we try to tackle more on the aversion loss than on the positive
+  things. Now the offer looks a bit like people have something that is really not working … someone that just wants
+  to improve what they have, maybe they don't feel compelled by your offer … find a good balance between risk aversion
+  and actually not pushing away people that are willing to scale." His test reader: someone with a high ticket who
+  sells from Instagram, without a good infrastructure, "the target person". Counted on the landing: ten lines about
+  losing clients, "scale" not once. The rule applied: loss language stays where it is about the risk of buying (fixed
+  price, guarantee, stranger test, the burned-by-an-agency answer) and is softened where it gives a verdict on her
+  business. Six lines proposed as A/B; his answer: "refine a bit yes, the sections". Changed in system/copy.md, which
+  feeds /client-loop/ and /system/ (the Spanish page is untouched): (1) after the card game, "It doesn't matter. They
+  all share the same gap: nobody decided…" is "What worked and what didn't usually comes down to the same thing:
+  whether one offer leads and one path is built around it."; (2) the Starter's intro ends "…whether we build it from
+  scratch or scale what already works." (was "in your name"; his own line from the subtitle round, with "we build it"
+  so it does not clash with "not for you if nobody has paid you yet"); (3) outcome 1 is "You'll know what already
+  works, and where clients drop off." (was "You'll know where you lose clients."); (4) one new line in "This is for
+  you if…": "You already sell, mostly from Instagram or referrals, and you want it to happen every month, not only in
+  the good ones" (after a lead's "every month, and not now and then by luck"); (5) the call's headline is "Know what
+  stands between you and more clients, in one call." (was "Know what's really costing you clients…"); (6) the close
+  says "where your loop is still open" (was "is broken"). Left as they are: "…and still don't make a single sale from
+  them" in the followers answer (needs his facts), the small note under the call button ("where you're losing
+  clients"), and the subtitle. Subtitle candidates of the same evening, undecided: "The infrastructure you need to
+  ramp up your coaching offer, streamline sales and increase conversion", "sales funnels, engineered to convert", "we
+  build the infrastructure to convert more clients: a clearer path and less friction to the purchase". Checked by
+  eye at 1366 and 390: no line breaks badly; the two design checks were not run (words only).
+- 2026-12-14, evening, Miguel, the card game's tone (local only, not live). His words: "this game gives a bit
+  desperate vibes"; then "maybe it's what have you tried until now, and change a bit the wording, evaluate the wording
+  to be less desperate". Read closely: a card's hard reply only appears when she sorts it into "Didn't work at all"
+  (the other boxes answer kindly), so the tone comes from the question and from card titles written as struggles.
+  Changed in system/copy.md (both pages): the question is "What have you tried *until now?*" (his words; was "What
+  have you *already tried?*"), and five card titles: "Ran ads" (was "Ran ads, on and off"), "Sold through your DMs"
+  (was "Answered every DM yourself"), "Offered one-on-one high ticket" (was "Tried one-on-one high ticket"), "Worked
+  with a business coach" (was "Paid a business coach"), "Hired different people" (was "…over the years"). Untouched:
+  the replies, the four boxes, and "Spent plenty of money on an agency or ads", which is the owner's own wording. The
+  titles travel in the Pixel's TriedCardSorted event (content_name) and in the message of the form, so both show the
+  new titles from now on. Open, his idea of the same evening: a result at the end that reads the boxes and points to
+  the offer ("if nothing worked and they are frustrated it's ok, this offer is for you; if all worked and want to
+  focus on scale, this is for them"); words proposed, not built.
+- 2026-12-14, evening, Miguel, the game's result reads the boxes ("ok to build and deploy"). His idea: "we can build
+  some logic on the baskets in a way that the result reinforces our offer, for example, if nothing worked and they
+  are frustrated it's ok this offer is for you, if all worked and want to focus on scale this is for them". Built in
+  the game itself (tried-game.js, tried-game-play.html, tried-game.css; words in system/copy.md, `game.result_*`):
+  when the table is clear, one serif line under "Share it with us." says what her table means. The fullest group
+  decides: "works" is "Worked a little bit" plus "Worked excellently", then "Didn't work at all", then "I never
+  tried"; a tie is "mixed". The four lines are ours, shown to him first; one word differs from what he saw ("A clean
+  start", not "A clean table", because every table is cleared at that point and the line under the game already says
+  "a clean start"). The line sits above the four lists, so a long list never pushes it out of sight. Its first
+  sentence opens the message that goes with the form ("Most of it works."), and the Pixel's TriedTableCleared event
+  carries `result` (works, none, never, mixed), for audiences only. Tested at 1366 and 390 with six sortings (each
+  outcome, all in one box twice): the right line each time, no JS errors, no sideways scroll. On a phone the pop-up
+  scrolls to its button, as it did before with fifteen cards.

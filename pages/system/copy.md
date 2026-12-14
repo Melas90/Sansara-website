@@ -274,8 +274,13 @@ get_note: As one connected system, or piece by piece.
 
 <!-- 2026-10-22 (owner): the Client Loop Check is off; every free-call button opens the short form, then the calendar. The Check's wording here went back to the call alone. -->
 
+<!-- 2026-12-14, evening (Miguel: the page tackles "more the aversion loss than the positive things… someone that just
+     wants to improve what they have, maybe they don't feel compelled"; his test reader sells high ticket from Instagram
+     without a good infrastructure; "refine a bit yes, the sections"): six lines stop giving a verdict on her business.
+     The loss language about the risk of buying (fixed price, guarantee, stranger test) stays. Here, before: "Know
+     what's really costing you clients, *in one call*." Local only, not live. -->
 eyebrow: Free call
-title: Know what's really costing you clients, *in one call*.
+title: Know what stands between you and more clients, *in one call*.
 lead: You're juggling a lot to keep this business running. The last thing you need is another course. So this call does the work for you. Thirty minutes together on your actual business, your page, your offer, your messages: we look at where clients slip away and decide what to fix first. You leave with:
 fit: Reading this thinking “yeah, that’s me”? Then the call is for you.
 button: Book a free call
@@ -306,7 +311,11 @@ photo_alt: Christiane, co-founder of Sansara Media, laughing
      didn't try yet". The two-part callouts it replaces ("and wonder why nobody books", "people download it, then nothing",
      "clicks, but no clients", "and got homework instead", "likes, not bookings", "at night, between sessions", "and nobody
      picks one", "and hope they keep coming") and the old turn ("None of it was wrong. It was never connected.") stay here. -->
-title: What have you *already tried?*
+<!-- 2026-12-14, evening (Miguel: "this game gives a bit desperate vibes"; "maybe it's what have you tried until now, and
+     change a bit the wording… to be less desperate"): the question is his. Before: "What have you *already tried?*".
+     In the game's cards (below, under Game), five titles lose their struggle words; the replies and the boxes stay.
+     Local only, not live. -->
+title: What have you tried *until now?*
 <!-- 2026-11-05 (owner: "click on the tabs to discover"): the note now says that a click shows something; before: "tick yours" -->
 note: click yours to discover
 <!-- 2026-11-06 (owner: "a small call to action like click to see… click in the text to discover, because they are relatable"):
@@ -322,7 +331,11 @@ cta: Click the ones you've tried to see what usually happens.
      the budget went quiet.") and "Hired different people over the years" (was: "…together they don't look like one
      business.") now name the outcome, and a tenth card, "Had a funnel that used to work", is new. These three wordings
      are ours, in her calm tone, for her to confirm. -->
-turn: Tried some of it, all of it, or none yet? *It doesn't matter.* They all share the same gap: nobody decided which offer leads and built one path around it.
+<!-- 2026-12-14, evening (Miguel, the balance for a reader who already sells): she has just sorted cards into "worked
+     excellently", and "It doesn't matter" told her that does not count. Before: "Tried some of it, all of it, or none
+     yet? *It doesn't matter.* They all share the same gap: nobody decided which offer leads and built one path around
+     it." -->
+turn: Tried some of it, all of it, or none yet? What worked and what didn't usually comes down to *the same thing:* whether one offer leads and one path is built around it.
 or: or
 next: Let us show you how easy this can be
 photo_alt: Christiane, co-founder of Sansara Media, smiling on the phone at her laptop
@@ -415,9 +428,22 @@ again: Start again
 pop_note: table cleared
 pop_title: Share it *with us.*
 pop_text: No score, no grade. Your table goes with your message, so our first chat starts where you are.
+<!-- 2026-12-14, evening (Miguel: "we can build some logic on the baskets in a way that the result reinforces our
+     offer, for example, if nothing worked and they are frustrated it's ok this offer is for you, if all worked and
+     want to focus on scale this is for them"; "ok to build and deploy"): one line in the pop-up reads the boxes. The
+     fullest group decides: "works" is "Worked a little bit" plus "Worked excellently"; a tie is "mixed". The four
+     lines are ours, shown to him before the build. Its first sentence also opens the message that goes with the
+     form. -->
+result_works: Most of it works. So this is about scale: we keep what works and build the path that makes it happen every month.
+result_none: Most of it didn't work. That's okay, and it's exactly who this is for: the pieces were never the problem, the path between them was.
+result_never: A clean start. Nothing to undo: we pick what fits your business and build that first.
+result_mixed: Some of it works, some doesn't. We keep the first and find out why for the second.
 pop_send: Send it to us
 pop_close: Close
 
+<!-- 2026-12-14, evening (Miguel, "less desperate"): five titles, before: "Ran ads, on and off", "Answered every DM
+     yourself", "Tried one-on-one high ticket", "Paid a business coach", "Hired different people over the years".
+     "Spent plenty of money on an agency or ads" stays: the owner asked for the money in it. -->
 ### items
 
 - title: Built it all with AI
@@ -426,7 +452,7 @@ pop_close: Close
   reply: People download it. Then nothing leads them from the freebie to the thing you sell.
 - title: Did a free webinar
   reply: People sign up, fewer come live, and without one clear next step at the end, the room goes quiet.
-- title: Ran ads, on and off
+- title: Ran ads
   reply: The clicks arrived, but the leads weren't qualified. No-shows, few sales, and a different result every month.
 <!-- owner, later: "more qualifying about the money, like spend plenty of money on an agency or on ads": in place of
      "Paid an agency for leads", in her words, in the past like the others. The reply is a draft. -->
@@ -436,9 +462,9 @@ pop_close: Close
   reply: The course exists. People still need a reason to pick it, and a simple way to buy it.
 - title: Posted more content
   reply: More people see you. Seeing isn't the same as booking.
-- title: Answered every DM yourself
+- title: Sold through your DMs
   reply: Every sale runs through you, and the evenings go with it.
-- title: Tried one-on-one high ticket
+- title: Offered one-on-one high ticket
   reply: High ticket sells on a call. The call works when the people on it already know what you offer.
 - title: Added one more offer
   reply: Now a stranger has to choose before they can buy, and most don't.
@@ -446,9 +472,9 @@ pop_close: Close
   reply: It proves your work is good. It just grows at the speed of word of mouth.
 - title: Have a video sales letter
   reply: A video sells when the page under it says the same thing: the same promise, the same price.
-- title: Paid a business coach
+- title: Worked with a business coach
   reply: You left with a plan. Turning it into a path a stranger can follow was still up to you.
-- title: Hired different people over the years
+- title: Hired different people
   reply: A designer, a VA, a freelancer for the funnel. Each part works; together the brand looks inconsistent, and so do the results.
 - title: Had a funnel that used to work
   reply: It brought clients for a while. Then the numbers dropped, and finding out why takes time you don't have.
@@ -460,9 +486,13 @@ yes_title: This is for you if…
 no_title: Probably not for you if…
 note: be honest with yourself here
 
+<!-- 2026-12-14, evening (Miguel, the balance for a reader who already sells): a second line for the one who sells
+     from Instagram or referrals and wants it steady; "every month, not only in the good ones" follows a lead's own
+     words ("cada mes y no de vez en cuando por suerte"). The other four lines are untouched. -->
 ### yes
 
 - People have already paid for what you do. You want more of them, without chasing
+- You already sell, mostly from Instagram or referrals, and you want it to happen every month, not only in the good ones
 - You get attention (followers, likes, messages) but no steady route to bookings
 - Everything runs through you. Your phone, your DMs, your evenings
 - You'd rather have it built for you than learn another tool
@@ -689,7 +719,7 @@ more_link: Just ask
      session."), which needs the amount. "[3] offer graphics" is 3: the Starter already had three visuals. -->
 eyebrow: The Loop Starter
 title: Everything your funnel needs, *decided and built.*
-intro: In four weeks, we find where strangers leave your path, decide with you which offer leads, and build the funnel that lets them book or pay without you having to chase them. Decided with you, done with you, in your name.
+intro: In four weeks, we find where strangers leave your path, decide with you which offer leads, and build the funnel that lets them book or pay without you having to chase them. Decided with you, done with you, whether we build it from scratch or scale what already works.
 card_label: Loop Starter
 from: From
 terms: Fixed before we start.
@@ -711,7 +741,7 @@ after: **After the Starter:** ads, follow-up and automations, once your funnel c
 
 ### outcomes
 
-- title: You'll know where you lose clients.
+- title: You'll know what already works, and where clients drop off.
   text: We map your path the way a stranger walks it and find the step that costs you most: the free call that doesn't convert, the DM that waits two days, the page that doesn't say what you sell.
 - title: One offer will lead.
   text: We look at everything you sell and decide with you what a new client should buy first, and how the rest fits behind it.
@@ -909,7 +939,7 @@ title: Things you *might be wondering*.
 
 eyebrow: One free call
 title: Stop chasing clients. *Let them come, and keep coming back.*
-text: One call. We find where your loop is broken, and what it would take to close it. More on your calendar. Fewer hours in your DMs. A business that keeps going while you do.
+text: One call. We find where your loop is still open, and what it would take to close it. More on your calendar. Fewer hours in your DMs. A business that keeps going while you do.
 button: Talk to us
 small: Free, 30 minutes, nothing to prepare.
 

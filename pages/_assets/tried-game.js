@@ -256,7 +256,19 @@
   // the table is clear: the empty table folds away and the pop-up shows what went where, in four short lists (an empty
   // box shows no list). Closed, the page keeps the last reply and "Send to us" under it.
   const closePop = () => { if (pop.open) pop.close(); };
+  // the result reads the boxes (Miguel, 2026-12-14: "the result reinforces our offer… if nothing worked… this offer is
+  // for you, if all worked and want to focus on scale this is for them"): the fullest group decides the line; "a
+  // little" and "excellently" count together as "works"; a tie is "mixed"
+  const verdict = () => {
+    const g = { works: count('great') + count('little'), none: count('none'), never: count('never') };
+    const top = Math.max(g.works, g.none, g.never);
+    const lead = Object.keys(g).filter((k) => g[k] === top);
+    return lead.length === 1 ? lead[0] : 'mixed';
+  };
+  const resultLine = () => D[`result${cap(verdict())}`] || '';
+  const popResult = pop.querySelector('.tg-pop-result');
   const finish = () => {
+    if (popResult) { popResult.textContent = resultLine(); popResult.hidden = !popResult.textContent; }
     for (const k of KEYS) {
       const ul = pop.querySelector(`[data-list="${k}"]`);
       const items = slips.filter((s) => result.get(s) === k).map(title);
@@ -267,7 +279,7 @@
     play.hidden = true;
     const top = said.getBoundingClientRect().top;
     if (top < 0 || top > innerHeight * 0.6) said.scrollIntoView({ block: 'center' });
-    track('TriedTableCleared', Object.fromEntries(KEYS.map((k) => [k, count(k)])), 'Tried game: table cleared');
+    track('TriedTableCleared', { ...Object.fromEntries(KEYS.map((k) => [k, count(k)])), result: verdict() }, 'Tried game: table cleared');
     // a moment to see the last card land, then the pop-up (never over the form's own pop-up)
     setTimeout(() => {
       if (result.size !== slips.length || document.querySelector('dialog[open]')) return;
@@ -515,6 +527,9 @@
       const names = slips.filter((s) => result.get(s) === k).map(title).join('; ');
       return names && `${label(k)}: ${names}.`;
     }).filter(Boolean);
+    // a cleared table opens with what it says, in the result line's first sentence ("Most of it works.")
+    const says = result.size === slips.length ? resultLine().match(/^.*?[.!?](?=\s|$)/)?.[0] : '';
+    if (says) lines.unshift(says);
     const text = lines.join('\n');
     track('TriedSendClick', { sorted: result.size, total: slips.length, from }, `Tried game: send clicked (${from})`);
     const form = document.querySelector('.lead-form');
