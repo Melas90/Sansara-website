@@ -1048,3 +1048,10 @@ leave your details, same-day reply (2026-11-10)".
   one line on a laptop, two on a phone. The bars follow the scroll on this version; the live site still has the
   once-only move until the next upload. The content plan got a carousel idea for the same thought (C7 in
   12-13-vsl-cutdowns/work/CONTENT-PLAN.md: the four things, each with its place on the page).
+- 2026-12-14, night, Miguel, two fixes on the same round (local only). The line under the bars is gone: "remove…
+  this is AI slop, to put this kind of a small phrase below the section"; no summary line under a section unless he
+  gives the words (`under` stays empty in copy.md, the template keeps the slot). The "You get" strips now line up across
+  the three step cards ("the horizontal lines are not aligned, so please align them"): the cards share four rows with
+  CSS subgrid (picture and week, title, list, strip), so the dashed line, the titles and the strip's top border sit at
+  one height, and the strip text starts at its top. Browsers without subgrid keep the earlier layout. On phone and
+  tablet the cards stack, one strip at the foot of each. Checked: verify ok, screenshots at 1366, 1024 and 390.

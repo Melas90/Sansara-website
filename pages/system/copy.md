@@ -628,11 +628,9 @@ title: We shape your offer, and *optimize four things.*
      below or next to the value bar"): one line under the bars (`under`) says where each of the four goes on the
      reader's page. Our wording. -->
 note: for your clients
-<!-- Same evening (Miguel, looking at that line: "this is not 'you get'. Why this is important, and make it a line"):
-     the line says why the four matter, in one line, after the subtitle's "can't find a reason not to buy". Before:
-     "Then each one gets its place on your page: the result in your headline, your proof, your timeline, and what you
-     do for them." -->
-under: Get these four right, and your clients run out of reasons to say no.
+<!-- Same evening, Miguel, on a line under the bars (first "Then each one gets its place on your page…", then "Get
+     these four right, and your clients run out of reasons to say no."): "remove… this is AI slop, to put this kind of a
+     small phrase below the section". No line under the bars; `under` stays empty. -->
 
 ### rows
 - text: The result your clients want
