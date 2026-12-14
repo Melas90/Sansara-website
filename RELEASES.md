@@ -6,10 +6,44 @@ how it was checked, and what is still open. Newest first. The deploy procedure i
 
 ## Next release (planned 2027-01-15)
 
-On `develop`, not live: `e2e9aa5`, the video's play and progress events (`VslPlay`, `VslProgress` at 25, 50, 75 and
-95 % in `vsl.js`), asked for by Miguel on 2026-12-14 after the release had gone out. It waits for his go for a second
-upload or for the next release. Still open from the backlog: privacy policy and legal notice, cookie consent for the
+Nothing waits on `develop`. Still open from the backlog: privacy policy and legal notice, cookie consent for the
 Pixel (and for Calendly and YouTube on /client-loop/).
+
+## 2026-12-14, second upload
+
+Miguel, the same evening: "ok to build and deploy". A second production upload in the December slot, on his go, with
+what he asked for after the first one. From `feature/hero-button-band` (`e2e9aa5`, `a64469e`, `d28345f`, `f6c3c55`,
+`fb38e7d`, `0a16ccc`). The why is in `decisions.md` (2026-12-14, evening).
+
+- **Live:** https://sansara-media.com, Netlify deploy `6b2030c824adcfd71c9520bc`. **Code:** `main` = `7537f86`, tag
+  `release-2026-12-14b`.
+- **/client-loop/, the subtitle:** "We engineer a system around your offer, connected to your traffic source and
+  tools, made so clear that even someone who's never heard of you can't find a reason not to buy or book your
+  service." "Without losing control." is out.
+- **The balance for a reader who already sells** (/system/ and /client-loop/): six lines stop giving a verdict on
+  her business (after the game, the Starter's intro and first outcome, one new line in "This is for you if…", the
+  call's headline, the close). The loss language about the risk of buying stays.
+- **The card game:** the question is "What have you tried *until now?*"; five card titles lose their struggle
+  words; when the table is clear, one line reads the boxes (mostly works: about scale; mostly didn't work: who this
+  is for; mostly never tried: a clean start; a tie: mixed). `TriedTableCleared` carries `result`.
+- **The film's events:** `VslPlay` on the first play, `VslProgress` at 25, 50, 75 and 95 % (`vsl.js`), next to
+  `ViewContent` at 15 s. For audiences and insight; ads stay optimised for Lead or a booking.
+- **Not in this release:** the monthly consultancy page (/consulting/monthly/).
+- **Checked before** (worktree of `develop` at `7537f86`, pages on localhost): `npm run verify` ok; production
+  build, 15 pages, no `/lab/`, no `/consulting/monthly/`; every page at 1366 and 390 px; the game's result with six
+  sortings at both widths; the form end to end with the POST intercepted; play sends `VslPlay` and `ViewContent`;
+  Impeccable's detector on /client-loop/ and /system/: advisory notes only, one new (a single last word in the
+  Starter's intro), fixed. Kowalski was not run.
+- **Checked after:** the live landing serves the new lines and scripts; /, /system/, /es/sistema/ 200, `/lab/` and
+  `/consulting/monthly/` 404; every page at 1366 and 390 px on the live site; the live form with the POST
+  intercepted; the game's result on a phone width, six sortings; the film plays and sends its events. No test lead
+  was sent for real. The other pages' HTML differs from the build only in Netlify's own form markup.
+- **Known:** Chrissy has not seen the new subtitle, the six lines or the game's new words; the four result lines are
+  ours; a second upload in one month is an exception to the calendar, on Miguel's go.
+- **Open:** the subtitle's next version (his candidates of the evening, undecided); the followers answer ("not a
+  single sale") needs his facts; "Spent plenty of money on an agency or ads" is the owner's to change; the film on
+  the page is the HDR upload, and Miguel finds the SDR one better ("without the light glare"); the open items of
+  the first upload, below.
 
 ## 2026-12-14
 
