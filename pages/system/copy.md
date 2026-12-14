@@ -274,8 +274,13 @@ get_note: As one connected system, or piece by piece.
 
 <!-- 2026-10-22 (owner): the Client Loop Check is off; every free-call button opens the short form, then the calendar. The Check's wording here went back to the call alone. -->
 
+<!-- 2026-12-14, evening (Miguel: the page tackles "more the aversion loss than the positive things… someone that just
+     wants to improve what they have, maybe they don't feel compelled"; his test reader sells high ticket from Instagram
+     without a good infrastructure; "refine a bit yes, the sections"): six lines stop giving a verdict on her business.
+     The loss language about the risk of buying (fixed price, guarantee, stranger test) stays. Here, before: "Know
+     what's really costing you clients, *in one call*." Local only, not live. -->
 eyebrow: Free call
-title: Know what's really costing you clients, *in one call*.
+title: Know what stands between you and more clients, *in one call*.
 lead: You're juggling a lot to keep this business running. The last thing you need is another course. So this call does the work for you. Thirty minutes together on your actual business, your page, your offer, your messages: we look at where clients slip away and decide what to fix first. You leave with:
 fit: Reading this thinking “yeah, that’s me”? Then the call is for you.
 button: Book a free call
@@ -322,7 +327,11 @@ cta: Click the ones you've tried to see what usually happens.
      the budget went quiet.") and "Hired different people over the years" (was: "…together they don't look like one
      business.") now name the outcome, and a tenth card, "Had a funnel that used to work", is new. These three wordings
      are ours, in her calm tone, for her to confirm. -->
-turn: Tried some of it, all of it, or none yet? *It doesn't matter.* They all share the same gap: nobody decided which offer leads and built one path around it.
+<!-- 2026-12-14, evening (Miguel, the balance for a reader who already sells): she has just sorted cards into "worked
+     excellently", and "It doesn't matter" told her that does not count. Before: "Tried some of it, all of it, or none
+     yet? *It doesn't matter.* They all share the same gap: nobody decided which offer leads and built one path around
+     it." -->
+turn: Tried some of it, all of it, or none yet? What worked and what didn't usually comes down to *the same thing:* whether one offer leads and one path is built around it.
 or: or
 next: Let us show you how easy this can be
 photo_alt: Christiane, co-founder of Sansara Media, smiling on the phone at her laptop
@@ -460,9 +469,13 @@ yes_title: This is for you if…
 no_title: Probably not for you if…
 note: be honest with yourself here
 
+<!-- 2026-12-14, evening (Miguel, the balance for a reader who already sells): a second line for the one who sells
+     from Instagram or referrals and wants it steady; "every month, not only in the good ones" follows a lead's own
+     words ("cada mes y no de vez en cuando por suerte"). The other four lines are untouched. -->
 ### yes
 
 - People have already paid for what you do. You want more of them, without chasing
+- You already sell, mostly from Instagram or referrals, and you want it to happen every month, not only in the good ones
 - You get attention (followers, likes, messages) but no steady route to bookings
 - Everything runs through you. Your phone, your DMs, your evenings
 - You'd rather have it built for you than learn another tool
@@ -689,7 +702,7 @@ more_link: Just ask
      session."), which needs the amount. "[3] offer graphics" is 3: the Starter already had three visuals. -->
 eyebrow: The Loop Starter
 title: Everything your funnel needs, *decided and built.*
-intro: In four weeks, we find where strangers leave your path, decide with you which offer leads, and build the funnel that lets them book or pay without you having to chase them. Decided with you, done with you, in your name.
+intro: In four weeks, we find where strangers leave your path, decide with you which offer leads, and build the funnel that lets them book or pay without you having to chase them. Decided with you, done with you, whether we build it from scratch or scale what already works.
 card_label: Loop Starter
 from: From
 terms: Fixed before we start.
@@ -711,7 +724,7 @@ after: **After the Starter:** ads, follow-up and automations, once your funnel c
 
 ### outcomes
 
-- title: You'll know where you lose clients.
+- title: You'll know what already works, and where clients drop off.
   text: We map your path the way a stranger walks it and find the step that costs you most: the free call that doesn't convert, the DM that waits two days, the page that doesn't say what you sell.
 - title: One offer will lead.
   text: We look at everything you sell and decide with you what a new client should buy first, and how the rest fits behind it.
@@ -909,7 +922,7 @@ title: Things you *might be wondering*.
 
 eyebrow: One free call
 title: Stop chasing clients. *Let them come, and keep coming back.*
-text: One call. We find where your loop is broken, and what it would take to close it. More on your calendar. Fewer hours in your DMs. A business that keeps going while you do.
+text: One call. We find where your loop is still open, and what it would take to close it. More on your calendar. Fewer hours in your DMs. A business that keeps going while you do.
 button: Talk to us
 small: Free, 30 minutes, nothing to prepare.
 

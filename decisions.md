@@ -941,3 +941,27 @@ leave your details, same-day reply (2026-11-10)".
   just below the first screen, where the old one started. /system/ keeps Chrissy's hero. Open: whether the subtitle
   should move above the video on laptops (lab first), and his other candidate line, "Your accountable partner for your
   coaching business, whether you're starting from scratch or scaling what already works."
+- 2026-12-14, evening, Miguel, the balance between loss aversion and the reader who already sells (local only, not
+  live). His words: "in this landing page copy, we try to tackle more on the aversion loss than on the positive
+  things. Now the offer looks a bit like people have something that is really not working … someone that just wants
+  to improve what they have, maybe they don't feel compelled by your offer … find a good balance between risk aversion
+  and actually not pushing away people that are willing to scale." His test reader: someone with a high ticket who
+  sells from Instagram, without a good infrastructure, "the target person". Counted on the landing: ten lines about
+  losing clients, "scale" not once. The rule applied: loss language stays where it is about the risk of buying (fixed
+  price, guarantee, stranger test, the burned-by-an-agency answer) and is softened where it gives a verdict on her
+  business. Six lines proposed as A/B; his answer: "refine a bit yes, the sections". Changed in system/copy.md, which
+  feeds /client-loop/ and /system/ (the Spanish page is untouched): (1) after the card game, "It doesn't matter. They
+  all share the same gap: nobody decided…" is "What worked and what didn't usually comes down to the same thing:
+  whether one offer leads and one path is built around it."; (2) the Starter's intro ends "…whether we build it from
+  scratch or scale what already works." (was "in your name"; his own line from the subtitle round, with "we build it"
+  so it does not clash with "not for you if nobody has paid you yet"); (3) outcome 1 is "You'll know what already
+  works, and where clients drop off." (was "You'll know where you lose clients."); (4) one new line in "This is for
+  you if…": "You already sell, mostly from Instagram or referrals, and you want it to happen every month, not only in
+  the good ones" (after a lead's "every month, and not now and then by luck"); (5) the call's headline is "Know what
+  stands between you and more clients, in one call." (was "Know what's really costing you clients…"); (6) the close
+  says "where your loop is still open" (was "is broken"). Left as they are: "…and still don't make a single sale from
+  them" in the followers answer (needs his facts), the small note under the call button ("where you're losing
+  clients"), and the subtitle. Subtitle candidates of the same evening, undecided: "The infrastructure you need to
+  ramp up your coaching offer, streamline sales and increase conversion", "sales funnels, engineered to convert", "we
+  build the infrastructure to convert more clients: a clearer path and less friction to the purchase". Checked by
+  eye at 1366 and 390: no line breaks badly; the two design checks were not run (words only).
