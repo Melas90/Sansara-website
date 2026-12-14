@@ -9,6 +9,33 @@ how it was checked, and what is still open. Newest first. The deploy procedure i
 Nothing waits on `develop`. Still open from the backlog: privacy policy and legal notice, cookie consent for the
 Pixel (and for Calendly and YouTube on /client-loop/).
 
+## 2026-12-14, fourth upload
+
+Miguel: "the additional button… And deploy, and that's all." A fourth production upload in the December slot, on his
+go. From `feature/hero-button-band` (`fc55156`, `3d105d9`, `d3b7b52`). The why is in `decisions.md` (2026-12-14,
+after the third upload, and night).
+
+- **Live:** https://sansara-media.com, Netlify deploy `6b204b5de56376d6f743d010`. **Code:** `main` = `9297aca`, tag
+  `release-2026-12-14d`.
+- **More doors to the call on /client-loop/:** after the four weeks and in the free-call section, the hero's two doors:
+  "Book your free call" opens the calendar directly, "Have a question first? Write to us." opens the form (it feeds the
+  CRM and Netlify's email; Miguel kept it over a WhatsApp link). On a phone the longest stretch without a button went
+  from 9.8 screens to 7.5. Price, its end and the closing band keep "Talk to us".
+- **/system/'s scroll pop-up opens again** (broken since the second upload: `lead.js` called `hasAttribute` on the
+  pop-up's plain object).
+- **Week labels** on the step cards keep their last two words, and "2–3", together.
+- **Checked before** (localhost and a worktree of `develop` at `9297aca`): `npm run verify` ok; production build, 15
+  pages, no `/lab/`, `/consulting/monthly/` or `/pocket/`; every page at 1366 and 390 px; the form with the POST
+  intercepted; the /system/ pop-up at both widths.
+- **Checked after:** the live landing has the three pairs of doors and the fixed `lead.js`; /, /system/, /client-loop/
+  200, `/lab/`, `/consulting/monthly/`, `/pocket/` 404; every page at 1366 and 390 px; the live form with the POST
+  intercepted; each of the three "Book your free call" buttons opens the calendar and each question link the form, at
+  1366 and 390; /system/'s pop-up opens with no errors. No test lead was sent for real.
+- **Known:** four uploads in one day, each on Miguel's go; Chrissy has not seen today's changes.
+- **Open:** Alice's "from scratch" next to "Probably not for you if…", "the pages" in step 2 next to "One sales page",
+  step 1's strip repeating its bullet, support tickets three or five, step 1 wording A or B; whether price and the
+  closing band get the two doors too; the CRM does not keep the form's message or the game's list.
+
 ## 2026-12-14, third upload
 
 Miguel, late the same night: "you can update and deploy now", then "Deploy." A third production upload in the December
