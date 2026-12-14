@@ -311,7 +311,11 @@ photo_alt: Christiane, co-founder of Sansara Media, laughing
      didn't try yet". The two-part callouts it replaces ("and wonder why nobody books", "people download it, then nothing",
      "clicks, but no clients", "and got homework instead", "likes, not bookings", "at night, between sessions", "and nobody
      picks one", "and hope they keep coming") and the old turn ("None of it was wrong. It was never connected.") stay here. -->
-title: What have you *already tried?*
+<!-- 2026-12-14, evening (Miguel: "this game gives a bit desperate vibes"; "maybe it's what have you tried until now, and
+     change a bit the wording… to be less desperate"): the question is his. Before: "What have you *already tried?*".
+     In the game's cards (below, under Game), five titles lose their struggle words; the replies and the boxes stay.
+     Local only, not live. -->
+title: What have you tried *until now?*
 <!-- 2026-11-05 (owner: "click on the tabs to discover"): the note now says that a click shows something; before: "tick yours" -->
 note: click yours to discover
 <!-- 2026-11-06 (owner: "a small call to action like click to see… click in the text to discover, because they are relatable"):
@@ -427,6 +431,9 @@ pop_text: No score, no grade. Your table goes with your message, so our first ch
 pop_send: Send it to us
 pop_close: Close
 
+<!-- 2026-12-14, evening (Miguel, "less desperate"): five titles, before: "Ran ads, on and off", "Answered every DM
+     yourself", "Tried one-on-one high ticket", "Paid a business coach", "Hired different people over the years".
+     "Spent plenty of money on an agency or ads" stays: the owner asked for the money in it. -->
 ### items
 
 - title: Built it all with AI
@@ -435,7 +442,7 @@ pop_close: Close
   reply: People download it. Then nothing leads them from the freebie to the thing you sell.
 - title: Did a free webinar
   reply: People sign up, fewer come live, and without one clear next step at the end, the room goes quiet.
-- title: Ran ads, on and off
+- title: Ran ads
   reply: The clicks arrived, but the leads weren't qualified. No-shows, few sales, and a different result every month.
 <!-- owner, later: "more qualifying about the money, like spend plenty of money on an agency or on ads": in place of
      "Paid an agency for leads", in her words, in the past like the others. The reply is a draft. -->
@@ -445,9 +452,9 @@ pop_close: Close
   reply: The course exists. People still need a reason to pick it, and a simple way to buy it.
 - title: Posted more content
   reply: More people see you. Seeing isn't the same as booking.
-- title: Answered every DM yourself
+- title: Sold through your DMs
   reply: Every sale runs through you, and the evenings go with it.
-- title: Tried one-on-one high ticket
+- title: Offered one-on-one high ticket
   reply: High ticket sells on a call. The call works when the people on it already know what you offer.
 - title: Added one more offer
   reply: Now a stranger has to choose before they can buy, and most don't.
@@ -455,9 +462,9 @@ pop_close: Close
   reply: It proves your work is good. It just grows at the speed of word of mouth.
 - title: Have a video sales letter
   reply: A video sells when the page under it says the same thing: the same promise, the same price.
-- title: Paid a business coach
+- title: Worked with a business coach
   reply: You left with a plan. Turning it into a path a stranger can follow was still up to you.
-- title: Hired different people over the years
+- title: Hired different people
   reply: A designer, a VA, a freelancer for the funnel. Each part works; together the brand looks inconsistent, and so do the results.
 - title: Had a funnel that used to work
   reply: It brought clients for a while. Then the numbers dropped, and finding out why takes time you don't have.

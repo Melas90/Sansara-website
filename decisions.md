@@ -965,3 +965,16 @@ leave your details, same-day reply (2026-11-10)".
   ramp up your coaching offer, streamline sales and increase conversion", "sales funnels, engineered to convert", "we
   build the infrastructure to convert more clients: a clearer path and less friction to the purchase". Checked by
   eye at 1366 and 390: no line breaks badly; the two design checks were not run (words only).
+- 2026-12-14, evening, Miguel, the card game's tone (local only, not live). His words: "this game gives a bit
+  desperate vibes"; then "maybe it's what have you tried until now, and change a bit the wording, evaluate the wording
+  to be less desperate". Read closely: a card's hard reply only appears when she sorts it into "Didn't work at all"
+  (the other boxes answer kindly), so the tone comes from the question and from card titles written as struggles.
+  Changed in system/copy.md (both pages): the question is "What have you tried *until now?*" (his words; was "What
+  have you *already tried?*"), and five card titles: "Ran ads" (was "Ran ads, on and off"), "Sold through your DMs"
+  (was "Answered every DM yourself"), "Offered one-on-one high ticket" (was "Tried one-on-one high ticket"), "Worked
+  with a business coach" (was "Paid a business coach"), "Hired different people" (was "…over the years"). Untouched:
+  the replies, the four boxes, and "Spent plenty of money on an agency or ads", which is the owner's own wording. The
+  titles travel in the Pixel's TriedCardSorted event (content_name) and in the message of the form, so both show the
+  new titles from now on. Open, his idea of the same evening: a result at the end that reads the boxes and points to
+  the offer ("if nothing worked and they are frustrated it's ok, this offer is for you; if all worked and want to
+  focus on scale, this is for them"); words proposed, not built.
