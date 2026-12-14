@@ -1041,3 +1041,10 @@ leave your details, same-day reply (2026-11-10)".
   rule for the bars keeps winning over the once-only move (`:not(.is-scrub)`). Checked: verify ok, bars at five
   scroll points at 1366 and 390, screenshots, Impeccable (no new findings). Open: his Step 1 wording (A now, B "We map
   your offer onto your page, lever by lever…"), urgency only with a real number, tickets three or five.
+- 2026-12-14, late evening, Miguel, the four bars once more (local only). The heading is "We shape your offer, and
+  *optimize four things.*" (his: "They don't need to match, no? I think they need to be optimized"; the VSL keeps its
+  own words). The line under the bars ("this is not 'you get'. Why this is important, and make it a line") is now
+  "Get these four right, and your clients run out of reasons to say no.", across the section under heading and bars,
+  one line on a laptop, two on a phone. The bars follow the scroll on this version; the live site still has the
+  once-only move until the next upload. The content plan got a carousel idea for the same thought (C7 in
+  12-13-vsl-cutdowns/work/CONTENT-PLAN.md: the four things, each with its place on the page).

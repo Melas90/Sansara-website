@@ -609,7 +609,10 @@ method_label: Our *method*.
      The bars carry no figures: they start uneven and grow to the same length ("match"). Place, title and whether the
      middle sentence comes in are hers to decide (decisions.md). To take the section off, delete it from here. -->
 <!-- Same day (owner, asked "the offer" as Miguel says it or "your offer" as the page speaks: "your offer"). -->
-title: We shape your offer, and make sure *four things match.*
+<!-- 2026-12-14, late evening (Miguel: "we shape your offer and make sure the things match. They don't need to match,
+     no? I think they need to be optimized"): his word; the bars already show two raised and two lowered, not four
+     equal. Before: "We shape your offer, and make sure *four things match.*" (the VSL's words, which stay in the film). -->
+title: We shape your offer, and *optimize four things.*
 
 <!-- Same day (owner, on seeing the plain bars: "the bars we used in the VSL are more complete, with raise, maintain
      etc"): each line carries the word and the arrow of the VSL's fuller card (props-v2-with-value-tool.json): Raise,
@@ -625,7 +628,11 @@ title: We shape your offer, and make sure *four things match.*
      below or next to the value bar"): one line under the bars (`under`) says where each of the four goes on the
      reader's page. Our wording. -->
 note: for your clients
-under: Then each one gets its place on your page: the result in your headline, your proof, your timeline, and what you do for them.
+<!-- Same evening (Miguel, looking at that line: "this is not 'you get'. Why this is important, and make it a line"):
+     the line says why the four matter, in one line, after the subtitle's "can't find a reason not to buy". Before:
+     "Then each one gets its place on your page: the result in your headline, your proof, your timeline, and what you
+     do for them." -->
+under: Get these four right, and your clients run out of reasons to say no.
 
 ### rows
 - text: The result your clients want

@@ -228,8 +228,8 @@
         <ul class="sy-match-rows">
           {{#each match.rows}}<li><span class="sy-match-top"><span class="sy-match-what" data-dir="{{{ dir }}}">{{ text }}</span>{{#if action}}<b>{{ action }}</b>{{/if}}</span><i aria-hidden="true"></i></li>{{/each}}
         </ul>
-        {{#if match.under}}<p class="sy-match-under">{{ match.under }}</p>{{/if}}
       </div>
+      {{#if match.under}}<p class="sy-match-under reveal">{{ match.under }}</p>{{/if}}
     </div>
   </section>{{/if}}
   <!-- How it works, as the 1 2 3 4 of working together (owner, 2026-10-26: "there is redundancy between Imagine instead
