@@ -1001,3 +1001,28 @@ leave your details, same-day reply (2026-11-10)".
   the lamp above his head stands out; the SDR upload (vMArDFz46p8, still Unlisted, plays in the embed, 456 s) shows
   white as white. `vsltop.youtube` in client-loop/copy.md is back to the SDR id; the lab pages keep the HDR id. Waits
   for his go for the upload. The poster is unchanged (it was taken from the same take and looks the same).
+- 2026-12-14, late evening, Miguel, a round of landing changes (local only, not live; he: "Start by this and I will
+  continue now"). (1) Order: "the part of 'So you are building a website' goes together with 'But I could do all of
+  this myself', 'But I already have plenty of followers'": on /client-loop/ the website answer now opens the Honest
+  answers, after the price (`## Order` / `website:` in client-loop/copy.md; the section is its own partial,
+  _partials/system-website.html). /system/ keeps it under the client messages, where the owner put it. (2) One line
+  under each client message's tag (`who` in Quote, Quote 2, Quote 3), his facts, our wording in American English:
+  the therapist is the owner of a brick-and-mortar coaching and massage therapy business scaling online so clients
+  book on their own instead of being chased on WhatsApp; Alice a content creator starting her own network marketing
+  business, shaping her offer and her audience from scratch; the business coach getting his first high-ticket sales,
+  with people showing up to his sales calls for the very first time. (3) "Four things match": "when people scroll
+  down, the bars move, so it's a bit dynamic": sy-match.js sets --p from the list's place on the screen, system.css
+  turns it into each bar's length, rows a little after each other, both ways; reduced motion keeps the end lengths,
+  no script keeps the old once-only move. (4) "Your part": "we don't have any part where we talk about the funnel
+  itself… at which step do we build the funnel": week 1 ends with a first draft of the funnel (his "preliminary
+  design", in coaches' words), choosing how the offer reads on the page and which funnel fits it (free community,
+  webinar, freebie or quiz, his list); step 2 is "Approve the plan, then we build" (his "critical decisions before
+  build": offer, funnel, the path from first click to booking; then funnel, pages and every step in between); step 3
+  "Test it, say yes, go live" (yes or change this, the path walked the way different strangers would, a walkthrough
+  with him, the handover). Week numbers kept (four weeks; he said "week 3" for the release). His "3 tickets" not
+  used: the page says five (his decision of the morning). (5) The promise "If it doesn't work, we keep working." ("not
+  correctly phrased… What if after release there is mistakes or problems? Will I be left alone?… a card like honest
+  answers") is an Honest answer card at the end of the price: "What if something goes wrong after launch? Am I on my
+  own?", the same facts; the sand panel drops its background around it (Impeccable: no card in a card). Checked:
+  verify ok, laptop and phone screenshots, the bars at five scroll points both widths, Impeccable on /client-loop/
+  (no new findings after the panel fix). Kowalski not run.

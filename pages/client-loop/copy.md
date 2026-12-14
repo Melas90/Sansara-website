@@ -61,3 +61,11 @@ cta_direct: yes
      email link): a small link that opens our form, so questions land in the CRM and count as a Lead -->
 cta_ask: Have a question first? Write to us.
 cta_number: 2
+
+<!-- 2026-12-14, evening (Miguel: "the part of 'So you are building a website' goes together with 'But I could do
+     all of this myself', 'But I already have plenty of followers' … that goes to the bottom"): on this landing the
+     website answer opens the Honest answers, after the price. Take the section out to put it back under the client
+     messages, as on /system/. -->
+## Order
+
+website: with the honest answers

@@ -622,6 +622,8 @@ html.motion .sy-band-box .sy-hero-mq .mq-track { animation-duration: calc(var(--
 /* 2026-12-14 (review of lab C): the hidden "This works for:" (.sr-only, position: absolute) needs a positioned parent
    here, or inside the phones' side-scroller it stretched a phone's page to 706 px and cut every pop-up opened after it */
 .sy-quote .sy-wa-for { position: relative; }
+/* who this client is, one line under the tag (Miguel, 2026-12-14) */
+.sy-quote .sy-wa-about { margin: 0; max-width: 300px; font-family: var(--font-sans); font-size: 15px; line-height: 1.4; color: var(--brown); text-align: center; text-wrap: balance; }
 .sy-wa-phone .fq-phone-in { height: 480px; }
 .sy-wa-phone .sy-wa-chat { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 10px 12px; }
 .sy-wa-phone .sy-wa-msg p { margin: 0; font-size: 15.5px; line-height: 1.42; color: var(--wa-text); text-wrap: pretty; }
@@ -717,6 +719,13 @@ html.motion .sy-band-box .sy-hero-mq .mq-track { animation-duration: calc(var(--
 .sy-end-vow h4 { margin: 0; font-family: var(--font-sans); font-weight: 800; font-size: 21px; line-height: 1.25; letter-spacing: 0; color: var(--ink); }
 .sy-end-vow p { margin: 0; max-width: 58ch; font-size: 16px; line-height: 1.6; color: var(--brown); text-wrap: pretty; }
 .sy-end-cta { display: grid; gap: 14px; justify-items: start; }
+/* a promise written as a question (Miguel, 2026-12-14): an Honest answer card on the sand panel, like the ones below */
+.sy-end-obj { box-shadow: 6px 6px 0 var(--ink); }
+/* no card in a card (Impeccable, nested-cards): with the Honest answer in it, the panel drops its sand and sits on the page */
+.sy-end:has(.sy-end-obj) { padding-inline: 0; background: none; }
+.sy-end-obj h4 { padding-right: 120px; font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: clamp(24px, 2.8vw, 30px); line-height: 1.15; color: var(--ink); }
+.sy-end-obj > p:not(.sy-sticker):not(.sy-obj-close) { max-width: 58ch; color: var(--brown); text-wrap: pretty; }
+@media (max-width: 520px) { .sy-end-obj h4 { padding-right: 0; padding-top: 18px; } }
 .sy-end-cta .sy-subtext { max-width: 34ch; }
 @media (max-width: 860px) {
   .sy-fine { grid-template-columns: minmax(0, 1fr); gap: 14px; }
@@ -756,6 +765,13 @@ html.motion .sy-match-rows.is-in i::after {
   width: var(--to, 100%);
   transition: width calc(var(--slow) * 1.5 / var(--speed)) var(--ease);
   transition-delay: calc((var(--base) + var(--n, 0) * var(--stagger) * 2) / var(--speed));
+}
+/* Miguel, 2026-12-14: "when people scroll down, the bars move". With sy-match.js the bars follow the scroll: --p runs
+   0 to 1 while the list travels up the screen; each row starts a little after the one above it. */
+html.motion .sy-match-rows.is-scrub li { --pn: clamp(0, calc(var(--p, 0) * 1.45 - var(--n, 0) * 0.15), 1); }
+html.motion .sy-match-rows.is-scrub i::after {
+  width: calc(var(--from, 50%) + (var(--to, 100%) - var(--from, 50%)) * var(--pn, 0));
+  transition: width var(--fast) linear; /* the shorthand also clears the once-only stagger delay above */
 }
 
 /* ---------- One family in a heading (2026-12-13, owner: "include the tips of Impeccable to correct this double font") ----------
