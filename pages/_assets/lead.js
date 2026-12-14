@@ -233,7 +233,8 @@
   const formFirst = document.body.hasAttribute('data-lead-first');
   // one button can be the direct door on a form-first page (Miguel, 2026-12-14, the hero's "Book your free call": "Direct
   // booking call"): [data-book-direct] opens the calendar, every other button keeps the form first
-  const open = (trigger) => (calendarUrl && book && (!formFirst || trigger?.hasAttribute('data-book-direct')) ? openCalendar(trigger) : openForm(trigger));
+  // (the scroll pop-up passes a plain object, not an element: `?.(` keeps it on the form; 2026-12-14 it threw on /system/)
+  const open = (trigger) => (calendarUrl && book && (!formFirst || trigger?.hasAttribute?.('data-book-direct')) ? openCalendar(trigger) : openForm(trigger));
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-book-open]');
     if (!t || !calendarUrl || !book) return; // no booking pop-up here: the link opens Calendly in a new tab

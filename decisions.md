@@ -1077,3 +1077,10 @@ leave your details, same-day reply (2026-11-10)".
   drawn: the line moved 130 px away from its words. Headings with a pen are now their own box
   (`position: relative`, system.css); in the same test the line stays under the words (bars heading, hero, at 1280 wide
   and 1.5 zoom). The live site has had the same weakness since the pen came in; it goes out with this upload.
+- 2026-12-14, after the third upload (local only, not live): the independent review's two fixes that change no words.
+  /system/'s scroll pop-up had thrown since the second upload and never opened: the direct-booking check called
+  `hasAttribute` on the plain object the pop-up passes (`lead.js:236`, now `hasAttribute?.(`); it opens the form again
+  (checked at 1366 and 390, no errors). The week labels on the step cards keep their last two words together (no-break
+  spaces in "then draft", "then build", "go live") and "2–3" whole (a word joiner after the dash), for the narrow
+  label column at 990 to 1024 px. The review's word questions (Alice's "from scratch", "the pages" in step 2, step 1's
+  strip repeating its last bullet) wait for Miguel.
