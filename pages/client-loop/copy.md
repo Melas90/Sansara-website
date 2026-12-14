@@ -34,9 +34,15 @@ note: <optional: one small line under the video>
      what is happening. The label on the video is his idea, after Atomic's "Step 1: Click to watch this video" (the film
      is 7:36). To go back to the photo hero with the video under it, rename this section to `## Vsl` and take vt-b vt-c
      off <body> in client-loop.html. -->
+<!-- 2026-12-14, evening, Miguel, looking at the live page: "You can take image from the unpublished VSL, which is seen
+     better. You can see better without the light glare. What happened?" The page played the HDR upload (wjbboXqWhq8).
+     On a screen without HDR, YouTube makes its own version of it: darker, the white titles and cards turn grey, and the
+     lamp above his head stands out. The SDR upload (vMArDFz46p8, Unlisted, the look approved in the review rounds)
+     shows white as white. Compared on YouTube's own stills of both uploads, at the same moments. Back to the SDR id.
+     Local only until his go. -->
 ## Vsltop
 
-youtube: wjbboXqWhq8
+youtube: vMArDFz46p8
 poster: /assets/video/client-loop-vsl.jpg
 label: Play the video
 title: The sales funnel your coaching business needs, live *in 4 weeks.*

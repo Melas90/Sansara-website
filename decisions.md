@@ -991,3 +991,13 @@ leave your details, same-day reply (2026-11-10)".
   carries `result` (works, none, never, mixed), for audiences only. Tested at 1366 and 390 with six sortings (each
   outcome, all in one box twice): the right line each time, no JS errors, no sideways scroll. On a phone the pop-up
   scrolls to its button, as it did before with fifteen cards.
+- 2026-12-14, evening, second upload: live on Miguel's "ok to build and deploy" (Netlify deploy
+  `6b2030c824adcfd71c9520bc`, `main` = `7537f86`, tag `release-2026-12-14b`; see RELEASES.md). In it: the subtitle,
+  the six lines, the game's new words and result line, the film's play and progress events.
+- 2026-12-14, evening, Miguel, the film on the landing (local only, not live): "You can take image from the
+  unpublished VSL, which is seen better. You can see better without the light glare. What happened?" What happened:
+  the page plays the HDR upload (his "Put the HDR" of the morning). Compared on YouTube's own stills of both uploads
+  at the same moments: on a screen without HDR the HDR upload comes out darker, white titles and cards turn grey and
+  the lamp above his head stands out; the SDR upload (vMArDFz46p8, still Unlisted, plays in the embed, 456 s) shows
+  white as white. `vsltop.youtube` in client-loop/copy.md is back to the SDR id; the lab pages keep the HDR id. Waits
+  for his go for the upload. The poster is unchanged (it was taken from the same take and looks the same).
