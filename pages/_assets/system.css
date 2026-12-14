@@ -548,7 +548,7 @@ html.motion .sy-band-box .sy-hero-mq .mq-track { animation-duration: calc(var(--
 .sy-offer-wrap { display: grid; gap: clamp(40px, 5vw, 64px); }
 .sy-head { display: grid; gap: 18px; justify-items: center; max-width: 760px; margin-inline: auto; text-align: center; }
 .sy-head > * { margin: 0; }
-.sy-offer-intro { font-size: 19px; line-height: 1.6; color: var(--brown); }
+.sy-offer-intro { font-size: 19px; line-height: 1.6; color: var(--brown); text-wrap: pretty; /* no single last word */ }
 .sy-offer { display: grid; gap: 48px; align-items: start; }
 @media (min-width: 960px) { .sy-offer { grid-template-columns: minmax(0, 1fr) minmax(340px, 420px); } }
 .sy-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
