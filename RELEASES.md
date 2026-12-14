@@ -6,8 +6,88 @@ how it was checked, and what is still open. Newest first. The deploy procedure i
 
 ## Next release (planned 2026-12-15)
 
-Not for release yet: the draft page `/consulting/monthly/` (the monthly consultancy on the System design, 2026-11-30) is built into `dist/` but is unapproved, noindex and unlinked; leave it out of an upload, or approve it first (see `decisions.md`, 2026-11-30). Still open from the backlog: privacy policy and legal notice, cookie consent for the Pixel
-(now also for Calendly, which loads ahead of the tap on /client-loop/).
+Nothing on `develop` yet. Still open from the backlog: privacy policy and legal notice, cookie consent for the Pixel
+(and for Calendly, which loads ahead of the tap on /client-loop/).
+
+## 2026-11-10
+
+Owner: "Deploy.", a third release in November, outside the calendar, at her explicit request. From `feature/lead-24h`
+(14 commits, 2026-11-10). The why is on Confluence, "Web · Decision · Lead form: leave your details, same-day reply
+(2026-11-10)", and in `decisions.md` (2026-11-10). It also carries the work that waited since 2026-11-07 (`57df3b9`:
+the handwritten note over the founders' photo gone, the price card says only "You keep the funnel.").
+
+- **Live:** https://sansara-media.com, Netlify deploy `6af39615d856c47a97a41632`. **Code:** `main` = `develop` = `f924a1e`,
+  tag `release-2026-11-10`.
+- **The lead pop-up** (every page, English and Spanish):
+  - every call button opens the form; on /client-loop/ too (`data-lead-calendar` off `<body>`, with a note to put it back);
+    Calendly is the line under the form, "Book an appointment directly" (Pixel `BookingClick`);
+  - kicker "Same-day reply", title "Talk to *us*", intro "Leave your details and we'll come back to you on the same working
+    day. If you prefer, book an appointment directly with the link at the bottom.", a trust line with a green dot "Most
+    people hear from us in less than an hour." (`reply_time`, `.lead-reply`);
+  - step 2 starts with "How should we get back to you?" (Email | WhatsApp, `channel`); the chosen channel's field is
+    required and the other optional, the "(optional)" marks follow (`syncChannel` in `lead.js`); without JavaScript the
+    email stays required;
+  - new optional "Website or Instagram" (`website`); the note shows directly, optional (no "+ Add a note" link); the
+    testimonial and the "Prefer WhatsApp? Message us" line are off (the markup is commented, the copy keys stay);
+  - button "Send, we'll reply today" (`submit`, and `hero.lead_submit` on the System pages); finish screen "Thank you.
+    We'll come back to you within the working day." with the calendar as the second option; privacy line "We only use
+    your details to get back to you."
+- **Fixed on the way:** the channel fieldset (radios, no `.field-error`) broke the form's field check at submit time, and
+  the form then posted natively without validation; `check()` now skips a field with nothing to check. The contact
+  fields' own messages ("Please give us your email/WhatsApp number…") are used when required and empty.
+- **Checked before** (worktree of `develop` at `f924a1e`): `npm run verify` ok; `CONTEXT=production npm run build` without
+  the lab (15 pages); every page at 1366 and 390 px (no JS errors, broken images, sideways scroll or PENDING); the form
+  end to end with the POST intercepted on /client-loop/ (email), /system/ (WhatsApp, +44 7700 900110 joined from the
+  country code) and /es/sistema/ (email): `channel`, `website`, `message`, `interest`, `source`, `utm_source` and
+  `fbclid` carried, the finish screen with the Calendly link filled in; the WhatsApp-chosen path with an empty number
+  shows its own message and does not post.
+- **Checked after:** /client-loop/, /system/, / and /es/sistema/ serve the new pop-up (kicker, button), `lead.js` has
+  `syncChannel`, `site.css` has `.lead-channel`, the 2026-11-07 note is gone, `/lab/` is 404. A test lead ("TEST Claude
+  2026-11-10 (borrar)", +44 7700 900110, channel WhatsApp, website instagram.com/test-claude) went through the live form
+  (POST 200, finish screen); Netlify's `lead` form shows the new fields `channel` and `website` and its last submission
+  at 22:11 UTC.
+- **Known:** the CRM does not show `channel` and `website` yet (they are in the Netlify submission and its notification);
+  the owner's 2026-11-07 decision "phone required on /client-loop/" is superseded: the number is required only when
+  WhatsApp is the chosen channel.
+- **Open:** delete the test lead in the CRM; Meta: a new ad set with "Contact us" and the same promise, €50/day for 7 days,
+  and an instant-form ad set in parallel (the Pixel's `Lead` now fires on send, not on booking); CRM: show the two new
+  fields; Make: an optional first-person acknowledgement email on website leads; Netlify form notification to the
+  owner's email (today the website leads send no email: Make's email is only for the Meta forms).
+
+## 2026-11-07
+
+Owner: "update now and release the landing page on Netlify", a second release in November, outside the calendar, at
+her explicit request. From `feature/hero-button-band`. The why is in `decisions.md` (2026-11-05 to 2026-11-07).
+
+- **Live:** https://sansara-media.com, Netlify deploy `6aeed35c219f1860b43cb139`. **Code:** `main` = `53a528d`,
+  tag `release-2026-11-07`.
+- **Checked before** (clean worktree of `develop` at `53a528d`): `npm run verify` ok; `CONTEXT=production npm run build`
+  without the lab; every built page at 1366 and 390 px (no JS errors, no broken images, no sideways scroll, no
+  PENDING; the only console line is Calendly's `requestStorageAccess` notice on /client-loop/); the /system/ form up
+  to its POST (intercepted; utm_* and fbclid carried, interest "The System"); a tried card with click and Space; the
+  /client-loop/ booking pop-up opens.
+- **Checked after:** /system/ and /client-loop/ serve the new hero, the new note and the Loop Starter, not the old
+  hero; the new `system.css` is live; `/`, `/about/`, `/contact/thanks/` answer 200, `/lab/` and `/docs/` 404. No real
+  test lead: the form, `lead.js`, the booking pop-up and the CRM intake did not change since 2026-11-03.
+
+System pages (`/system/`, `/client-loop/`):
+
+- the hero from the owner's /system/ spec: "For coaches, therapists and course creators who already have paying
+  clients", "The one sales funnel your coaching business *actually needs.*", "Done with you, live in under 4 weeks";
+  nothing under the button; the call button flat ink without the arrow;
+- the handwritten note over the founders' photo says "building your sales funnel, so you don't have to", bigger and
+  with a soft cream glow so it reads on the photo (owner, 2026-11-07: "barely visible");
+- "This works for" band under the hero (agencies, consultants, coaching programmes, high-ticket offers, B2B lead
+  generation, coaches with many offers, anyone burned by a funnel before);
+- "What have you already tried?" with ten cards, a line under each once ticked, and a plain call to click;
+- the Loop Starter offer: five outcomes, the price card from €2,500, what's included in four lists, "You carry none of
+  the risk", not included, "Do I need ads?".
+
+Known and open:
+- three wordings in the tried band ("Ran ads, on and off", "Hired different people over the years", "Had a funnel that
+  used to work") are ours, for the owner to confirm;
+- "Done with you" in the hero and offer, "Done for you" still in the founders' values and the FAQ;
+- the hero's "for coaches, therapists and course creators" against the broader "This works for" band.
 
 ## 2026-11-03
 

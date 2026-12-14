@@ -22,8 +22,10 @@
   <link rel="canonical" href="/system/">
   <meta name="robots" content="noindex, follow">
 </head>
-<!-- data-lead-first (owner, 2026-12-10: "but first, the form"): the buttons open the form, the calendar is the choice
-     under it. Calendly-first from 2026-10-29 to 2026-12-10; to go back, drop data-lead-first (see client-loop/copy.md). -->
+<!-- 2026-11-10 (owner): the buttons open the form ("leave your details, we come back to you within the working day"), not
+     Calendly straight away. 2026-12-10 (owner: "but first, the form"): the booking pop-up is back on the page as the choice
+     under the form (data-lead-calendar builds it, data-lead-first keeps the buttons on the form); 2026-12-14 (Miguel): one
+     button, the hero's, opens it directly (data-book-direct). To book directly from every button, drop data-lead-first. -->
 <body class="c ph sy lp sy-en sy-one" data-lead-first data-lead-calendar="{{{ shared.lead.calendar_url }}}" data-lead-topic="The System" data-lead-submit="{{{ hero.lead_submit }}}" data-hotjar-steps>
   <!-- Standalone landing page: slim header and footer, no menu. Body shared with /system/. -->
   <!-- @include _partials/header-lp.html -->

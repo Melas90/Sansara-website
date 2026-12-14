@@ -48,7 +48,7 @@ stages:
 - step: Step 04
   name: Be remembered
   img: /assets/images/loop-stages/stage-en-3.webp
-lead_submit: Get my free assessment
+lead_submit: Send, we'll reply today
 primary: Talk to us
 secondary: See how it works
 <!-- 2026-11-06 (owner: "remove the text below book your free call"): nothing under the hero button on the English pages,
@@ -919,7 +919,10 @@ small: Free, 30 minutes, nothing to prepare.
      your call here directly. But first, the form." On /system/ and /client-loop/ every button opens the form first; the
      calendar is the second choice under it (lead.html, lead-or-book; lead.js, data-lead-first). Other pages keep the
      shared intro ("We need your contact details to send you the call invite…"). Draft words for the owner to change. -->
-intro: Leave us your details and we'll write to you for a first chat.
+<!-- 2026-12-14, at the merge with the 2026-11-10 form: no intro of its own here any more, so the form shows the shared
+     one, the owner's of 10 Nov ("Leave your details and we'll come back to you on the same working day. If you prefer,
+     book an appointment directly with the link at the bottom."). The draft was: "Leave us your details and we'll
+     write to you for a first chat." -->
 or_book: Or book your call here directly
 
 ## Booking
