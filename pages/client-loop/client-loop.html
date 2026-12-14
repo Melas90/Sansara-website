@@ -7,7 +7,12 @@
   <!-- Contentsquare (Hotjar), owner 2026-10-19: on the System pages only. The plain tag file, no inline script, so the CSP allows it by origin. -->
   <script src="/assets/cs.js" defer></script>
   <link rel="stylesheet" href="/assets/home.css">
+  <!-- the phone frame of the testimonials (2026-12-10), loaded before system.css so the System's own rules win -->
+  <link rel="stylesheet" href="/assets/faq-chat.css">
   <link rel="stylesheet" href="/assets/system.css">
+  <!-- "What have you already tried?" as the game with the moving cards (owner, 2026-12-13: on the landing too) -->
+  <link rel="stylesheet" href="/assets/tried-game.css">
+  <script src="/assets/tried-game.js" defer></script>
   <script src="/assets/vendor/rough-notation.iife.js" defer></script>
   <script src="/assets/home.js" defer></script>
   <script src="/assets/loop.js" defer></script>
@@ -17,9 +22,11 @@
   <link rel="canonical" href="/system/">
   <meta name="robots" content="noindex, follow">
 </head>
-<!-- Owner, 2026-11-10: the buttons open the form ("leave your details, we come back to you within the working day"), not Calendly straight away;
-     put data-lead-calendar="{{{ shared.lead.calendar_url }}}" back on <body> to book directly again (release 2026-10-29). -->
-<body class="c ph sy lp sy-en" data-lead-topic="The System" data-lead-submit="{{{ hero.lead_submit }}}" data-hotjar-steps>
+<!-- 2026-11-10 (owner): the buttons open the form ("leave your details, we come back to you within the working day"), not
+     Calendly straight away. 2026-12-10 (owner: "but first, the form"): the booking pop-up is back on the page as the choice
+     under the form (data-lead-calendar builds it, data-lead-first keeps the buttons on the form); 2026-12-14 (Miguel): one
+     button, the hero's, opens it directly (data-book-direct). To book directly from every button, drop data-lead-first. -->
+<body class="c ph sy lp sy-en sy-one vt-b vt-c" data-lead-first data-lead-calendar="{{{ shared.lead.calendar_url }}}" data-lead-topic="The System" data-lead-submit="{{{ hero.lead_submit }}}" data-hotjar-steps>
   <!-- Standalone landing page: slim header and footer, no menu. Body shared with /system/. -->
   <!-- @include _partials/header-lp.html -->
   <!-- @include _partials/system-body.html -->

@@ -94,14 +94,21 @@ label: This works for
      with many offers, anybody burned with a funnel before"). Before: Referral-based 1:1 practices / Offers that sell in
      DMs / Courses and programmes / Practices with too many offers / Anyone burned by a funnel before / Studios and
      small teams. -->
+<!-- 2026-12-10 (owner: "we will order the testimonials… Atomic Funnels… with the testimonials, they mention something
+     on their list of things"): each testimonial phone now carries the item of this list it proves (`for:` in Quote,
+     Quote 2, Quote 3), in the same order as the list. Two items added so all three are on it: "Therapists" (the hero's
+     eyebrow already names therapists) and "Network marketing" (the owner's word for Alice). To undo, delete those two
+     lines; the phones then still show their tags. -->
 ### items
 
 - Agencies
 - Consultants
 - Coaching programmes
+- Therapists
 - High-ticket offers
 - B2B lead generation
 - Coaches with many offers
+- Network marketing
 - Anyone burned by a funnel before
 
 ## Film
@@ -126,8 +133,19 @@ initial: T
 original: Vinieron solo por la landing. Reservaron por sí mismas, sin que nosotros les contactáramos: no teníamos ni cómo. Antes íbamos cazando clientes uno a uno. Ahora es genial levantarse por la mañana y empezar a ver reservas.
 by: Therapist
 channel: WhatsApp
+for: Therapists
 time: 08:12
 placeholder: Message
+<!-- 2026-12-10 (owner: "the WhatsApp, a bit more native, with some icons of rockets and so on"): WhatsApp's own small
+     touches. `day` is the date chip over the message; `react` is OUR reaction to the client's message, shown under it
+     the way WhatsApp shows one. It is decoration, not part of what the client wrote: never put an emoji in their words.
+     Delete a line to drop it. -->
+day: Today
+react: 🚀
+<!-- 2026-12-10 (owner): "I would also link our IG": one line under the phones. Draft words. -->
+instagram_text: More from us on Instagram:
+instagram_handle: @sansaramedia
+instagram_url: https://www.instagram.com/sansaramedia/
 
 ## Quote 2
 
@@ -139,7 +157,55 @@ note: Based on a client's message.
 initial: B
 by: Business coach
 channel: Client message
+<!-- 2026-12-10: her own words, "after working with many agencies, trying different things and spending a lot of money" -->
+for: Anyone burned by a funnel before
+react: 🙌
 time: 19:46
+
+## Quote 3
+
+<!-- 2026-12-10 (owner): "the screenshot of Alice saying how much she recommends us, below network marketing" (her niche;
+     "the client does"). Alice sent her video testimonial by WhatsApp on 8 Dec 2026 at 18:28 (76 s, in German). The picture
+     is the last frame of our subtitled edit (marketing/content/reels/2026-12/12-08-testimonial-alice, v4), where she says
+     "Also: wärmste Weiterempfehlung." Shown as the video message it was, inside a phone like the other two. She is a client
+     of the consultancy (the Kickstarter), not of the System; "network marketing" is the owner's word for her niche.
+     Shown with her first name and face, as in her own video ("Hi, I'm Alice"). -->
+by: Alice
+<!-- 2026-12-10: "Network marketing" moved from the chat header to the tag above the phone; the header now shows
+     the channel, as on the other two (it was: channel: Network marketing) -->
+channel: WhatsApp
+for: Network marketing
+react: ❤️
+time: 18:28
+duration: 1:16
+said: So: my warmest recommendation.
+image_alt: Alice in her video message, with our subtitle: “So: my warmest recommendation.”
+note: From her WhatsApp video, translated from German.
+
+## Website
+
+<!-- 2026-12-10 (owner), after the 9 Dec review of "a website versus what we do": a small section right under the
+     testimonials, "what this is and what it isn't", with no AI look. Built from the page's own pieces: an "Honest answer"
+     box like the objections further down, beside a WhatsApp phone like the consultancy page's "Real situations".
+     Her words from that chat: "we are not website builders", "the website is the envelope where your offer builds",
+     "the website is the very last part of your path". The answer and the three "isn't" lines are a draft for her to change.
+     The phone is her use case of 10 Dec: a coach who wants a high-ticket offer launched in four weeks (copy, a landing
+     page, a funnel) and sales calls with qualified people, "like we did for ourselves". Our reply says only what the
+     offer includes; "you write, and we review it twice" is the offer's step 3 as it stands. English only (no copy.es.md). -->
+title: “So you're building me a website?”
+answer: Not quite. We're not website builders. Your website is the envelope. What makes a stranger book is what goes inside: what you sell first, to whom, and in which words. That's where we start.
+isnt_title: What it isn't
+close: The page is the last step, not the first.
+case_note: for example
+case_sent: I want to launch my high-ticket coaching offer in four weeks. I need the copy, a landing page and the funnel, and I want sales calls with people who are really a fit.
+case_reply: Then we start with your offer, not the page. In two strategy calls we decide with you who it's for, what they book first, and why they'd pick you. We find the words your clients use and give you the copy structure section by section; you fill in the details, and we write the copy from them. Then we build the page and the booking, and test it as a stranger before launch. It's what we did for our own offer.
+case_leave_label: You leave with:
+case_leave: one page on your domain, a booking that confirms and sends reminders, and a launch kit for your first week. Live in four weeks.
+isnt:
+- A five-page website about you. It's one page with one job.
+<!-- 2026-12-14 (Miguel: "I will remove this"; "this is just the funnel. Traffic goes apart"): one item out. It was:
+     "More visitors. It works with the people who already find you." -->
+- Ads or follow-up emails. Those come later, once people book.
 
 ## Problem
 
@@ -293,6 +359,100 @@ photo_alt: Christiane, co-founder of Sansara Media, smiling on the phone at her 
 - title: Try what you haven't yet
   text: New ideas, picked for your business.
 
+## Game
+
+<!-- 2026-12-13 (owner: "you have not built the bouncing cards… Once you have this, I would like to say yes, and then
+     deploy"): this section moved here from lab/copy.md, so the game shows on /system/ and /client-loop/ (and the lab
+     versions); the Spanish page keeps the tick cards. The four figures from Atomic Funnels' coaching guide (freebie,
+     webinar, ads, high ticket) are NOT on the page: they were never checked against their original source. They wait
+     here; to show one again, put its two lines back under its card as `fact:` and `source:`, once the source is found:
+     Made a freebie: "Static PDF freebies lead to a paid step for under 1% of people. Interactive ones, like this
+       table, for 8 to 18%." (Atomic Funnels' coaching guide, citing Communipass)
+     Did a free webinar: "Live webinars for coaches now get about 18 to 25% of the people who sign up, down from 40 to
+       55% in 2021." (Atomic Funnels' coaching guide, citing Communipass)
+     Ran ads, on and off: "From a cold ad to a high-ticket coaching client, about 0.5 to 2% of people make it."
+       (Atomic Funnels' coaching guide)
+     Tried one-on-one high ticket: "Above about $2,000, people buy after a call, not at a checkout." (Atomic Funnels'
+       coaching guide) -->
+<!-- 2026-12-10 (owner: "instead of they tap the things that they already tried, they need to grab things on a table and
+     draw it into the trash or into the money… like a game… select if they work or didn't work, and then send to us…
+     they stay longer on the landing page and it's interactive"). Lab only: /lab/tried-game/.
+     Later the same day (owner: "tool is super cool… maybe we need an additional bucket, I didn't try… not a score because
+     it's just an assessment… could we put pixel here?"): a third bucket, "Haven't tried"; no score at the end, the
+     sorted table is the start of the assessment; Meta pixel events (lab/tried-game.js). New cards in her words, put in
+     the past like the others: "Got clients from referrals" (replaces "Waited for referrals"), "Have a video sales
+     letter", "Paid a business coach", "Did a free webinar" (hers: "do a free webinar"), "Created a course" ("create a
+     course"), "Tried one-on-one high ticket" ("try it one-on-one high ticket"). The other cards and their replies are
+     the System page's (system/copy.md, section Tried); the replies of the new cards and every line below are drafts.
+     `fact` and `source` (owner: "this thing we got from Atomic Funnels… made a freebie and we put the conversion of the
+     freebie"): figures from Atomic Funnels' coaching guide (Confluence 14417921, §11), some citing Communipass. Not
+     checked by us: find the original source before this goes on a live page. -->
+<!-- "on" (owner, later: "we're changing the System here… add the game also"): on a page whose copy has it, the System
+     body shows this game in place of the tick cards (_partials/system-body.html). A section here replaces the borrowed
+     one whole, so the switch lives in this section, not in Tried. -->
+on: yes
+note: clear the table
+<!-- owner, later: "we say something like, drag the items into the boxes"; the button: "send to us, talk to us, or send us" (her first is used; the other two are one word away) -->
+how: Drag the items into the boxes.
+tap: No mouse? Tap a card and choose.
+table_label: Things coaches try to get clients
+<!-- owner, later: "we can put several buckets… didn't work at all, work a little bit, work excellent, I never tried"
+     (her order and words, in the past like the cards); and "if they are moving and people need to fetch them and put
+     them into the baskets": the cards drift slowly round the table (lab/tried-game.js). -->
+none: Didn't work at all
+little: Worked a little bit
+great: Worked excellently
+never: I never tried
+little_reply: Something's working. We find out what, and make more of it.
+great_reply: Good. We keep what works, and build on it.
+never_reply: Maybe worth a try, maybe not. We'll tell you which, for your business.
+sorted: sorted
+send: Send to us
+send_note: Your table goes with your message, so our first chat starts where you are.
+again: Start again
+<!-- owner, later: "everything is sorted… a new pop-up needs to appear, like, share with us… share and send it to us":
+     once the last card is in a box, a pop-up shows what went where; its title and button are her words. The rest are drafts. -->
+pop_note: table cleared
+pop_title: Share it *with us.*
+pop_text: No score, no grade. Your table goes with your message, so our first chat starts where you are.
+pop_send: Send it to us
+pop_close: Close
+
+### items
+
+- title: Built it all with AI
+  reply: The pieces exist. They just don't connect into one path a stranger can follow.
+- title: Made a freebie
+  reply: People download it. Then nothing leads them from the freebie to the thing you sell.
+- title: Did a free webinar
+  reply: People sign up, fewer come live, and without one clear next step at the end, the room goes quiet.
+- title: Ran ads, on and off
+  reply: The clicks arrived, but the leads weren't qualified. No-shows, few sales, and a different result every month.
+<!-- owner, later: "more qualifying about the money, like spend plenty of money on an agency or on ads": in place of
+     "Paid an agency for leads", in her words, in the past like the others. The reply is a draft. -->
+- title: Spent plenty of money on an agency or ads
+  reply: The money went out every month. The clients it brought in didn't cover it.
+- title: Created a course
+  reply: The course exists. People still need a reason to pick it, and a simple way to buy it.
+- title: Posted more content
+  reply: More people see you. Seeing isn't the same as booking.
+- title: Answered every DM yourself
+  reply: Every sale runs through you, and the evenings go with it.
+- title: Tried one-on-one high ticket
+  reply: High ticket sells on a call. The call works when the people on it already know what you offer.
+- title: Added one more offer
+  reply: Now a stranger has to choose before they can buy, and most don't.
+- title: Got clients from referrals
+  reply: It proves your work is good. It just grows at the speed of word of mouth.
+- title: Have a video sales letter
+  reply: A video sells when the page under it says the same thing: the same promise, the same price.
+- title: Paid a business coach
+  reply: You left with a plan. Turning it into a path a stranger can follow was still up to you.
+- title: Hired different people over the years
+  reply: A designer, a VA, a freelancer for the funnel. Each part works; together the brand looks inconsistent, and so do the results.
+- title: Had a funnel that used to work
+  reply: It brought clients for a while. Then the numbers dropped, and finding out why takes time you don't have.
+
 ## Fit
 
 <!-- 2026-11-02 (owner): rewritten in the situations of the Loop Starter personas, shorter. -->
@@ -349,10 +509,10 @@ method_label: Our *method*.
   text: The first cleans up the offer and decides how your clients say yes. The second checks the page plan before we build. Every step from first click to booking or purchase, mapped and checked before anything is built.
 - title: We build, and you review
   icon: build
-  text: We build your page on your domain and connect how your clients say yes. You get the copy structure section by section; you write, and we review it twice.
+  text: We build your page on your domain and connect how your clients say yes. You get the copy structure section by section; you fill in the details, and we write the copy from them.
 - title: Closing call, handover and five support tickets
   icon: key
-  text: We walk you through everything, and you keep a written guide and every login. Then five support tickets valid for 3 months, a question or a small fix under 30 minutes each.
+  text: We walk you through everything, and you keep a written guide and every login. Then five support tickets, a question or a small fix under 30 minutes each.
 
 ### example_ads
 
@@ -395,6 +555,112 @@ method_label: Our *method*.
   ends: They don't come back, so I chase new ones.
   text: After the booking, the Loop keeps in touch with check-ins, rebooking and the right next offer, so more of them come back.
 
+## Match
+
+<!-- 2026-12-13 (owner: "in the other chat, we made a small screenshot with the value equation with some bars. It could
+     be nice if we add it somewhere as a small section here"): the "four things match" card of the VSL (step three,
+     "we shape the offer"), as a small section between the game and "Your part". Every word is Miguel's, as he says it
+     in the video: "Step three, we shape the offer. We make it extremely specific, how your skills are going to solve
+     this problem and for whom, and make sure four things match. The result they want, how sure they are it will work,
+     how soon they will get it, and how little effort it takes for them." The title joins his first and last clause;
+     the middle one is left out because "this problem" points at the video's step two, which the page does not have.
+     The bars carry no figures: they start uneven and grow to the same length ("match"). Place, title and whether the
+     middle sentence comes in are hers to decide (decisions.md). To take the section off, delete it from here. -->
+<!-- Same day (owner, asked "the offer" as Miguel says it or "your offer" as the page speaks: "your offer"). -->
+title: We shape your offer, and make sure *four things match.*
+
+<!-- Same day (owner, on seeing the plain bars: "the bars we used in the VSL are more complete, with raise, maintain
+     etc"): each line carries the word and the arrow of the VSL's fuller card (props-v2-with-value-tool.json): Raise,
+     Raise, Sooner, Less; `dir` is the arrow beside the line (up or down). There is no "Maintain" in the video's card,
+     so none here. Then (owner: "no need maintain, but not all bars need to get until the end"): the two "up" lines
+     grow long, the two "down" lines shrink short; the lengths are a picture, not figures (system.css, .sy-match). -->
+### rows
+- text: The result they want
+  dir: up
+  action: Raise
+- text: How sure they are it will work
+  dir: up
+  action: Raise
+- text: How soon they will get it
+  dir: down
+  action: Sooner
+- text: How little effort it takes
+  dir: down
+  action: Less
+
+## Part
+
+<!-- 2026-12-13 (owner, a text she sent: "Your part", then: "it's for the Starter Loop with the bouncing elements", and
+     after seeing it in the lab: "can we have a preview in the landing"): what the client does, in three steps, with the
+     time each one takes. Where a page's copy has this section, the System body shows it in the place of "How we work
+     together: the four steps" (_partials/system-body.html): /system/, /client-loop/ and the lab version; the Spanish
+     page keeps the four steps. Her words, as sent, nothing reworded. To take it off again, delete this section (the
+     four steps come back by themselves).
+     NOT SETTLED on 2026-12-13 (decisions.md): one 90-minute kickoff call here against "Two one-on-one strategy sessions";
+     "no tickets" against "Five support tickets"; "Live in four weeks" against "in under four weeks". Settled by Miguel on
+     2026-12-14 ("at least we'll have to have 2 calls… 5 support tickets… I don't need to specify now"; "in 4 weeks"):
+     "**Two strategy calls** with both of us" (was "**One kickoff call** with both of us, 90 minutes"), "No juniors" (was
+     "No juniors, no tickets"), and five support tickets with no period on the page (in How, the price card and What's
+     included; was 3 months), "four weeks" in the shared lines (case, offer intro, FAQ). Later the same day
+     (Miguel: "some of the things we'll have to leave for the call"): the hours line is gone. Who writes the copy
+     (Miguel: "No, we write the copy. We provide you a copy structure to fill the details, and we will complete it from
+     the details of your business"): "**We write the copy** from what you fill in" here (was "**One copy session
+     together,** where we sharpen the headline, the promise and the call to action"), and "you fill in the details, and
+     we write the copy from them" in How, the website phone and the included list (was "you write, and we review it
+     twice"). The `when` notes
+     (Miguel, "Yeah, it's fine"), after the VSL's five steps (we listen; find the gap; shape the offer; choose the
+     funnel; build it and check it): Week 1: we listen / Weeks 2–3: gap, offer, funnel / Week 4: build and check. -->
+eyebrow: Your part
+title: Live in four weeks. *All you have to do is:*
+<!-- 2026-12-14 (Miguel: "we don't need to be so specific… can't [say] exactly the hours… some of the things we'll
+     have to leave for the call"): the line under the cards is gone. It was: "About seven hours of your time, across four
+     weeks." To bring a line back, add `under:` here. -->
+<!-- 2026-12-13 (owner, on seeing it beside a reference: "icons in this section, no? And maybe we can put approximate
+     weeks"): one icon of the page's own set per card (`icon`), and when each step happens (`when`, the handwritten
+     note in the card's corner). The weeks are hers to give: nothing on the page says how the four weeks split, so
+     they are PENDING and not guessed. Delete a `when` line to drop the note from that card. -->
+<!-- Same day (owner, on the line icons: "no, we need higher quality icons, you can take the 3D or something better"):
+     `picture` is one of Miguel's 3D clay icons from the VSL library (orange, black, cream; set 2), copied to
+     /assets/images/icons-3d/ as <name>.webp with its width at 320 px high (`picture_w`). Our pick per step, hers to
+     change: the armchair with the speech bubble (tell us), the puzzle (your pieces, fitted together with us), the
+     stairs with the flag (go live). A card without `picture` falls back to its line `icon`. -->
+
+### steps
+
+- title: Tell us about your business
+  icon: chat
+  picture: armchair-talk
+  picture_w: 305
+  when: Week 1: we listen
+  items:
+  - "**One short questionnaire.** Tap answers and short typed answers, about 45 minutes"
+  - "**Your clients, in their words:** paste what they've said or written to you"
+  - "**What you've tried,** so we never propose what already failed"
+  - "**Two strategy calls** with both of us"
+  - "That's where your offer, your story and your proof come from"
+- title: Fill in your page, with us
+  icon: pen
+  picture: puzzle
+  picture_w: 379
+  when: Weeks 2–3: gap, offer, funnel
+  items:
+  - "**You get the structure of your page,** already laid out"
+  - "**One question and one example** for every spot"
+  - "You fill in only what you know best: your story, your method, your clients' results"
+  - "**We write the copy** from what you fill in"
+  - "You never start from a blank page"
+- title: Say yes, and go live
+  icon: key
+  picture: staircase
+  picture_w: 332
+  when: Week 4: build and check
+  items:
+  - "**One WhatsApp group** with both of us. No juniors"
+  - "Your offer, your funnel and your page each arrive for a **yes, or change this**"
+  - "We check it from start to finish, the way a stranger would see it"
+  - "**Everything in your name:** your page, your booking tool, your logins"
+  - "**You're not left alone.** We're still there if something comes up"
+
 ## Price
 
 <!-- 2026-10-26 (owner): the first package, in her words. Price as given; VAT not stated. -->
@@ -423,21 +689,24 @@ more_link: Just ask
      session."), which needs the amount. "[3] offer graphics" is 3: the Starter already had three visuals. -->
 eyebrow: The Loop Starter
 title: Everything your funnel needs, *decided and built.*
-intro: In under four weeks, we find where strangers leave your path, decide with you which offer leads, and build the funnel that lets them book or pay without you having to chase them. Decided with you, done with you, in your name.
+intro: In four weeks, we find where strangers leave your path, decide with you which offer leads, and build the funnel that lets them book or pay without you having to chase them. Decided with you, done with you, in your name.
 card_label: Loop Starter
 from: From
 terms: Fixed before we start.
 <!-- 2026-11-07 (owner): "remove the one or two clients… keep the funnel". Was: One or two clients pay for it. You keep the funnel. -->
 card_line: You keep the funnel.
-card_small: You'll know the price from the call. Bigger projects get a fixed written quote within 24 hours.
+<!-- 2026-12-13 (owner: "yes the price is fixed, so line goes"): the small line under the card's button is off. It read:
+     "You'll know the price from the call. Bigger projects get a fixed written quote within 24 hours." -->
 included_heading: What's included
 platform: **Built where you already are:** WordPress, Kajabi, Systeme.io or a custom-coded page, at no extra charge.
 ownership: **100% yours:** everything in your own accounts.
-risk_heading: You carry none of the risk
+<!-- 2026-12-13 (owner: "soften up your carrying of the risk, I think I will just remove that part"): the heading over
+     the two boxes is off; she does carry a risk, that nobody buys. The boxes stay, and the guarantee stays as it is
+     ("I prefer to leave it in a gray area, like can"). It was: risk_heading: You carry none of the risk -->
 not_included_title: Not included
 not_included: Ad spend, software subscriptions and follow-up email sequences. Those come after your funnel converts, as a separate step.
-ads_q: Do I need ads for this to work?
-ads_a: No. People already find you: followers, referrals, DMs. Right now most of them wait in your messages for an answer. The launch kit sends them to your new page from week one. Ads come later, to bring more people to a page that already works.
+<!-- 2026-12-13: "Do I need ads for this to work?" and its answer moved to the FAQ (FAQ items), word for word: it is a
+     question, and it stood among the offer's notes. -->
 after: **After the Starter:** ads, follow-up and automations, once your funnel converts. We don't send ads to a page that doesn't.
 
 ### outcomes
@@ -451,14 +720,14 @@ after: **After the Starter:** ads, follow-up and automations, once your funnel c
 - title: They'll book or pay, even when you're busy.
   text: We build the page and the booking or checkout, from scratch or on what you have, and test it as a stranger before it goes live.
 - title: It's yours.
-  text: Everything in your name, a written guide, and three months of support.
+  text: Everything in your name, a written guide, and five support tickets.
 
 ### card_points
 
 - Strategy and offer, decided with you
 - Your funnel, built or fixed on your tools
 - Launch kit and a stranger test before you go live
-- 3 months of support, all in your name
+- Five support tickets, all in your name
 
 <!-- 2026-11-06 (owner, going through the four lists line by line): "two one-on-one strategy sessions"; the offer review
      "after interviewing and studying your offer"; testimonials "collected and written up, if you don't have it, it's
@@ -497,15 +766,16 @@ after: **After the Starter:** ads, follow-up and automations, once your funnel c
   - "A launch kit: bio link, 3 story frames and a DM reply with your link"
   - A one-on-one closing call and a written guide
   - All logins handed over
-  - Five support tickets over three months
+  - Five support tickets
   - Two rounds of changes included
 
 ### risks
 
 - title: If it doesn't work, we keep working.
   text: After launch, a stranger can book or pay you end to end. If they can't, we keep working at no cost until they can. We don't guarantee sales; nobody honest can. We guarantee a stranger can buy from you.
-- title: The price doesn't move.
-  text: You hear it from the free call, before anything starts. It doesn't change after.
+<!-- 2026-12-13 (owner: "the piece for the call? remove that. Like price does not change"): the second promise is off
+     the page. It read: "The price doesn't move." / "You hear it from the free call, before anything starts. It doesn't
+     change after." -->
 
 ### included
 
@@ -523,7 +793,7 @@ after: **After the Starter:** ads, follow-up and automations, once your funnel c
   text: Built by us, on your domain.
 - title: Copy structure and review
   icon: pen
-  text: We give you the structure, section by section. You write, and we review it twice.
+  text: We give you the structure, section by section. You fill in the details, and we write the copy from them.
 - title: One integration: how your clients say yes
   icon: book
   text: A booking calendar or a checkout, connected to your page, with its confirmation (and course access, if you sell online).
@@ -535,7 +805,7 @@ after: **After the Starter:** ads, follow-up and automations, once your funnel c
   text: We walk you through everything, and you keep a written guide and every login.
 - title: Five support tickets after delivery
   icon: ticket
-  text: A question or a small fix under 30 minutes each, valid for 3 months.
+  text: A question or a small fix under 30 minutes each.
 
 ## Why
 
@@ -621,9 +891,17 @@ title: Things you *might be wondering*.
 - q: I'm not technical at all. Problem?
   a: That's the whole point. We build, connect and launch everything, and you never touch it. We explain what's happening in plain words.
 - q: I don't have an audience or a big following. Does this still work?
-  a: Yes, that's one of the main situations we build for. If you don't have an audience yet, the system starts with getting you seen by the right people. If you do, it starts by turning that attention into bookings.
+<!-- 2026-12-14 (Miguel: "this is just the funnel. Traffic goes apart… She can bring the audience with ads, or she can use her
+     organic audience"), his words tidied. It was: "Yes, that's one of the main situations we build for. If you don't have
+     an audience yet, the system starts with getting you seen by the right people. If you do, it starts by turning that
+     attention into bookings." -->
+  a: Yes. The funnel works with your main source of traffic: SEO, Instagram, email lists, referrals or ads. Bringing the people is a separate step, once the infrastructure is in place.
+<!-- 2026-12-14 (Miguel: "I remove… do I need ads for this to work?"): the question and its answer are gone (moved here
+     from the offer section on 2026-12-13). The answer was: "No. People already find you: followers, referrals, DMs.
+     Right now most of them wait in your messages for an answer. The launch kit sends them to your new page from week
+     one. Ads come later, to bring more people to a page that already works." -->
 - q: How long until it's live?
-  a: About four weeks. We'll give you a realistic timeline for your case on the free call.
+  a: Four weeks. We'll give you a realistic timeline for your case on the free call.
 - q: What does working with you look like?
   a: If you want your system built after the call, we agree on the setup and a fixed price. You tell us about your offer and how you like to work, and we build, connect and launch everything for you. At the end we walk you or your team through it until you can run it yourselves. Everything is in your name from day one.
 
@@ -634,3 +912,26 @@ title: Stop chasing clients. *Let them come, and keep coming back.*
 text: One call. We find where your loop is broken, and what it would take to close it. More on your calendar. Fewer hours in your DMs. A business that keeps going while you do.
 button: Talk to us
 small: Free, 30 minutes, nothing to prepare.
+
+## Lead
+
+<!-- 2026-12-10 (owner): "people still like some chit chat… a funnel-like form again: leave us your data, or you can book
+     your call here directly. But first, the form." On /system/ and /client-loop/ every button opens the form first; the
+     calendar is the second choice under it (lead.html, lead-or-book; lead.js, data-lead-first). Other pages keep the
+     shared intro ("We need your contact details to send you the call invite…"). Draft words for the owner to change. -->
+<!-- 2026-12-14, at the merge with the 2026-11-10 form: no intro of its own here any more, so the form shows the shared
+     one, the owner's of 10 Nov ("Leave your details and we'll come back to you on the same working day. If you prefer,
+     book an appointment directly with the link at the bottom."). The draft was: "Leave us your details and we'll
+     write to you for a first chat." -->
+or_book: Or book your call here directly
+
+## Booking
+
+<!-- The booking pop-up (_partials/book.html), opened from "Or book your call here directly" in the form. Moved here from
+     client-loop/copy.md on 2026-12-10 so /system/ has it too; without `button:` the call buttons keep "Talk to us" and
+     open the form (on 29 Oct the landing's buttons said "Book your free call" and opened Calendly straight away). -->
+title: Pick a time for your *free call*
+intro: 30 minutes, free. An info call, not a sales call.
+loading: Loading the calendar…
+<!-- 2026-11-02: shown when the calendar has not appeared 8 s after the pop-up opened (slow phone or network) -->
+slow: Taking a while? Write to us on WhatsApp instead.

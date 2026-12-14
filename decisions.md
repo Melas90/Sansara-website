@@ -440,3 +440,481 @@ What: see `RELEASES.md` 2026-11-10. Supersedes 2026-10-29 (Calendly direct on th
 `<body>` brings it back), 2026-11-07 (phone required on the landing: now only when WhatsApp is the chosen channel),
 2026-10-25 (the testimonial beside the button, the "Prefer WhatsApp?" line). Confluence: "Web · Decision · Lead form:
 leave your details, same-day reply (2026-11-10)".
+- Owner, 2026-11-30: **a page for the monthly consultancy, on the System page's design** ("compare with our system page,
+  can be very similar", then "build the offer with what you know for my consultancy"). She had compared the consultancy's
+  HTML draft with a competitor's page and found hers "a bit more AI"; the System page already has the things that page
+  lacks (the founders' photo, the handwritten hello, the tick cards). Built as a DRAFT at `/consulting/monthly/`
+  (`pages/pocket/`, body `_partials/pocket-body.html`), from the System page's own sections and classes, no new CSS:
+  hero, band, a slot for the video (VSL Run 4, PENDING until recorded), "What have you already tried?" with the things
+  Growth buyers say they tried, the method chart, the three stages ("made for the middle", her wording: "the sweetest for
+  them. Still, we can talk"), the offer with one price card, the Vault under "Together with our support, you get the
+  Sansara Vault" (her wording), the two "Honest answer" boxes, the honest fit, how starting works, FAQ, closing band.
+  **Not linked from the menu, noindex, and the form never opens by itself on this page.** No client messages: no client of
+  this offer has given written permission.
+- Owner, 2026-11-30, while it was being built: **"Book your free trial"** and a charge afterwards. The draft says "Start
+  your free trial", 7 days free, then €400 a month. **Open with Miguel before it ships:** the trial length (7 days, or
+  the full month she mentioned), €400 flat or "from", the payment step that takes the card and starts the trial (today
+  every button opens the contact form with "Consulting" preselected), the offer's name, and the video script (Run 4),
+  which still says "pay your first month, full refund in 7 days".
+
+## 2026-12-10: the System pages, website vs. what we do, phones and the form first (local only, not live)
+
+- **Testimonials as WhatsApp phones** (owner: "one of the phones with the WhatsApp with the testimonials… so it makes
+  less AI", like the consultancy page). "What our clients write to us" keeps both messages and their notes, now inside the
+  phone frame of /consulting/monthly/ (faq-chat.css, loaded before system.css on /system/, /client-loop/ and
+  /es/sistema/). The status bar shows each message's own time; on a phone the two sit in a row you swipe.
+- **"So you're building me a website?"** right under the testimonials (owner, 9 Dec: "just below the testimonials, a
+  small section, please no AI slop, of what is this and what it is not"; her lines "we are not website builders" and
+  "the website is the envelope"). An "Honest answer" box (answer, "What it isn't" in three lines, "The page is the last
+  step, not the first.") beside a phone with her use case of 10 Dec: a coach who wants a high-ticket offer launched in
+  four weeks, with copy, a landing page and the funnel, and sales calls with people who fit; our reply, and "You leave
+  with". English only. All words are a draft for her: copy section Website in system/copy.md.
+  **Open:** the use case asks for "compelling copy", but step 3 of the offer says "you write, and we review it twice",
+  and the reply says so. If the System now writes the copy, step 3, the included list and the reply change together.
+- **The form first, the calendar second** (owner: "people still like some chit chat… leave us your data, or you can
+  book your call here directly. But first, the form"). On /system/ and /client-loop/ every button opens the form,
+  "Leave us your details and we'll write to you for a first chat."; under it "Or book your call here directly" opens
+  the booking pop-up with Calendly in the same frame. `<body data-lead-first>` + lead.js; the Booking copy moved from
+  client-loop/copy.md to system/copy.md without `button:`, so the landing's buttons say "Talk to us" again (they said
+  "Book your free call" and opened Calendly from 29 Oct). Other pages keep their form as it was. Calendly now also warms
+  up on /system/ for visitors who stay (as on the landing since 3 Nov).
+- **Checks run** (owner: "run the two skills, like Impeccable"): Impeccable's detector 44 findings before, 47 after (new:
+  WhatsApp's own grey, bubbles read as cards in a card, the box's hard shadow, all known; the one real one, a lone word,
+  fixed). Kowalski's animation review: the form→calendar switch replayed the whole entrance and flashed the backdrop, so
+  it now swaps inside one frame (`.is-swap`). Its other findings are proposals, not applied.
+- **Lab: /lab/system-impeccable/** (owner: "sort out the things Impeccable flagged and make a version improved"). Same
+  body and words as /system/, only lab/system-imp.css: the orange italic ending ("the stress on the last words", in her
+  words) kept in the hero and the closing band; elsewhere the stress words keep their serif, orange and pen line, set
+  upright (owner: "you keep the stress words on the different font, no?"; first try had them in the heading's letters);
+  a step darker on the menu link, the WhatsApp link in the form and the footer titles; no lone last words; three
+  paragraphs held to ~65 characters. Detector: 46 → 23, the rest being her choices (shadows, cream, band), the two italic
+  headings kept, WhatsApp's grey and the bubbles. Waiting for her to pick what goes to the real page.
+- **A third phone: Alice's video recommendation** (owner: "the screenshot of Alice saying how much she recommends us,
+  below network marketing"; "the client does"). The last frame of our subtitled edit of her WhatsApp video (8 Dec,
+  1:16), shown as a video message, with "So: my warmest recommendation." under it. She is a consultancy (Kickstarter)
+  client, not a System client; "network marketing" is the owner's word for her niche. Copy section Quote 3.
+- **Our Instagram under the phones** (owner: "I would also link our IG"): "More from us on Instagram: @sansaramedia".
+- **The testimonials follow "This works for"** (owner: "we will order the testimonials… Atomic Funnels… with the
+  testimonials, they mention something on their list of things"). Atomic labels each case study with the kind of
+  client from its "This Works For" list (our band was built from that list on 6 Nov). Each phone now carries the band
+  item it proves, as a ticked word between two ink lines like the band, and the phones follow the band's order:
+  Therapists (the therapist), Network marketing (Alice), Anyone burned by a funnel before (the business coach, "after
+  working with many agencies… spending a lot of money"). "Therapists" and "Network marketing" were added to the band so
+  every tag is on it (**to confirm**: "Network marketing" in a list of who it works for is a positioning call). Alice's
+  chat header now shows "WhatsApp" like the others. The Spanish page is unchanged. The research is on Confluence,
+  "Competitor reference: Atomic Funnels" v3 (14417921), §10–12.
+- **WhatsApp phones a bit more native** (owner: "the WhatsApp, we make it a bit more native with some icons of rockets
+  and so on"). On the System testimonials and the consultancy's "Real situations": a "Today" chip over the chat, one
+  emoji reaction under a message (ours, never inside a client's words: 🚀 therapist, ❤️ Alice, 🙌 business coach; on the
+  situations 🔥 🚀 🙌 🎬 👀 🔧 🧭, one per case), and the clip and camera in the input bar; the situations got the input
+  bar the testimonials already had. `day`, `react` and `placeholder` in the copy; delete a line to drop it.
+- **Lab: /lab/tried-game/** (owner: "instead of tapping the things they already tried, they grab things on a table and
+  drag them into the trash or into the money… like a game… and then send to us"; "they stay longer on the landing page
+  and it's interactive"). The ten "already tried" cards lie on a table; the visitor drags each into the bin (didn't
+  work) or the jar (worked), or taps it and chooses; the System's own "what usually happens" line shows after each;
+  "Send it to us" opens the form with the sorted table in the note and in the hidden "answers" field. On a phone the
+  bin and the jar stay at the bottom of the screen. Words in lab/copy.md (section Game), all drafts. Not on a real page
+  until she picks where (the System page, or the consultancy page, where the section was dropped in v3).
+- **lead.js: a note that already has words opens by itself** in step 2 of the form (for the game's table). Before, the
+  note row could also reappear over a note already opened when the form was reopened; now both follow one rule.
+- **VSL** (owner, later: "my offer is a coaching offer, not really the funnel build, I will try a VSL first"): read as
+  the consultancy's VSL (Run 5, written) going first. The System's VSL skeleton is on Confluence, "VSL · Run 6 · The
+  System (Loop Starter) · DRAFT" (27295745), waiting, with her line at the top. To confirm which she meant.
+- **Lab: /lab/tried-game/, second round** (owner, same day):
+  - **Four boxes** in her words and order: "Didn't work at all", "Worked a little bit", "Worked excellently", "I never tried".
+    They replace bin / haven't tried / jar. Icons: a bin, a jar with one coin, a money bag, a bulb.
+  - **The cards move** ("if they are moving and people need to fetch them and put them into the baskets").
+    - They drift slowly round the table and bump into each other.
+    - A card stops while the pointer is on it, while it is focused and while its choice is open.
+    - Only with motion allowed; with reduced motion the table lies still.
+  - **"Drag the items into the boxes."** is the instruction.
+  - **Buttons:**
+    - Under the table: "Send to us" (her first of "send to us, talk to us, send us").
+    - In the pop-up: "Send it to us".
+  - **The pop-up.** When the table is clear ("a new pop-up needs to appear… share and send it to us"), a pop-up
+    titled "Share it with us." shows what went where (no score) and opens the form with the table in the message.
+  - **New card about money** ("more qualifying about the money, like spend plenty of money on an agency or on ads"):
+    "Spent plenty of money on an agency or ads", in place of "Paid an agency for leads". Its reply is a draft.
+  - **Atomic figures** sit on four cards (freebie, webinar, ads, high ticket) with the source named. They are unchecked:
+    find the original source before this goes on a live page.
+  - **Meta pixel custom events:**
+    - TriedGameStart;
+    - TriedCardSorted {content_name, bucket};
+    - TriedTableCleared {counts};
+    - TriedSendClick {sorted, total, from}.
+
+    They are for audiences and insight only: ads stay optimised for Lead or a booking. The pixel is silent on localhost.
+  - Still a lab page: where it goes (the System page or the consultancy page) is hers to choose.
+- **Lab: /lab/tried-game/, third round** (owner: "implement everything with the things that we have seen in Impeccable…
+  each bucket a small colour grading, because they are all brown now"; "can we have a pixel if people interact with it?"):
+  - **Impeccable.**
+    - The page takes body.imp and lab/system-imp.css, the same fixes as /lab/system-impeccable/: stress words upright,
+      footer titles a step darker.
+    - The title's "already tried?" was orange-dk on the brown band, too dark to read (a real contrast fault from
+      system.css). It is now orange.
+    - The detector went from 19 flags to 16. What is left are her choices: hard paper shadows on the 15 cards, and cream.
+  - **One tone per box**, graded from dull to bright: ash for "Didn't work at all", gold for "Worked a little bit",
+    orange for "Worked excellently", peach with a dashed edge for "I never tried". The same tones mark the choice
+    buttons, the reply line and the pop-up's four lists. Tokens only (gold, orange, peach, mixes of on-dark and ink).
+  - **Pixel.** TriedGameView (the table came into view, once) and TriedGameStart {how: drag | tap | key} (the first
+    touch of a card, once) join TriedCardSorted, TriedTableCleared and TriedSendClick. They are for audiences only.
+- **System page, next version in the lab: /lab/system-impeccable/** (owner, after the list of her own choices that read
+  as AI: "you can do 1 to 3. The serif font, you can change it… we don't need to correct everything, but maybe a little
+  bit"; "we're changing the System here… add the game also").
+  - **1. Soft shadows.** The hard block shadows (price, objections, the four steps, the price card, the game's cards)
+    become the site's own soft shadow (--shadow-float). The ink edges stay.
+  - **2. Upright stress words.** They stay orange and in the serif. Italic only in the hero and the closing band (from
+    the first round).
+  - **3. No label above a heading.** The handwritten "How it actually works", "The Loop Starter", "Good questions" and
+    "One free call" are hidden; "Loop Starter" stays on the price card. The game's "clear the table" and "table cleared"
+    are hidden too. "For coaches, therapists and course creators who already have paying clients" moves under the
+    hero's button. Kept: "Hi, we're Miguel and Chrissy.", "be honest with yourself here", "Honest answer", the photo notes.
+  - **Serif: Besley** (a sturdy Clarendon with real italics) in place of Newsreader, which Impeccable lists among
+    overused faces. The files are in pages/_assets/lab/fonts for now.
+  - **The game replaces the tick cards** on this version, through _partials/tried-game-play.html (shared with
+    /lab/tried-game/) and game.on in lab/copy.md. The turn, the three ways and "Let us show you how easy this can be"
+    stay under it. The floating "Get in touch" button hides while the game is on screen (on a phone it sat on a box).
+  - **Impeccable:** /system/ 46 flags, this version 7. Left on purpose: the hero and closing italics, WhatsApp's greys
+    and bubble, the cream background, the moving band.
+  - **Not changed:** /system/, /client-loop/ and /sistema/ render exactly as before.
+  - **To make it live:** the rules go into system.css, Besley into brand/fonts + tokens.css, the game copy into
+    system/copy.md. One step, once she says so.
+  - **Learned:** a section in lab/copy.md replaces the borrowed section whole; it does not add keys to it.
+
+## 2026-12-13: "Your part" on the Loop Starter lab page (local only, not live)
+
+- Owner (a text she sent, then: "it's for the Starter Loop with the bouncing elements"): **what the client does, in three
+  steps**, under "Live in four weeks. *All you have to do is:*": 1 Tell us about your business, 2 Fill in your page, with
+  us, 3 Say yes, and go live, five lines each, and under the cards "About seven hours of your time, across four weeks."
+  Her words as sent, nothing reworded: lab/copy.md, section Part.
+- **Where:** only on /lab/system-impeccable/ (the version with the moving cards). It stands in the place of "How we work
+  together: the four steps" (our placement, to confirm: two lists of steps one after the other would repeat each other);
+  the link "Let us show you how easy this can be" lands on it. /system/, /client-loop/ and /es/sistema/ keep the four
+  steps and look exactly as before (the body shows "Your part" only where the copy has `part.title`).
+- **Look:** nothing new. Three of the white cards of "What's included" side by side (one column on a phone), the
+  offer's orange number beside each step's title, her bold words in ink, the time line under the cards. "Your part"
+  above the heading is in the copy but hidden on this version (no label above a heading, 10 Dec). Rules: lab/system-imp.css (8).
+- **Not settled: the new words and the rest of the page disagree in four places** (shown to her, nothing changed):
+  - one 90-minute kickoff call "with both of us" here; "Two one-on-one strategy sessions" in What's included and "In two
+    strategy calls" in the website phone;
+  - "you fill in… one copy session together" here; "you write, and we review it twice" in the website phone (and in the
+    four steps on the real pages). This is the copy question left open on 10 Dec;
+  - "No juniors, no tickets" here; "Five support tickets over three months" in What's included;
+  - "Live in four weeks" here; "in under four weeks" in the hero and the offer intro.
+- **Also for her:** "Everything in your name" is a line in card 3 (prospects ignore it, and it is already on the page
+  four times); whether the WhatsApp group is now part of the offer (left out in brackets on 5 Nov) and belongs in What's
+  included; whether "about seven hours" counts the free call and the closing call.
+- Checked: `npm run verify`; the section seen at 1440 and 390. Impeccable and Kowalski not run yet (a video render was
+  using the laptop).
+- Same day, on seeing a reference's "Your part" (dark, gradient text, placeholder pictures; judged a template look, its
+  structure good) — owner: **"icons in this section, no? And maybe we can put approximate weeks."**
+  - **Icons:** one of the page's own line icons at the top of each card, over a dashed line: speech bubbles (Tell us),
+    the pen (Fill in your page), the key (Say yes, and go live). `icon` in lab/copy.md, section Part.
+  - **Weeks:** a handwritten note in the card's top right corner (`when`). The split of the four weeks is hers to give
+    and is nowhere on the page, so the three values are PENDING and the notes stay empty. Shown to her as a preview
+    only: Week 1 / Weeks 2 and 3 / Week 4 (our proposal, not in the copy).
+- Same day, after the lab version — owner: **"can we have a preview in the landing"** (read as: show it on the landing
+  itself; no upload). "Your part" moved from the lab to the real pages, locally: its words to system/copy.md (section
+  Part, before Price), its rules to the end of system.css. It now shows on **/client-loop/ and /system/** (they share
+  the body) and on the lab version; /es/sistema/ keeps the four steps. On the real pages it wears their look: the
+  handwritten "Your part" above the heading and the italic orange ending. To take it off, delete the section Part.
+  **Not for release as it is:** the four disagreements above and the three empty week notes come first. Nothing
+  committed, nothing deployed.
+- Same day, on the line icons — owner: **"no, we need higher quality icons, you can take the 3D or something better."**
+  The three cards now carry Miguel's 3D clay icons from the VSL library (set 2; orange, black, cream), copied to
+  pages/_assets/images/icons-3d/ as webp, 128 px high on the card (104 px on a phone): the armchair with the speech
+  bubble (Tell us about your business), the puzzle (Fill in your page, with us), the stairs with the flag (Say yes, and
+  go live). Our pick from the fifteen, hers to change: `picture` in system/copy.md, section Part. The library has no
+  page, pen or tick; a closer fit for card 2 would be a new drawing in the same style. The VSL folder was only read.
+- Same day — owner: **"you have not built the bouncing cards… And when you touch on them, I want the elements to be
+  interactive, somehow. Once you have this, I would like to say yes, and then deploy."**
+  - **The game is on the real pages** (locally): /client-loop/ and /system/ show the moving cards in place of the tick
+    cards; /es/sistema/ keeps the tick cards. Its files left the lab folder (pages/_assets/tried-game.js and .css), its
+    words are in system/copy.md (section Game). On the real pages it wears their look (hard orange shadows, the
+    handwritten "clear the table").
+  - **The four Atomic Funnels figures are off the page** (freebie, webinar, ads, high ticket): never checked against
+    their original source. They wait as a comment in system/copy.md, section Game.
+  - **The cards answer the touch:** a pressed card lifts and its neighbours step aside; a touch on the bare table
+    scatters the cards near it; a card let go over the table lands there and keeps the speed of the hand, so it can be
+    thrown and knocks the next one on; all slow back to the calm drift. Dropped outside the table it goes back, as
+    before. Only with motion allowed. A thrown card loses keyboard focus, or it would lie still.
+  - **Tested in a headless browser, mouse at 1440 and touch at 390:** drift, press, throw, tap and choose, drag into a
+    box, no script errors, no sideways scroll. Not yet tried by hand on a real phone.
+  - **Before a deploy:** her yes on the page; the four disagreements in "Your part" (calls, copy, tickets, four weeks);
+    Impeccable and Kowalski; a commit of the System work without the pocket draft; the release through sansara-deploy
+    (one production release a month, on the 15th; the last was 2026-11-07).
+- Same day, on the guarantee — owner: "when we say that we guarantee a stranger can buy from you, does it mean that they
+  will buy or they can? … I don't want to give any guarantees that I will get sales"; then, on our clearer versions:
+  **"No, I prefer to leave it in a gray area, like can"**, and **"soften up your carrying of the risk, I think I will
+  just remove that part."** The guarantee stays word for word ("We don't guarantee sales; nobody honest can. We guarantee
+  a stranger can buy from you."), with its two boxes. The heading **"You carry none of the risk" is off** the English
+  pages (kept as a comment in system/copy.md). Not changed, flagged to her as leaning towards "will": outcome 4 "They'll
+  book or pay, even when you're busy." and the box title "If it doesn't work, we keep working."
+- **The name is "Loop Starter"** (owner: "if we call it the Loop Starter, then it needs to be the Loop Starter"; "in the
+  VSL I say starter loop"). Checked in the VSL's script and subtitles (read only): it says "We call it the Loop Starter.
+  Live in four weeks, from 2,500 euros", 22 times "Loop Starter", never "Starter Loop". The page says "Loop Starter" too.
+  Still on the page under other names, to settle with her: "The Loop", "the system", "your loop".
+- Same day, on the end of the offer section, once the heading was gone — owner: **"This last part is not properly
+  designed… try to do without the AI slop. Impeccable style… some kind of FAQ, identify which section this will
+  belong… this part seems unfinished."** Each piece went where it belongs, word for word:
+  - **Small print under "What's included":** "Built where you already are", "100% yours", "Not included" and "After the
+    Starter" are one quiet block of four notes, two by two on a hairline, set left like the lists. "Not included" and
+    "After the Starter" used to stand apart, one above the button and one under it.
+  - **"Do I need ads for this to work?" is in the FAQ** (after the audience question): it is a question.
+  - **The offer closes on one sand panel:** the two promises on the left, one over the other ("If it doesn't work, we
+    keep working." and "The price doesn't move."), the button and its small line on the right. Before: two boxes of
+    unequal height with nothing over them, a row of notes, a centred button, a last line. One column on a phone.
+  - English System pages (and the lab versions, same body); the Spanish page has its own price box. Rules at the end of
+    system.css (.sy-fine, .sy-end). Seen at 1440 and 390.
+- Same day, the value bars — owner: **"in the other chat, we made a small screenshot with the value equation with some
+  bars. It could be nice if we add it somewhere as a small section here."** Built as a small section, `## Match` in
+  system/copy.md (local only, not live):
+  - **Source:** the "four things match" card of the VSL, step three (videos/vsl-client-loop/edit/06-the-five-steps, read
+    only). Words are Miguel's as spoken: the title "We shape the offer, and make sure *four things match.*" joins his
+    first and last clause; the four lines are his ("The result they want", "How sure they are it will work", "How soon
+    they will get it", "How little effort it takes"). His middle sentence ("We make it extremely specific, how your
+    skills are going to solve this problem and for whom") is left out: "this problem" points at the video's step two.
+  - **Look:** the page's own, not the video's dark app window: heading left, four lines with an orange bar each right,
+    one column on a phone. No label above the heading, no figures. The bars start uneven and grow to the same length
+    when the section comes into view ("match"); all full without motion.
+  - **Place (our pick, hers to change):** between the game and "Your part", so it reads "our part, then your part" and
+    the backgrounds alternate (dark, cream, sand). The other candidate: just above the offer.
+  - English System pages (/system/, /client-loop/, lab versions); the Spanish page is untouched. Rules at the end of
+    system.css (.sy-match). Seen at 1440 and 390, the bar motion measured; Impeccable on /client-loop/: 14 findings,
+    the same 14 as before the section (none from it). Kowalski not run yet.
+  - Open with her: the title ("the offer" as he says it, or "your offer" as the page speaks), whether the middle
+    sentence comes in (it needs a small rewording), the place.
+- Same day, on seeing the new section's heading — owner: **"remember to include the tips of Impeccable to correct this
+  double font… AI slop."** A heading is now set in one family on the English System pages (local only, not live):
+  - **What changed:** the stress words of the h1 and every h2 are in the heading's own face and weight (Hanken Grotesk
+    800), no longer the italic serif. They keep the orange and the pen line under them. One rule at the end of
+    system.css, on pages whose body has `.sy-one`: /system/, /client-loop/ and their two lab versions.
+  - **Impeccable's tips behind it:** typeset: "use the fewest roles and families that make the hierarchy unmistakable",
+    no "second family without a clear role it alone can perform"; the detector's "italic serif display" finding.
+    Detector on /client-loop/: 14 findings before, 7 after (the seven italic-serif headings are gone; left: WhatsApp's
+    grey in the phones, three line lengths, the cards in the phones, cream, the moving band).
+  - **This replaces** her word of 10 Dec for the lab ("you keep the stress words on the different font, no?"), and the
+    brief's "italic serif word in headlines" on these pages. The hero and the closing band changed too; to take them
+    out, or all of it, the rule is one line.
+  - **Not touched:** the Spanish page, "in your pocket" (same .sy-en class, so the rule got its own class), the home,
+    the serif in running text (the hero's subtitle, the game's closing sentence). Seen at 1440 and 390.
+- Same day, the second promise at the end of the offer — owner: **"the piece for the call? remove that. Like price
+  does not change."** "The price doesn't move." / "You hear it from the free call, before anything starts. It doesn't
+  change after." is off the English System pages (kept in a comment in system/copy.md, Price, risks). The closing panel
+  now holds one promise ("If it doesn't work, we keep working.") beside the button. Still on the page, not touched, to
+  ask her: the small line on the price card, "You'll know the price from the call. Bigger projects get a fixed written
+  quote within 24 hours."
+- Same day, the value bars again — owner: **"the bars we used in the VSL are more complete, with raise, maintain etc."**
+  Each line now carries the word and the arrow of the VSL's fuller card (props-v2-with-value-tool.json): The result
+  they want, up, Raise; How sure they are it will work, up, Raise; How soon they will get it, down, Sooner; How little
+  effort it takes, down, Less. There is no "Maintain" in the video's card, so none on the page. Arrows are drawn (a
+  mask in the accent colour), not font characters. Seen at 1440, 390 and 340.
+- Same day, her answers to the batch — owner: **"yes the price is fixed, so line goes. No need maintain, but not all
+  bars need to get until the end. Regarding the font follow Impeccable guideline. Your offer."**
+  - **Price card:** the small line under its button is off ("You'll know the price from the call. Bigger projects get a
+    fixed written quote within 24 hours."; kept in a comment in system/copy.md). Still on the card and to ask her,
+    since the price is fixed: "From" before €2,500.
+  - **Bars:** no "Maintain". The two we raise grow long (to the end, and nearly), the two we cut shrink short, each the
+    way its arrow points; lengths are a picture, not figures.
+  - **Font:** Impeccable's guideline stands for every heading of the English System pages, the hero and the closing
+    band included (one family). The serif stays in running text (the hero's subtitle, the game's closing sentence): one
+    role, and the detector raises nothing on type (7 findings, none typographic).
+  - **Bars heading:** "We shape your offer, and make sure *four things match.*" (was "the offer", as Miguel says it).
+- Same day, where the VSL lives — owner, after the options (Netlify, YouTube, Vimeo, Bunny) and Bunny's pricing page:
+  **"I will use Bunny then."** The 7 min 36 s VSL goes on Bunny Stream, not in the repo and not on Netlify (a video
+  that size would eat the 300 monthly Netlify credits all sites share; at zero every site pauses). Netlify keeps
+  hosting the site. Pricing page read that day: "$1 Monthly Minimum", storage "From $0.01/GB", delivery "From
+  $0.005/GB", encoding free, 14-day trial without a card.
+  - **Plan:** she opens the account (her email, her payment); the web version (normal colour, not HDR) is uploaded
+    there; the landing plays it in the film slot under the hero (_partials/system-film.html, off since 26 Oct), with
+    film.js's 15-second watch event kept. netlify.toml's Content-Security-Policy needs the library's own host added.
+    No Bunny API key in this repo (public).
+  - **Waiting for:** the final VSL (the other chat was still on v2 of the final at 20:53), the Bunny account, her
+    words for above the video (the Film section's words describe the old 90-second film), and whether /system/ gets
+    it too or only /client-loop/.
+- Same day, later — owner (after her partner's point that YouTube shows no ads, can be embedded and is free):
+  **"YouTube is free."** **YouTube replaces Bunny** for the VSL: unlisted on YouTube, no Bunny account. Prepared, off
+  until the video is up (local only, not live):
+  - **Player:** under the hero of /client-loop/ only (vsl.* in client-loop/copy.md; /system/ and the Spanish page don't
+    get it). Our own poster and one round play button; nothing loads from YouTube before the visitor presses play (no
+    Google request or cookie before that click, tested: 0 requests before, the player from youtube-nocookie.com after).
+    assets/vsl.js sends one standard ViewContent at 15 s of real watching, as film.js did; a plain embed plays
+    untracked if YouTube's script is blocked. Styles at the end of system.css (.sy-vsl).
+  - **netlify.toml:** the Content-Security-Policy now allows www.youtube.com (the player's script) and
+    www.youtube-nocookie.com / www.youtube.com (frames). Not testable locally (the dev server sends no such header):
+    check on the live page after the release.
+  - **To switch on:** the `## Vsl` lines described at the end of client-loop/copy.md (YouTube id, poster frame, label;
+    heading and small line optional).
+  - **Open with her:** the privacy page (soon/privacy.html) does not mention YouTube yet; a page that plays a YouTube
+    video should, in her or her adviser's words (not written by us).
+- Same day, later — split with the VSL chat (agreed between the two chats, for the owner to see): that chat owns the
+  video files, the YouTube uploads and test, the play-button options for Miguel and the poster; this chat makes every
+  change in this repo and that chat does not edit it. That chat proposes three buttons on the poster (A pulse ring,
+  B pill with his first line, C muted 8-second teaser with "Click to listen"); the landing gets the one she or Miguel
+  picks, nothing built until then. Poster for the page: that chat's frame at 7.3 s of the hook (1600x900). The id goes
+  in only once the kept upload is Unlisted (a private video can't play on the page; the private test is not used).
+- Same night, 23:00 — Miguel ("offload the info to the other agent"): this chat now also owns the YouTube test and the
+  play button; the VSL chat stops touching both. State: two private tests on the Sansara Media channel (SDR and HDR,
+  title, audience and description set; no thumbnail, comments or embedding check yet) and one unsaved duplicate draft.
+  Next, all with Miguel: he compares the two tests on his phone and the Surface (the VSL chat recommends SDR, the look
+  approved in every review round); the kept one goes Unlisted with the 1280x720 thumbnail, comments off, embedding on;
+  the other test and the duplicate are deleted only with his OK; he picks button A, B or C (the VSL chat recommends C).
+  Whether it ships on 15 December is decided with him under the release rules. Upload sheet and files stay in
+  marketing/videos/vsl-client-loop/edit/play-button/ (read from there, not edited from here).
+- Same night — Miguel (relayed by the VSL chat): "I want it to continue putting in the video and finalizing the landing
+  page". The VSL is on in /client-loop/ (local, not committed, not live): `## Vsl` in client-loop/copy.md with the SDR
+  test upload (it plays once Unlisted; the HDR one is only an id swap), poster = his smile at 7.3 s, 1600 x 900
+  (pages/_assets/video/client-loop-vsl.jpg), screen-reader label "Play the video", no heading or line above it until
+  she or he gives the words. Button: the plain round one until A, B or C is picked. Checked: no YouTube request before
+  the click, the player loads the SDR upload after it; Impeccable shows the same 7 known flags, none from the video;
+  Kowalski's animation standards → hover scale only with a real mouse, a 0.97 press response, neither with motion off.
+- Same night — Miguel: "put the video in unlisted": the SDR test upload is Unlisted on the Sansara Media channel (done in
+  Studio, checked: YouTube's embed lookup answers for it), so the landing's player plays it. HDR test and duplicate draft
+  untouched.
+- Same night — owner: "should the VSL go as hero like Atomic Funnels? or the very first thing with a title". Built in the
+  lab only, two placings of the same video hero (her words unchanged, the live landing unchanged):
+  **A** /lab/client-loop-vsl-a/: the video takes the founders' photo's place (video left, her words right; on a phone
+  the video on top). **B** /lab/client-loop-vsl-b/: Atomic's order, centred: the handwritten hello and the headline,
+  the video, the button, then the subtitle; the small "For coaches, therapists…" line is left out in B (hers to keep or
+  drop); sized so the button is still on a laptop's first screen. How: system-body.html shows the video hero where the
+  copy has vsltop.youtube (only pages/_lab/vsl-top/copy.md, read by the two lab pages); styles in
+  assets/lab/client-loop-vsl.css. Checked: /client-loop/, /system/, /es/sistema/ and the Impeccable lab build byte for
+  byte the same as before; play works on B; Impeccable on A and B shows the same 7 known flags. Once she picks, the
+  live landing gets `## Vsltop` instead of `## Vsl` and the chosen rules move into system.css.
+
+## 2026-12-14: Miguel's hero words for the landing, lab C (local only, not live)
+
+- Miguel (relayed by the VSL chat, settled in the morning, two changes later the same day) on layout B: title "The sales
+  funnel your coaching business needs, live in 4 weeks." ("actually" out: "doesn't bring much"; the 4 weeks in the big
+  title "like Atomic Funnels", because in the subtitle "you barely see it"); subtitle "**Without losing control.** Your
+  offer, made so clear that even someone who's never heard of you can't find a reason not to buy or book your service."
+  ("Built with you" out of the hero: "maybe it's clearer at the bottom, in the other section, when we explain what they
+  need to do"); on the video "1 · Start here / Watch the video (7 min)" (his idea, after Atomic's "Step 1: Click to
+  watch this video"); button under it "Book your free call" ("is nice"; he also liked "Continue to book your call").
+- Built in the lab only: **C** /lab/client-loop-vsl-c/ = B with those words, the label in a dark pill on the poster
+  (bottom left on a phone, clear of his face; left and centred on a laptop) and the step number 2 in the button's orange
+  circle. The stressed "in 4 weeks." never wraps, so the pen's underline reads. Words in pages/_lab/vsl-top-c/copy.md
+  (vsltop.title, subtitle, start, start_note, cta, cta_number win over hero.* only where set); the live hero words
+  (Chrissy's, 5 Nov) are untouched, and /system/ would keep them even once the landing takes his (the landing's own
+  copy.md can carry vsltop.*). Checked: /client-loop/, /system/, /es/sistema/, lab A and B byte for byte the same;
+  play works on C (no YouTube request before the click); title, video, button and the bold line fit a 1440 x 900 first
+  screen; Impeccable shows the same 7 known flags; verify ok.
+- Open before it can go on the landing: Chrissy sees the title that replaces hers; "in 4 weeks" (hero) vs "in under four
+  weeks" (offer, Loop Starter, the case); "Book your free call" on a button that opens the form first (her 10 Dec
+  decision) or the calendar straight away; "Built with you" now has to be carried by "Your part"; layout B said outright;
+  play button A, B or C (C now has the label instead). Miguel asked for it on develop "and the release version, maybe"
+  and for a last review with "Ultra Code agents": both wait for a go given in this chat.
+- Captions under the three testimonial phones and the "So you're building me a website?" placement: the VSL chat's
+  proposals, not picked by Miguel yet, not built ("tens of thousands" only if the coach said it).
+- 08:20 — Miguel (relayed by the VSL chat): "Put the HDR. In 4 weeks. It's nice. Book your free call. I think you have
+  the website thing. It's connected to Calendly." The kept upload is the HDR one: the VSL chat set wjbboXqWhq8 to Unlisted
+  at 08:25 (checked from outside); the landing's and lab C's id change from vMArDFz46p8 to it once the VSL chat's
+  read-only review of lab C is in (no page changes while it runs). The SDR test stays Unlisted and the duplicate draft
+  untouched until he says to delete them. "In 4 weeks" stays in the hero; "in under four weeks" further down not
+  answered. "It's connected to Calendly" reads as: the button opens the calendar; Chrissy's 10 Dec form-first decision
+  is the other side, so the button keeps the form first until she or he says otherwise in so many words. He has not seen
+  the play-button options A, B, C (the VSL chat points him to them). Still open: Chrissy seeing the title; layout B
+  said outright.
+- Same morning, fixes from the VSL chat's read-only review of lab C (report: marketing/videos/vsl-client-loop/edit/
+  play-button/hero-review 2026-12-14/REVIEW.md), each measured before and after in a headless Edge:
+  - Phones (/system/, /client-loop/, labs): the hidden "This works for:" in each phone tag stretched a phone's page to
+    706 px once the phones had appeared (every pop-up opened after that was cut). `.sy-quote .sy-wa-for { position:
+    relative; }` in system.css: 390 wide after scrolling the whole page, at 320, 360 and 390.
+  - Alice's phone: her video made the content 506 px in a 480 px screen, so the message bar was cut. Her video bubble
+    76% → 68% of the chat: 480 in 480 at 1440 and 390.
+  - The lead form put the cursor in the bots' trap (bot-field, first input in the form) since 27 Sep, live: typed
+    letters went there. lead.js focuses the first input that isn't hidden or tabindex -1: the name field (checked on lab C
+    and /client-loop/). The same line is on develop (lead.js line 120) and needs the same fix at the merge.
+  - Lab C hero: the video is also capped by the window height on a laptop (min(760px, max(420px, (100svh − 424px) ×
+    16/9))): the button is on the first screen at 1440×900, 1440×790, 1366×768, 1366×650 and 1024×768 (it was below
+    the fold at 1366×768). The label's size follows the video's width (container query at 620 px), so a small video
+    gets the small label at the bottom left, clear of his face. The hero's subtitle and button come in on load in their
+    stagger (they waited for the first scroll near the fold). The hello stays on one line down to 320 px.
+  - Video: the HDR upload wjbboXqWhq8 in /client-loop/ and the three lab pages (Miguel: "Put the HDR"); plays, no
+    YouTube request before the click.
+  Checked: verify ok; Impeccable on lab C the same 7 known flags; /system/ and /es/sistema/ HTML unchanged.
+- Same morning, Miguel (relayed, about 09:40): "We release tomorrow. We will correct everything… at least we'll have to
+  have 2 calls… 5 support tickets during maybe 1 month, 2 months. I don't need to specify now… book your free call. It
+  could be a form where they give the data… and in below I give them the direct access if they want to book directly."
+  Applied in system/copy.md (shared by /system/ and /client-loop/): "Your part" step 1 "**Two strategy calls** with
+  both of us" (was "**One kickoff call** with both of us, 90 minutes"); step 3 "No juniors" (was "No juniors, no
+  tickets"); five support tickets with no period in How step 4, the outcome "It's yours.", the price card point and
+  What's included (and the unused `included` list); "four weeks" in the case, the offer intro and the FAQ ("Four weeks.
+  We'll give you…", was "About four weeks"). Not applied, waiting for an owner: Chrissy's /system/ hero line "Done
+  with you, live in under 4 weeks" (the VSL chat's proposal: "live in 4 weeks"); "About seven hours of your time"
+  (counted with one 90-minute call?); "One copy session together" against "you write, and we review it twice" (A/B);
+  the form's words after "Book your free call" (they come with develop's form at the merge). The flow stays form first
+  with the direct booking under it. Telling the two doors apart in the data: after the merge, on develop's form.
+- Same morning, later — Miguel (relayed): "Yeah, it's okay. Direct booking call." The hero's "Book your free call" opens
+  the booking calendar straight away; every "Talk to us" button keeps the form first (Chrissy's 10 Dec rule, changed
+  for this one button by him). How: `cta_direct: yes` in the hero copy puts data-book-direct on that button
+  (system-body.html, data-source "hero: book directly"); lead.js opens the calendar for a [data-book-direct] button on a
+  form-first page. The two doors in the data: a booking now also sends the data-source of what opened the calendar, as
+  content_category on the Pixel's Lead and Schedule (content_name stays "calendly booking", as the ads read it) and as
+  a second Hotjar event "Calendly: booked via <door>". Tested in lab C: hero → calendar, header "Talk to us" → form, a
+  simulated booking → content_category "hero: book directly". Not built yet, waiting for his pick: a small line under
+  the button (his idea: "you can always reach us by email"; the VSL chat's: "Have a question first? Write to us." as a
+  link to our form). Calendly's own cookie notice still covers part of the pop-up on a phone; hiding it is a consent
+  question for the owners (backlog), not changed.
+- Same morning — Miguel ("Okay, I agree", to the VSL chat's proposal; his first idea was an email link): under the
+  hero's "Book your free call" (calendar), a small text link "Have a question first? Write to us." that opens our form
+  (data-source "hero: question first", so its leads are told apart too). Lab C only (vsltop.cta_ask); tested: the link
+  opens the form with the cursor in the name field, the button opens the calendar.
+- Same morning — Miguel (relayed): "we don't need to be so specific… can't [say] exactly the hours… for the copy… I will
+  interview them, I will guide them with some questions, I will provide them some structure. They need to provide me a
+  first draft, and we will iterate over it… some of the things we'll have to leave for the call". Applied (the VSL
+  chat's wording of it, which he saw): "Your part" step 2 "**You write a first draft,** and we improve it together" (was
+  "**One copy session together,** where we sharpen the headline, the promise and the call to action"); "you write a
+  first draft, and we improve it together" in the website phone's reply, How step 3 and the included list (was "you
+  write, and we review it twice"); the line "About seven hours of your time, across four weeks." is gone (the template
+  now shows that line only where it is set). The three `when` notes stay PENDING, which the page does not show. Left for
+  the owners: the FAQ "If you don't have an audience yet, the system starts with getting you seen" against "More
+  visitors. It works with the people who already find you" (her words, A/B).
+- Same morning, correction — Miguel (relayed): "No, we write the copy. We provide you a copy structure to fill the
+  details, and we will complete it from the details of your business." The "first draft" wording of the entry above is
+  undone in all four places (back to "One copy session together…" in Your part and "you write, and we review it twice"
+  in the website phone, How step 3 and the included list) until his words for it are settled (the VSL chat's proposal:
+  "you fill in the details, and we write the copy from them"). The hours line stays out; the `when` notes stay
+  PENDING (Week 1 / Weeks 2–3 / Week 4, or none: his answer to come). Also to come, in his words: the funnel does not
+  bring the audience ("Traffic goes apart… She can bring the audience with ads, or she can use her organic audience…
+  'It works with people who already find you'… that's not true"): the website box's "More visitors. It works with the
+  people who already find you." and the FAQ answers on audience and ads.
+- Same morning — Miguel (relayed, his words tidied by the VSL chat, which he did not object to), applied in
+  system/copy.md (/system/ and /client-loop/):
+  - Copy work: "Your part" step 2 "**We write the copy** from what you fill in" (was "**One copy session together,**
+    where we sharpen the headline, the promise and the call to action"); "you fill in the details, and we write the copy
+    from them" in the website phone's reply and How step 3, and "You fill in the details, and we write the copy from
+    them." in the included list (all were "you write, and we review it twice"). "Two rounds of changes included" stays.
+  - Website box, "What it isn't": "More visitors. It works with the people who already find you." out ("I will remove
+    this"; "this is just the funnel. Traffic goes apart"). The other two items stay (to confirm he meant the item, not
+    the box).
+  - FAQ: the audience answer is now "Yes. The funnel works with your main source of traffic: SEO, Instagram, email lists,
+    referrals or ads. Bringing the people is a separate step, once the infrastructure is in place." The question "Do I
+    need ads for this to work?" and its answer are gone ("I remove… do I need ads for this to work?"). A comment in
+    system-body.html still mentions that question's move to the FAQ; left as it is, so the parked Spanish page is not
+    touched.
+  Checked on both pages: the new words show, the old ones are gone; verify ok. Still to come: the `when` notes.
+- Same morning, last copy points — Miguel (relayed): the "What it isn't" box stays (only the "More visitors" item went).
+  Week notes on "Your part" ("Yeah, it's fine"), after the VSL's five steps: "Week 1: we listen", "Weeks 2–3: gap,
+  offer, funnel", "Week 4: build and check" (were PENDING, not shown). Checked at 1440 and 390: the handwritten notes
+  fit beside the 3D icons. verify ok. All copy points from the review are now settled or applied, except the owners'
+  permissions (title, Alice, quote 2, privacy page).
+- 12:40 — Miguel, in this chat: "Primero de todo, despliega la página web con el vídeo VSL… Desplégalo" (and, relayed
+  from the VSL chat, on what he takes on by going live today: "Yeah, I accept all these things that you're telling me":
+  Chrissy has not seen the new landing title; Alice's OK for face and name and the two other clients' permissions are
+  not on file; /privacy/ is "Coming soon"; this release takes the December slot, a day before the 15th). So:
+  - The December work is committed on feature/hero-button-band, without the "in your pocket" page and its lab pages
+    (unapproved; they stay on disk, untracked). `.netlify/` is ignored.
+  - develop merged into the branch: the form is the owner's of 10 Nov (kicker "Same-day reply", her intro, the channel
+    choice, "Website or Instagram", "Send, we'll reply today"). One link under it: on the System pages "Or book your call
+    here directly", which opens the booking pop-up in place (and still sends the Pixel's BookingClick). The System's own
+    draft intro for the form is dropped for hers. The "Prefer WhatsApp?" line under the form stays off, as since 10 Nov.
+  - The landing is lab C: `## Vsltop` in client-loop/copy.md (his words, the HDR upload), vt-b vt-c on <body>, the
+    hero's rules moved from the lab file into system.css (the lab file keeps placing A). /system/ keeps Chrissy's hero.
+    The subtitle is his settled one ("Without losing control. Your offer, made so clear…"); the afternoon's idea of a
+    line for people who already sell (after a lead's feedback) is not settled and not in.
+  Checked on /client-loop/: the hero at 1440×900, 1366×768, 390×844 and 320×640 (button on the first screen, no
+  sideways scroll after the whole page); hero button → calendar, header button and "Have a question first?" → form with
+  the cursor in the name field; the form up to its POST (intercepted): source, utm_*, fbclid, channel, website, the
+  WhatsApp number with its country code, bot-field empty; play loads the HDR upload, nothing from YouTube before the
+  click; Impeccable the same 7 known flags; verify ok.

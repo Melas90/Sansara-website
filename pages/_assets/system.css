@@ -260,7 +260,7 @@ html.motion .sy-next svg { animation: sy-nudge calc(var(--slow) * 2) var(--ease)
    fades at both ends; without motion (reduced motion, no JS) it wraps into a still list without the duplicate. */
 .c .sy-hero-mq { background: none; border-block: 0; padding-block: 4px; margin-block: 18px 0; -webkit-mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent); mask-image: linear-gradient(90deg, transparent, black 7%, black 93%, transparent); }
 .sy-hero-mq span { gap: 18px; padding-right: 18px; font-family: var(--font-sans); font-style: normal; font-weight: 600; font-size: 17px; color: var(--ink); }
-.sy-hero-mq span::before { content: ''; width: 16px; height: 16px; flex: none; border-radius: 50%; background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.2 4.7-4.9' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.sy-hero-mq span::before, .sy-quote .sy-wa-for::before { content: ''; width: 16px; height: 16px; flex: none; border-radius: 50%; background: var(--orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.3l2.3 2.2 4.7-4.9' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
 .sy-hero-mq span::after { display: none; }
 html.motion .sy-hero-mq .mq-track { animation-duration: calc(var(--slow) * 30 / var(--speed)); }
 html:not(.motion) .sy-hero-mq { white-space: normal; -webkit-mask-image: none; mask-image: none; }
@@ -603,3 +603,260 @@ html.motion .sy-band-box .sy-hero-mq .mq-track { animation-duration: calc(var(--
 
 /* what have you already tried: one plain line over the cards saying that a click shows something (owner, 2026-11-06) */
 .sy-tried-cta { margin: -14px 0 -8px; font-size: 17px; font-weight: 600; line-height: 1.4; color: var(--orange); }
+
+/* What our clients write to us, as phones (owner, 2026-12-10: "one of the phones with the WhatsApp with the testimonials…
+   so it looks less AI"). The frame is faq-chat.css's .fq-phone (loaded before this file on the System pages); here it is
+   shorter, the message sits at the bottom of the chat as on a real screen, and `rotate` (not transform) tilts each phone
+   because the entrance animation owns transform. */
+.sy-wa-phones { display: flex; justify-content: center; align-items: flex-start; gap: clamp(24px, 3.6vw, 56px); max-width: 1200px; }
+.sy-quote .sy-wa-phone { margin: 0; max-width: none; text-align: left; display: grid; gap: 16px; justify-items: center; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.sy-wa-phone .fq-phone { width: 330px; transform: none; rotate: -1.5deg; }
+.sy-wa-phone + .sy-wa-phone .fq-phone { rotate: 1.5deg; }
+.sy-wa-phone:nth-child(3) .fq-phone { rotate: -0.8deg; }
+/* the stagger sits on the whole figure, so the tag above each phone moves with it (2026-12-10) */
+.sy-quote .sy-wa-phone + .sy-wa-phone { margin-top: 36px; }
+.sy-quote .sy-wa-phone:nth-child(3) { margin-top: 10px; }
+/* the item of "This works for" each testimonial proves, in the band's own look: a ticked word between two ink lines
+   (owner, 2026-12-10, after Atomic Funnels, whose case studies carry the kind of client from their "This works for" list) */
+.sy-quote .sy-wa-for { display: inline-flex; align-items: center; gap: 10px; margin: 0; padding: 8px 14px; border-block: 2px solid var(--ink); font-family: var(--font-sans); font-weight: 600; font-size: 16px; line-height: 1.2; color: var(--ink); }
+/* 2026-12-14 (review of lab C): the hidden "This works for:" (.sr-only, position: absolute) needs a positioned parent
+   here, or inside the phones' side-scroller it stretched a phone's page to 706 px and cut every pop-up opened after it */
+.sy-quote .sy-wa-for { position: relative; }
+.sy-wa-phone .fq-phone-in { height: 480px; }
+.sy-wa-phone .sy-wa-chat { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; padding: 14px 10px 12px; }
+.sy-wa-phone .sy-wa-msg p { margin: 0; font-size: 15.5px; line-height: 1.42; color: var(--wa-text); text-wrap: pretty; }
+.sy-wa-phone .sy-wa-bar { padding: 6px 8px 16px; }
+.sy-wa-phone .sy-wa-input { padding: 8px 12px; font-size: 14px; }
+.sy-wa-phone .sy-wa-mic { width: 38px; height: 38px; }
+.sy-quote .sy-wa-phone figcaption { display: block; max-width: 300px; font-family: var(--font-sans); font-size: var(--text-small); line-height: 1.45; color: var(--brown-2-text); text-align: center; }
+/* her line under Alice's phone, and the link to our Instagram under the phones (owner, 2026-12-10) */
+.sy-wa-said { display: block; margin-bottom: 2px; font-weight: 600; color: var(--ink); }
+.sy-wa-ig { margin: 28px 0 0; text-align: center; font-size: 16px; }
+.sy-wa-ig a { display: inline-flex; align-items: center; gap: 8px; min-height: var(--target); color: var(--ink); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.sy-wa-ig a:hover { color: var(--orange-dk); }
+.sy-wa-ig svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.sy-wa-ig svg circle:last-child { fill: currentColor; }
+/* Alice's video message (2026-12-10): the frame of her video in a received bubble, play button, length and time on it */
+/* 68%, not 76% (2026-12-14, review of lab C): at 76% her video made the phone's content taller than its screen and cut the
+   message bar, which the other two phones show whole */
+.sy-wa-phone .sy-wa-vid { position: relative; max-width: 68%; padding: 3px; }
+.sy-wa-vid img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.sy-wa-play { position: absolute; left: 50%; top: 42%; width: 48px; height: 48px; margin: -24px 0 0 -24px; display: grid; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--wa-text) 55%, transparent); }
+.sy-wa-play svg { width: 24px; height: 24px; margin-left: 3px; fill: var(--bg); }
+.sy-wa-vid-meta { position: absolute; left: 10px; top: 10px; display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--bg); text-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 70%, transparent); }
+.sy-wa-vid-meta svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sy-wa-phone .sy-wa-vid .sy-wa-time { position: absolute; right: 10px; top: 10px; float: none; margin: 0; font-weight: 600; color: var(--bg); text-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 70%, transparent); }
+@media (max-width: 1100px) {
+  .sy-wa-phones { justify-content: flex-start; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 14px 22px 10px; margin-inline: 0; max-width: none; }
+  .sy-wa-phone { flex: none; scroll-snap-align: center; }
+  .sy-wa-phone .fq-phone { width: 80vw; max-width: 330px; }
+  .sy-quote .sy-wa-phone + .sy-wa-phone { margin-top: 0; }
+}
+
+/* "So you're building me a website?" (owner, 2026-12-10): an Honest answer box beside a phone with a typical first
+   message, the consultancy page's "Real situations" in miniature (her message sent in green, our reply, what she leaves
+   with). One column on a phone: the box, then the phone. */
+.sy-site-grid { display: grid; gap: 72px; align-items: center; max-width: 1080px; }
+@media (min-width: 980px) { .sy-site-grid { grid-template-columns: minmax(0, 1fr) 340px; gap: 88px; } }
+.sy main .sy-site-obj h2 { padding-right: 120px; letter-spacing: 0; font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; color: var(--ink); }
+.sy-site-obj > p:not(.sy-sticker):not(.sy-obj-close) { max-width: 60ch; color: var(--brown); }
+.sy-site-obj .sy-site-isnt { margin-top: 6px; font-weight: 600; color: var(--ink); }
+.sy-site-obj li { text-wrap: pretty; }
+.sy-site-case { margin: 0 auto; display: grid; justify-items: center; gap: 4px; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+.sy-site-note { margin: 0 0 6px; font-size: 30px; line-height: 1; color: var(--orange-dk); rotate: -3deg; }
+.sy-site-case .fq-phone { width: 340px; max-width: 86vw; transform: none; rotate: 1.5deg; }
+.sy-site-case .fq-phone-in { height: auto; min-height: 560px; }
+.sy-case-chat { flex: 1; display: grid; gap: 10px; align-content: start; padding: 18px 10px 24px; }
+.sy-case-sent { position: relative; justify-self: end; max-width: 86%; margin: 0 8px 4px 0; padding: 7px 10px 8px; background: var(--wa-sent); border-radius: 10px 0 10px 10px; box-shadow: 0 1px 0.5px var(--wa-doodle); font-size: 15px; line-height: 1.4; color: var(--wa-text); text-wrap: pretty; }
+.sy-case-sent::after { content: ''; position: absolute; top: 0; right: -8px; border-style: solid; border-width: 0 0 10px 8px; border-color: transparent transparent transparent var(--wa-sent); }
+.sy-case-chat .sy-wa-msg { justify-self: start; margin: 0 0 0 8px; font-size: 14.5px; line-height: 1.45; color: var(--wa-text); text-wrap: pretty; }
+.sy-case-chat .sy-case-more { border-radius: 10px; }
+.sy-case-chat .sy-case-more::before { display: none; }
+
+/* WhatsApp's own small touches (owner, 2026-12-10: "a bit more native, with some icons of rockets and so on"), on the
+   System testimonials and the consultancy's real situations: the "Today" chip, one emoji reaction under a message
+   (ours, never inside the client's words), the clip and the camera in the input bar */
+.wa-day { align-self: center; justify-self: center; margin: 0 0 12px; padding: 4px 10px; border-radius: 8px; background: var(--bg); box-shadow: 0 1px 0.5px var(--wa-doodle); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; font-weight: 500; line-height: 1.2; color: var(--wa-time); }
+.wa-react { position: absolute; left: 8px; bottom: -18px; display: inline-flex; align-items: center; padding: 2px 6px; border: 2px solid var(--wa-chat); border-radius: var(--radius-pill); background: var(--bg); font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif; font-size: 17px; font-style: normal; font-weight: 400; line-height: 1.15; }
+.sy-wa-msg:has(> .wa-react), .pk-sent:has(> .wa-react) { margin-bottom: 22px; }
+.wa-input-end { display: inline-flex; gap: 12px; margin-left: auto; }
+
+/* "Your part" (owner, 2026-12-13), in the place of the four steps where the copy has the section Part: three of the white
+   cards of "What's included", side by side, each with the offer's orange number and its step as the title; her list
+   under it, with her bold words in ink. One column on a phone. The time it takes stands under the cards. */
+.sy-part { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 980px) { .sy-part { grid-template-columns: minmax(0, 1fr); max-width: 34rem; margin-inline: auto; } }
+.sy-part-top { display: flex; align-items: center; gap: 14px; }
+.sy-part .sy-card h3 { margin: 0; font-family: var(--font-sans); font-weight: 800; font-size: 21px; line-height: 1.25; letter-spacing: 0; color: var(--ink); }
+.sy-part .sy-card ul { font-size: 16px; gap: 11px; text-wrap: pretty; }
+.sy-part .sy-card strong { font-weight: 700; color: var(--ink); }
+.sy-part-sum { margin: 0; text-align: center; font-size: 19px; line-height: 1.5; font-weight: 600; color: var(--ink); }
+/* the orange half of the headline starts on its own line; it stays inline, so the pen follows each line of it on a phone */
+.sy-part-band h2 em::before { content: '\A'; white-space: pre; }
+/* on a phone the orange line is set a little smaller, so it fits one line and "is:" is not left alone */
+@media (max-width: 480px) { .sy main .sy-part-band h2 em { font-size: 0.8em; } }
+/* icons and weeks (owner, 2026-12-13: "icons in this section, no? And maybe we can put approximate weeks"): one icon of
+   the page's own set at the top of each card, and when the step happens as a handwritten note in the corner */
+.sy-part-pic { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px dashed var(--line); }
+.sy-part-pic .li { width: 52px; height: 52px; }
+/* the 3D clay icons (owner, same day: "higher quality icons, you can take the 3D"): all three the same height */
+.sy-part-pic img { display: block; width: auto; height: 128px; }
+@media (max-width: 600px) { .sy-part-pic img { height: 104px; } }
+.sy-part-when { margin: 0; font-size: 26px; line-height: 1; color: var(--orange-dk); transform: rotate(-3deg); }
+
+/* The end of the offer, put in order (owner, 2026-12-13: "this last part is not properly designed… seems unfinished").
+   Under the four lists, the small print as one quiet block: four notes, two by two, on a hairline, set left like the
+   lists above them. Then the offer closes on one sand panel: the two promises on the left, one over the other, and the
+   button on the right. One column on a phone, the button last. */
+.sy-fine { list-style: none; margin: 0; padding: 28px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 56px; font-size: 15px; line-height: 1.6; color: var(--brown); text-wrap: pretty; }
+.sy-fine strong { font-weight: 700; color: var(--ink); }
+.sy-end { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; padding: clamp(28px, 4vw, 52px); border-radius: 22px; background: var(--sand-2); }
+.sy-end-vows { display: grid; gap: 24px; }
+.sy-end-vow { display: grid; gap: 8px; }
+.sy-end-vow + .sy-end-vow { padding-top: 24px; border-top: 1px solid var(--line); }
+.sy-end-vow h4 { margin: 0; font-family: var(--font-sans); font-weight: 800; font-size: 21px; line-height: 1.25; letter-spacing: 0; color: var(--ink); }
+.sy-end-vow p { margin: 0; max-width: 58ch; font-size: 16px; line-height: 1.6; color: var(--brown); text-wrap: pretty; }
+.sy-end-cta { display: grid; gap: 14px; justify-items: start; }
+.sy-end-cta .sy-subtext { max-width: 34ch; }
+@media (max-width: 860px) {
+  .sy-fine { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .sy-end { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- "Four things match" (2026-12-13): the VSL's value bars as a small section before "Your part" ----------
+   Heading left, four lines with a bar each right; one column on a phone. The bars hold no figures: with motion each
+   starts at --from and moves to --to once the list is in view; without motion it stands at --to. */
+.sy-match { padding-block: clamp(56px, 7vw, 88px); }
+.sy-match-grid { display: grid; gap: 36px; align-items: center; max-width: 1080px; }
+@media (min-width: 900px) { .sy-match-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 80px; } }
+.sy main .sy-match h2 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; }
+/* the stress phrase starts its own line (as in "Your part"), so the heading never breaks inside "your offer" */
+.sy-match h2 em::before { content: '\A'; white-space: pre; }
+.sy-match-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.sy-match-rows li { display: grid; gap: 10px; font-size: 19px; line-height: 1.3; font-weight: 600; color: var(--ink); }
+/* the line and its arrow on the left, what we do with it on the right (the VSL card's "Raise", "Sooner", "Less") */
+.sy-match-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.sy-match-what[data-dir]::after { content: ''; display: inline-block; width: 0.62em; height: 0.72em; margin-left: 9px; background: var(--orange-dk);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 14V2M2 7l5-5 5 5'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 16' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 14V2M2 7l5-5 5 5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.sy-match-what[data-dir="down"]::after { rotate: 180deg; }
+/* a narrow phone: the arrow never sits alone on a second line */
+.sy-match-what { text-wrap: balance; }
+@media (max-width: 480px) { .sy-match-rows li { font-size: 17px; } .sy-match-top { gap: 12px; } }
+.sy-match-top b { flex: none; font-weight: 800; color: var(--orange-dk); }
+.sy-match-rows i { display: block; height: 10px; border-radius: var(--radius-pill); background: var(--line); }
+.sy-match-rows i::after { content: ''; display: block; width: var(--to, 100%); height: 100%; border-radius: inherit; background: var(--orange); }
+/* owner, 2026-12-13: "not all bars need to get until the end". What we raise grows long, what we cut shrinks short:
+   each bar moves from --from to --to once in view, the way its arrow points. Lengths are a picture, not figures. */
+.sy-match-rows li:nth-child(1) { --from: 42%; --to: 100%; --n: 0; }
+.sy-match-rows li:nth-child(2) { --from: 30%; --to: 88%; --n: 1; }
+.sy-match-rows li:nth-child(3) { --from: 80%; --to: 34%; --n: 2; }
+.sy-match-rows li:nth-child(4) { --from: 72%; --to: 22%; --n: 3; }
+html.motion .sy-match-rows i::after { width: var(--from, 50%); }
+html.motion .sy-match-rows.is-in i::after {
+  width: var(--to, 100%);
+  transition: width calc(var(--slow) * 1.5 / var(--speed)) var(--ease);
+  transition-delay: calc((var(--base) + var(--n, 0) * var(--stagger) * 2) / var(--speed));
+}
+
+/* ---------- One family in a heading (2026-12-13, owner: "include the tips of Impeccable to correct this double font") ----------
+   Impeccable, typeset: "Use the fewest roles and families that make the hierarchy unmistakable", no "second family
+   without a clear role it alone can perform"; its detector flagged the italic serif ending on seven headings. So on
+   the English System pages the stress words of a heading are set in the heading's own face and weight. They keep what
+   is ours: the orange and the pen line under them. Only pages whose body has .sy-one: /system/, /client-loop/ and their
+   lab versions; the Spanish page and "in your pocket" are as they were. To undo, delete this rule. */
+.sy-one h1 em, .sy-one main h2 em { font-family: inherit; font-style: normal; font-weight: inherit; letter-spacing: inherit; }
+
+/* ---------- The VSL under the hero (2026-12-13, owner: "YouTube is free") ----------
+   An unlisted YouTube video behind our own poster: one round play button in the accent, nothing from YouTube until it
+   is pressed (vsl.js). Only on pages whose copy has vsl.youtube (client-loop/copy.md). */
+.sy-vsl { padding-block: clamp(40px, 6vw, 72px); }
+.sy-vsl .sy-head { margin-bottom: clamp(24px, 3vw, 36px); }
+.sy-vsl-player { position: relative; max-width: 960px; margin-inline: auto; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-card); background: var(--ink); box-shadow: var(--shadow-float); }
+.sy-vsl-player img, .sy-vsl-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sy-vsl-player img { object-fit: cover; }
+.sy-vsl-play { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.sy-vsl-play span { display: grid; place-items: center; width: clamp(64px, 9vw, 92px); aspect-ratio: 1; border-radius: 50%; background: var(--orange); box-shadow: var(--shadow-float); transition: scale var(--fast) var(--ease); }
+.sy-vsl-play svg { width: 36%; height: 36%; margin-left: 6%; fill: var(--ink); }
+/* Kowalski review (2026-12-13): hover only with a real mouse (a tap fires a false hover), a small press response, and
+   neither when motion is off (html.motion). */
+@media (hover: hover) and (pointer: fine) { html.motion .sy-vsl-play:hover span { scale: 1.06; } }
+html.motion .sy-vsl-play:active span { scale: 0.97; }
+.sy-vsl-play:focus-visible { outline: none; }
+.sy-vsl-play:focus-visible span { outline: 3px solid var(--bg); outline-offset: 4px; }
+.sy-vsl-player.is-playing > img, .sy-vsl-player.is-playing > .sy-vsl-play { display: none; }
+.sy-vsl-note { margin: 14px auto 0; max-width: 60ch; text-align: center; font-size: var(--text-small); color: var(--brown-2-text); }
+
+/* ---------- the video hero (2026-12-14) ----------
+   Where a page's copy has vsltop.youtube (the /client-loop/ landing), system-body.html shows this hero in place of the
+   photo hero: Atomic Funnels' order, centred (owner, 2026-12-13: "should the VSL go as hero like Atomic Funnels? or the
+   very first thing with a title"): the handwritten hello and the headline, the video, the button, then the subtitle.
+   .vt-b on <body> is that placing, .vt-c adds Miguel's label on the video and the numbered button (his mock-up of
+   2026-12-14). Built and reviewed in the lab (/lab/client-loop-vsl-c/); the lab's other placing, .vt-a, stays in
+   assets/lab/client-loop-vsl.css. */
+.sy-vtop { position: relative; }
+.sy-vtop-grid { display: grid; gap: 18px; justify-items: start; padding-block: 20px 48px;
+  grid-template-areas: "video" "for" "hello" "h1" "sub" "cta"; }
+.sy-vtop-grid > * { margin: 0; min-width: 0; }
+.sy-vtop-for { grid-area: for; }
+.sy-vtop-hello { grid-area: hello; }
+.sy-vtop-h1 { grid-area: h1; }
+.sy-vtop-video { grid-area: video; width: 100%; max-width: none; }
+.sy-vtop-sub { grid-area: sub; }
+.sy-vtop-cta { grid-area: cta; }
+.sy-vtop-video { margin-bottom: 10px; }
+.sy .sy-vtop h1 { font-size: clamp(38px, 5vw, 64px); line-height: 0.98; max-width: 14ch; color: var(--ink); }
+.sy-vtop .sy-sub { font-size: 19px; line-height: 1.5; max-width: 36ch; color: var(--brown); }
+.vt-b .sy-vtop-grid { justify-items: center; text-align: center; gap: 14px; padding-block: clamp(18px, 2.6vw, 32px) clamp(40px, 5vw, 64px);
+  grid-template-areas: "hello" "h1" "video" "cta" "sub"; }
+.vt-b .sy-vtop-for { display: none; }
+.vt-b .sy-vtop-hello { transform-origin: center; }
+.sy.vt-b .sy-vtop h1 { max-width: 22ch; font-size: clamp(34px, 3.7vw, 50px); }
+/* small enough that the button under it is still on the first screen of a laptop, as on Atomic's page: 760 wide at most,
+   and on a laptop also no taller than the window leaves after the ~336 px above it and ~88 px for the button
+   (2026-12-14, review of lab C: at 1366 x 768 the button was below the fold) */
+.vt-b .sy-vtop-video { max-width: 760px; margin: 8px 0 4px; }
+@media (min-width: 900px) { .vt-b .sy-vtop-video { max-width: min(760px, max(420px, calc((100svh - 424px) * 16 / 9))); } }
+/* the hello on one line down to a 320 px phone */
+.vt-b .sy-vtop-hello { font-size: clamp(27px, 8.6vw, 34px); white-space: nowrap; }
+/* the hero comes in on load, in its stagger order: the scroll trigger (motion.js) waits until an element is 8% inside
+   the bottom edge, which left the button and the subtitle hidden near the fold until the first scroll */
+html.motion .sy-vtop .reveal { opacity: 1; transform: none; animation: vtop-in calc(var(--slow) / var(--speed)) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger) / var(--speed)); }
+@keyframes vtop-in { from { opacity: 0; transform: translateY(var(--rise)); } }
+.vt-b .sy-vtop-cta { justify-content: center; margin-top: 0; }
+.vt-b .sy-vtop .sy-sub { max-width: 44ch; }
+
+/* .vt-c (2026-12-14, Miguel): B with his words, a label on the video and a numbered button, after his mock-up "5 CHOSEN".
+   The pen's underline only reads when the stressed words sit whole on the last line, so they never wrap. */
+.vt-c .sy-vtop h1 em { white-space: nowrap; }
+/* the label: bottom left on a small video (anywhere higher covers his face), left and centred on a large one. Sized by
+   the video's own width, not the window's: on a short laptop window the video is small too. */
+.vt-c .sy-vtop-video { container-type: inline-size; }
+.vt-c .sy-vtop-play { place-items: end start; padding: clamp(12px, 2.4vw, 24px); padding: clamp(12px, 3cqi, 24px); }
+@container (min-width: 620px) { .vt-c .sy-vtop-play { place-items: center start; padding-left: 3.5%; } }
+/* system.css paints every span in the play button as the orange circle: only the dot keeps that look */
+.vt-c .sy-vtop-play :is(.sy-vtop-pill, .sy-vtop-words) { width: auto; aspect-ratio: auto; border-radius: 0; background: none; box-shadow: none; transition: none; }
+html.motion .vt-c .sy-vtop-play :is(.sy-vtop-pill, .sy-vtop-words) { scale: none; }
+.vt-c .sy-vtop-play .sy-vtop-pill { display: flex; align-items: center; gap: 10px; max-width: 100%; padding: 5px 18px 5px 5px;
+  border-radius: var(--radius-pill); background: color-mix(in srgb, var(--ink) 72%, transparent); backdrop-filter: blur(8px);
+  color: var(--bg); text-align: left; }
+.vt-c .sy-vtop-play .sy-vtop-dot { width: 40px; flex: none; box-shadow: none; }
+.vt-c .sy-vtop-play .sy-vtop-words { display: grid; gap: 1px; justify-items: start; line-height: 1.2; }
+.vt-c .sy-vtop-words strong { font-size: 15px; font-weight: var(--weight-heading); color: inherit; }
+.vt-c .sy-vtop-words small { font-size: 13px; }
+@container (min-width: 620px) {
+  .vt-c .sy-vtop-play .sy-vtop-pill { gap: 14px; padding: 7px 24px 7px 7px; }
+  .vt-c .sy-vtop-play .sy-vtop-dot { width: 62px; }
+  .vt-c .sy-vtop-words strong { font-size: 20px; }
+  .vt-c .sy-vtop-words small { font-size: 15px; }
+}
+.vt-c .sy-vtop-play:focus-visible span { outline: none; }
+.vt-c .sy-vtop-play:focus-visible .sy-vtop-pill { outline: 3px solid var(--bg); outline-offset: 3px; }
+/* the button under the video: its step number in the orange circle where the arrow sits on the other buttons */
+.vt-c .sy-vtop-step { padding: 10px 26px 10px 10px; }
+/* and the second door under it: a quiet text link to our form (Miguel, 2026-12-14), so the button stays the one thing */
+.vt-c .sy-vtop-cta { flex-direction: column; align-items: center; gap: 2px; }
+.vt-c .sy-vtop-ask { display: inline-flex; align-items: center; min-height: var(--target); font-size: 15px; color: var(--brown);
+  text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.vt-c .sy-vtop-ask:hover { color: var(--orange-dk); }
+.vt-c .sy-vtop-n { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--orange); color: var(--ink); flex: none; }

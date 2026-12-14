@@ -1,0 +1,73 @@
+/* Lab, 2026-12-10: /lab/system-impeccable/, the System page with Impeccable's detector findings fixed (body.imp).
+   On top of home.css, faq-chat.css and system.css. Tokens only. What it changes, finding by finding:
+   1. "Italic serif display headline" on 7 headings: the orange italic ending with the hand underline was the same move
+      on every heading, which is what reads as a template. The italic stays where it carries the page, the hero and the
+      closing band; elsewhere the stress words keep their serif, their orange and the pen line, set upright.
+   2. "Low contrast text": the active menu link, "Prefer WhatsApp? Message us" and the footer titles go a step darker.
+      WhatsApp's own greys inside the phones stay (that is what WhatsApp looks like).
+   3. "Straggler": no single word alone on the last line (text-wrap: pretty) in the four lists it found.
+   4. "Line length too long": three paragraphs held to about 65 characters a line.
+   Not changed, on purpose: cream, the moving band, the bubbles in the phones (her choices), and the dark "What have you
+   already tried?" band, where the detector misread light text on dark brown.
+   Second round, same day (owner, after the list of her own choices that read as AI: "you can do 1 to 3. The serif font,
+   you can change it… we don't need to correct everything, but maybe a little bit"; "we're changing the System here…
+   add the game also"):
+   5. The hard block shadows become the site's own soft one (--shadow-float); the ink edges stay.
+   6. No handwritten label above a heading; the line saying who it is for moves under the hero's button.
+   7. A serif of our own: Besley in place of Newsreader.
+   And the drag game takes the place of the tick cards (lab/copy.md, Game: on). These also apply on /lab/tried-game/. */
+
+/* 1. the stress words keep their own font (the serif), their orange and the pen line (owner, 2026-12-10: "you keep the
+   stress words on the different font, no?"); only the italic goes, except in the hero and the closing band */
+.imp main h2 em { font-style: normal; }
+.imp main #close-title em { font-style: italic; }
+
+/* 2. a step darker where the text sat just under 4.5:1 */
+.imp .nav-list a:hover, .imp .nav-list a[aria-current="page"] { color: color-mix(in srgb, var(--orange-dk) 80%, var(--ink)); }
+.imp .lead-wa-direct a { color: color-mix(in srgb, var(--orange-dk) 80%, var(--ink)); }
+.imp .footer-col .footer-title { color: var(--brown-2-text); }
+
+/* 3. no lone last words */
+.imp .sy-method-step p, .imp .sy-checks li, .imp .sy-card li, .imp .sy-fit li, .imp .sy-obj p, .imp .sy-obj li, .imp .sy-call-act p { text-wrap: pretty; }
+
+/* 4. readable line lengths */
+.imp .sy-offer-intro { max-width: 65ch; margin-inline: auto; }
+.imp .sy-obj > p { max-width: 65ch; }
+.imp .sy-call-act > p { max-width: 65ch; }
+
+/* 5. paper, not a costume: Impeccable calls the zero-blur offset shadow a costume on a site that isn't blocky and loud.
+   The boxes keep their ink edge and lie on the page with the same soft shadow as the photos. */
+.imp .sy-four-item, .imp .sy-price, .imp .sy-obj, .imp .sy-price-card, .imp .sy-tried-photo img, .imp .sy-tried-card { box-shadow: var(--shadow-float); }
+.imp .sy-tried-card[aria-pressed="true"] { transform: none; box-shadow: var(--shadow-float); }
+/* the game's cards on the dark table: a deeper shadow, since a soft brown one doesn't show on brown */
+.imp .tg-card { box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 35%, transparent), 0 12px 22px -10px color-mix(in srgb, var(--ink) 90%, transparent); }
+@media (hover: hover) { .imp .tg-card:hover { box-shadow: 0 2px 0 color-mix(in srgb, var(--ink) 35%, transparent), 0 18px 28px -12px var(--ink); } }
+.imp .tg-ghost { box-shadow: 0 26px 40px -14px var(--ink); }
+
+/* 6. no label above a heading (Impeccable bans the eyebrow outright): the handwritten "How it actually works", "The Loop
+   Starter", "Good questions" and "One free call" go, and the game's "clear the table" and "table cleared"; the headings
+   carry themselves ("Loop Starter" stays on the price card). The line saying who it is for moves under the hero's
+   button, as a plain sentence. Notes that point at something (a photo, a sticker, the price) and the greeting stay. */
+.imp main .eyebrow, .imp .tg-note, .imp .tg-pop-note { display: none; }
+.imp .sy-hero-copy .sy-for { order: 1; max-width: 44ch; font-size: 15px; font-weight: 400; line-height: 1.5; }
+
+/* 7. a serif of our own (Impeccable lists Newsreader among the faces every AI page reaches for): Besley, a sturdy
+   Clarendon with real italics, warm like printed stationery. Lab only; once chosen, the files go to brand/fonts and
+   these rules to tokens.css. */
+@font-face {
+  font-family: 'Besley';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/assets/lab/fonts/besley-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Besley';
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('/assets/lab/fonts/besley-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+.imp { --font-serif: 'Besley', Georgia, 'Times New Roman', serif; }

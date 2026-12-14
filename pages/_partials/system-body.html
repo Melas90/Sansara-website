@@ -13,7 +13,22 @@
        old "on the tools you already use, at a fixed price per package" line), and "an info call, not a sales call"
        beside the button. The four stage illustrations moved to "Imagine instead", now the numbered 1 2 3 4; the moving
        band of what's inside became the tiles there. -->
-  <section class="sy-hero" id="hero" aria-labelledby="hero-title">
+  {{#if vsltop.youtube}}<section class="sy-vtop" id="hero" aria-labelledby="hero-title">
+    <div class="container sy-vtop-grid stagger">
+      <p class="sy-for sy-vtop-for reveal">{{ hero.eyebrow }}</p>
+      <p class="hand sy-hello sy-vtop-hello reveal">{{ hero.hello }}</p>
+      <h1 id="hero-title" class="sy-vtop-h1"><span class="mask"><span class="mask-in">{{#if vsltop.title}}{{ vsltop.title }}{{else}}{{ hero.title }}{{/if}}</span></span></h1>
+      <div class="sy-vsl-player sy-vtop-video" data-yt="{{{ vsltop.youtube }}}">
+        <img src="{{{ vsltop.poster }}}" alt="" width="1600" height="900" fetchpriority="high">
+        {{#if vsltop.start}}<button type="button" class="sy-vsl-play sy-vtop-play"><span class="sy-vtop-pill"><span class="sy-vtop-dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span><span class="sy-vtop-words"><strong>{{ vsltop.start }}</strong> <small>{{ vsltop.start_note }}</small></span></span></button>{{else}}<button type="button" class="sy-vsl-play" aria-label="{{{ vsltop.label }}}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>{{/if}}
+      </div>
+      <p class="sy-sub sy-vtop-sub reveal">{{#if vsltop.subtitle}}{{ vsltop.subtitle }}{{else}}{{ hero.subtitle }}{{/if}}</p>
+      <div class="sy-hero-cta sy-vtop-cta reveal">
+        {{#if vsltop.cta}}<a class="btn btn-primary sy-vtop-step" href="#lead" data-lead-open{{#if vsltop.cta_direct}} data-book-direct{{/if}} data-topic="The System" data-source="{{#if vsltop.cta_direct}}hero: book directly{{else}}hero{{/if}}">{{#if vsltop.cta_number}}<span class="sy-vtop-n" aria-hidden="true">{{ vsltop.cta_number }}</span>{{/if}}{{ vsltop.cta }}</a>{{#if vsltop.cta_ask}}<a class="sy-vtop-ask" href="#lead" data-lead-open data-topic="The System" data-source="hero: question first">{{ vsltop.cta_ask }}</a>{{/if}}{{else}}<a class="btn btn-primary" href="#lead" data-lead-open data-topic="The System" data-source="hero">{{#if booking.button}}{{ booking.button }}{{else}}{{ hero.primary }}{{/if}}<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>{{/if}}
+      </div>
+    </div>
+    <script src="/assets/vsl.js" defer></script>
+  </section>{{else}}<section class="sy-hero" id="hero" aria-labelledby="hero-title">
     <picture>
       <source media="(min-width: 900px)" srcset="/assets/images/people/founders-laptop-wide.jpg" width="1320" height="1013">
       <img class="sy-hero-img" src="/assets/images/people/founders-laptop-phone.jpg" alt="{{{ hero.photo_alt }}}" width="900" height="900" fetchpriority="high">
@@ -41,7 +56,7 @@
              cluttered"); the copy stays in copy.md. -->
       </div>
     </div>
-  </section>
+  </section>{{/if}}
 
   <!-- What's inside, as a moving band right under the hero (owner, 2026-10-26: "bring them, it's dynamic"; the photo and
        the band fade into the page's own colour). Screen readers get the list once; the band is decoration; still under
@@ -64,28 +79,111 @@
 
   <!-- The film (the 90-second VSL) was removed by the owner on 2026-10-26 ("kill VSL"): no visitor watched 15 seconds of it
        after 22 Oct. To bring it back, include _partials/system-film.html here. -->
+  <!-- 2026-12-13 (owner, after Netlify, Vimeo and Bunny were weighed: "YouTube is free"): the new VSL (7 min 36 s),
+       unlisted on YouTube, under the hero. Shown only where the copy has vsl.youtube, the video's id: client-loop/copy.md,
+       so /system/ and the Spanish page don't get it. Our own poster and play button; nothing loads from YouTube until the
+       visitor presses play (vsl.js, which also sends the 15-second ViewContent). Styles: system.css, at the end. -->
+  {{#if vsl.youtube}}<section class="section sy-vsl" id="vsl" aria-label="{{{ vsl.label }}}">
+    <div class="container">
+      {{#if vsl.title}}<div class="sy-head reveal"><h2><span class="mask"><span class="mask-in">{{ vsl.title }}</span></span></h2></div>{{/if}}
+      <div class="sy-vsl-player" data-yt="{{{ vsl.youtube }}}">
+        {{#if vsl.poster}}<img src="{{{ vsl.poster }}}" alt="" width="1600" height="900">{{/if}}
+        <button type="button" class="sy-vsl-play" aria-label="{{{ vsl.label }}}"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></button>
+      </div>
+      {{#if vsl.note}}<p class="sy-vsl-note">{{ vsl.note }}</p>{{/if}}
+      <script src="/assets/vsl.js" defer></script>
+    </div>
+  </section>{{/if}}
 
   <!-- A real client, in their words, shown as the WhatsApp message it came from (owner, 2026-10-22): a received message,
        their sentences reordered to open with the strongest one, nothing added (no time, no ticks). The Spanish original
        stays in copy.md; the English page says it is translated. -->
-  <section class="sy-quote" aria-label="{{{ quote.by }}}">
-    <p class="sy-wa-title reveal"><span class="sy-step-icon" aria-hidden="true"><svg class="li"><use href="#li-chat"/></svg></span>{{ quote.heading }}</p>
-    <div class="container sy-wa-pair">
-      <figure class="sy-wa reveal">
-        <div class="sy-wa-head" aria-hidden="true"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="sy-wa-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></span><span class="sy-wa-who"><strong>{{ quote.by }}</strong><small>{{ quote.channel }}</small></span><svg class="sy-wa-ico" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M6.6 3.5l2.7 3.2-1.8 2.4a12 12 0 0 0 7.4 7.4l2.4-1.8 3.2 2.7-1.6 3a3 3 0 0 1-3.2 1.3A18 18 0 0 1 2.3 8.3 3 3 0 0 1 3.6 5.1z"/></svg></div>
-        <div class="sy-wa-chat"><blockquote class="sy-wa-msg"><p>{{ quote.text }}<span class="sy-wa-time" aria-hidden="true">{{{ quote.time }}}</span></p></blockquote></div>
-        <div class="sy-wa-bar" aria-hidden="true"><span class="sy-wa-input"><svg class="sy-wa-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>{{ quote.placeholder }}</span><span class="sy-wa-mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span></div>
+  <!-- 2026-12-10 (owner: "one of the phones with the WhatsApp with the testimonials… so it looks less AI"): the two
+       messages inside a phone, the frame of the consultancy page's "Real situations" (faq-chat.css .fq-phone). The chat is
+       the client's, as it reached us; the status bar shows the message's own time. The note stays under each phone.
+       On a narrow screen the phones sit in a row you swipe, the second one peeking in. -->
+  <section class="sy-quote" aria-labelledby="quote-title">
+    <p class="sy-wa-title reveal" id="quote-title"><span class="sy-step-icon" aria-hidden="true"><svg class="li"><use href="#li-chat"/></svg></span>{{ quote.heading }}</p>
+    <div class="container sy-wa-phones reveal">
+      <!-- 2026-12-10 (owner, after Atomic Funnels): each phone carries the item of "This works for" (the band under the
+           hero) it proves, and the phones follow that list's order: Therapists, Network marketing, Anyone burned by a
+           funnel before. Before, the order was therapist, business coach, Alice. -->
+      <figure class="sy-wa-phone" aria-label="{{{ quote.by }}}">
+        {{#if quote.for}}<p class="sy-wa-for"><span class="sr-only">{{ works.label }}: </span>{{ quote.for }}</p>{{/if}}
+        <div class="fq-phone"><div class="fq-phone-in">
+          <div class="fq-status" aria-hidden="true"><span>{{{ quote.time }}}</span><span class="fq-island"></span><span class="fq-sig"><i></i><i></i><i></i><i></i></span></div>
+          <div class="sy-wa-head" aria-hidden="true"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="sy-wa-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></span><span class="sy-wa-who"><strong>{{ quote.by }}</strong><small>{{ quote.channel }}</small></span><svg class="sy-wa-ico" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M6.6 3.5l2.7 3.2-1.8 2.4a12 12 0 0 0 7.4 7.4l2.4-1.8 3.2 2.7-1.6 3a3 3 0 0 1-3.2 1.3A18 18 0 0 1 2.3 8.3 3 3 0 0 1 3.6 5.1z"/></svg></div>
+          <div class="sy-wa-chat">{{#if quote.day}}<span class="wa-day" aria-hidden="true">{{ quote.day }}</span>{{/if}}<blockquote class="sy-wa-msg"><p>{{ quote.text }}<span class="sy-wa-time" aria-hidden="true">{{{ quote.time }}}</span></p>{{#if quote.react}}<span class="wa-react" aria-hidden="true">{{ quote.react }}</span>{{/if}}</blockquote></div>
+          <div class="sy-wa-bar" aria-hidden="true"><span class="sy-wa-input"><svg class="sy-wa-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>{{ quote.placeholder }}<span class="wa-input-end"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7.1"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span></span><span class="sy-wa-mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span></div>
+        </div></div>
         <figcaption>{{ quote.note }}</figcaption>
       </figure>
+      {{#if quote_3.by}}<!-- a third client, Alice (owner, 2026-12-10): the video message she sent us, as WhatsApp shows one, with
+           the frame of our subtitled edit where she recommends us. English only (copy section Quote 3). -->
+      <figure class="sy-wa-phone" aria-label="{{{ quote_3.by }}}">
+        {{#if quote_3.for}}<p class="sy-wa-for"><span class="sr-only">{{ works.label }}: </span>{{ quote_3.for }}</p>{{/if}}
+        <div class="fq-phone"><div class="fq-phone-in">
+          <div class="fq-status" aria-hidden="true"><span>{{{ quote_3.time }}}</span><span class="fq-island"></span><span class="fq-sig"><i></i><i></i><i></i><i></i></span></div>
+          <div class="sy-wa-head" aria-hidden="true"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="sy-wa-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></span><span class="sy-wa-who"><strong>{{ quote_3.by }}</strong><small>{{ quote_3.channel }}</small></span><svg class="sy-wa-ico" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M6.6 3.5l2.7 3.2-1.8 2.4a12 12 0 0 0 7.4 7.4l2.4-1.8 3.2 2.7-1.6 3a3 3 0 0 1-3.2 1.3A18 18 0 0 1 2.3 8.3 3 3 0 0 1 3.6 5.1z"/></svg></div>
+          <div class="sy-wa-chat">{{#if quote.day}}<span class="wa-day" aria-hidden="true">{{ quote.day }}</span>{{/if}}
+            <div class="sy-wa-msg sy-wa-vid">
+              <img src="/assets/images/clients/alice-recommendation.jpg" alt="{{{ quote_3.image_alt }}}" width="600" height="722" loading="lazy" decoding="async">
+              <span class="sy-wa-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+              <span class="sy-wa-vid-meta" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg>{{{ quote_3.duration }}}</span>
+              <span class="sy-wa-time" aria-hidden="true">{{{ quote_3.time }}}</span>
+              {{#if quote_3.react}}<span class="wa-react" aria-hidden="true">{{ quote_3.react }}</span>{{/if}}
+            </div>
+          </div>
+          <div class="sy-wa-bar" aria-hidden="true"><span class="sy-wa-input"><svg class="sy-wa-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>{{ quote.placeholder }}<span class="wa-input-end"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7.1"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span></span><span class="sy-wa-mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span></div>
+        </div></div>
+        <figcaption><span class="sy-wa-said">“{{ quote_3.said }}”</span> {{ quote_3.note }}</figcaption>
+      </figure>{{/if}}
       <!-- a second client: a business coach after the first call booked through the Loop (owner, 2026-10-22) -->
-      <figure class="sy-wa reveal" aria-label="{{{ quote_2.by }}}">
-        <div class="sy-wa-head" aria-hidden="true"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="sy-wa-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></span><span class="sy-wa-who"><strong>{{ quote_2.by }}</strong><small>{{ quote_2.channel }}</small></span><svg class="sy-wa-ico" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M6.6 3.5l2.7 3.2-1.8 2.4a12 12 0 0 0 7.4 7.4l2.4-1.8 3.2 2.7-1.6 3a3 3 0 0 1-3.2 1.3A18 18 0 0 1 2.3 8.3 3 3 0 0 1 3.6 5.1z"/></svg></div>
-        <div class="sy-wa-chat"><blockquote class="sy-wa-msg"><p>{{ quote_2.text }}<span class="sy-wa-time" aria-hidden="true">{{{ quote_2.time }}}</span></p></blockquote></div>
-        <div class="sy-wa-bar" aria-hidden="true"><span class="sy-wa-input"><svg class="sy-wa-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>{{ quote.placeholder }}</span><span class="sy-wa-mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span></div>
+      <figure class="sy-wa-phone" aria-label="{{{ quote_2.by }}}">
+        {{#if quote_2.for}}<p class="sy-wa-for"><span class="sr-only">{{ works.label }}: </span>{{ quote_2.for }}</p>{{/if}}
+        <div class="fq-phone"><div class="fq-phone-in">
+          <div class="fq-status" aria-hidden="true"><span>{{{ quote_2.time }}}</span><span class="fq-island"></span><span class="fq-sig"><i></i><i></i><i></i><i></i></span></div>
+          <div class="sy-wa-head" aria-hidden="true"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="sy-wa-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></span><span class="sy-wa-who"><strong>{{ quote_2.by }}</strong><small>{{ quote_2.channel }}</small></span><svg class="sy-wa-ico" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M6.6 3.5l2.7 3.2-1.8 2.4a12 12 0 0 0 7.4 7.4l2.4-1.8 3.2 2.7-1.6 3a3 3 0 0 1-3.2 1.3A18 18 0 0 1 2.3 8.3 3 3 0 0 1 3.6 5.1z"/></svg></div>
+          <div class="sy-wa-chat">{{#if quote.day}}<span class="wa-day" aria-hidden="true">{{ quote.day }}</span>{{/if}}<blockquote class="sy-wa-msg"><p>{{ quote_2.text }}<span class="sy-wa-time" aria-hidden="true">{{{ quote_2.time }}}</span></p>{{#if quote_2.react}}<span class="wa-react" aria-hidden="true">{{ quote_2.react }}</span>{{/if}}</blockquote></div>
+          <div class="sy-wa-bar" aria-hidden="true"><span class="sy-wa-input"><svg class="sy-wa-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>{{ quote.placeholder }}<span class="wa-input-end"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7.1"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span></span><span class="sy-wa-mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span></div>
+        </div></div>
         <figcaption>{{ quote_2.note }}</figcaption>
       </figure>
     </div>
+    {{#if quote.instagram_url}}<p class="sy-wa-ig reveal"><a href="{{{ quote.instagram_url }}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.6"/></svg>{{ quote.instagram_text }} <b>{{ quote.instagram_handle }}</b></a></p>{{/if}}
   </section>
+
+  {{#if website.title}}
+  <!-- "So you're building me a website?" (owner, 2026-12-09/10: right under the testimonials, a small section on what
+       this is and what it isn't, "please no AI slop"). The page's own pieces only: an "Honest answer" box like the
+       objections further down, beside a WhatsApp phone in the shape of the consultancy page's "Real situations" (her
+       message in green, our reply, what she leaves with). The phone is her use case of 2026-12-10. English only: the
+       Spanish copy has no Website section, so /es/sistema/ shows nothing here. Copy: system/copy.md, Website. -->
+  <section class="section sy-site" id="website" aria-labelledby="website-title">
+    <div class="container sy-site-grid">
+      <article class="sy-obj sy-site-obj reveal">
+        <p class="hand sy-sticker">{{ why.honest }}</p>
+        <h2 id="website-title">{{ website.title }}</h2>
+        <p>{{ website.answer }}</p>
+        <p class="sy-site-isnt">{{ website.isnt_title }}</p>
+        <ul>{{#each website.isnt}}<li>{{ this }}</li>{{/each}}</ul>
+        <p class="sy-obj-close">{{ website.close }}</p>
+      </article>
+      <figure class="sy-site-case reveal">
+        <figcaption class="hand sy-site-note">{{ website.case_note }}</figcaption>
+        <div class="fq-phone"><div class="fq-phone-in">
+          <div class="fq-status" aria-hidden="true"><span>9:41</span><span class="fq-island"></span><span class="fq-sig"><i></i><i></i><i></i><i></i></span></div>
+          <div class="sy-wa-head" aria-hidden="true"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="sy-wa-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></span><span class="sy-wa-who"><strong>Miguel &amp; Chrissy</strong><small>Sansara Media</small></span></div>
+          <div class="sy-wa-chat sy-case-chat">
+            <p class="sy-case-sent">{{ website.case_sent }}</p>
+            <p class="sy-wa-msg">{{ website.case_reply }}</p>
+            <p class="sy-wa-msg sy-case-more"><b>{{ website.case_leave_label }}</b> {{ website.case_leave }}</p>
+          </div>
+        </div></div>
+      </figure>
+    </div>
+  </section>
+  {{/if}}
 
   <!-- What have you already tried? (owner, 2026-11-02, after the "Audience and outcome" section of a site she liked): a
        dark band in the place of "The real problem" (its copy stays in copy.md, Problem), Chrissy's former hero photo with
@@ -93,7 +191,19 @@
        Not numbered: what you tried is not a sequence. Where the copy gives a card a reply (English, 2026-11-05), one
        calm line shows under it once it is ticked. The cards wear the comic look of the price and objection boxes
        (ink border, square corners, hard shadow), in orange because ink does not show on the dark band. -->
-  <section class="section band-dark sy-tried" id="tried" aria-labelledby="tried-title">
+  <!-- 2026-12-10 (owner: "we're changing the System here… add the game also"): where the copy has game.on (so far only
+       /lab/system-impeccable/, through lab/copy.md), the drag game (_partials/tried-game-play.html) takes the place of
+       the tick cards; the turn and the three ways to start stay under it. Every other page keeps the cards. -->
+  {{#if game.on}}<section class="section band-dark tg" id="tried" aria-labelledby="tg-title">
+    <div class="container">
+      <!-- @include _partials/tried-game-play.html -->
+      <div class="sy-tried-close tg-close reveal">
+        <p class="sy-tried-turn">{{ tried.turn }}</p>
+        <ul class="sy-tried-paths">{{#each tried.paths}}<li>{{#if @first}}{{else}}<span class="sy-tried-or hand" aria-hidden="true">{{ tried.or }}</span>{{/if}}<b>{{ title }}</b><span>{{ text }}</span></li>{{/each}}</ul>
+        <a class="sy-tried-next" href="#how">{{ tried.next }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
+      </div>
+    </div>
+  </section>{{else}}  <section class="section band-dark sy-tried" id="tried" aria-labelledby="tried-title">
     <div class="container sy-tried-grid">
       <figure class="sy-tried-photo reveal">
         <img src="/assets/images/people/chris-call-phone.jpg" alt="{{{ tried.photo_alt }}}" width="900" height="900" loading="lazy">
@@ -110,16 +220,51 @@
         </div>
       </div>
     </div>
-  </section>
+  </section>{{/if}}
 
   <!-- "Imagine instead" (the four stages) and "What we build for you" (the tiles) were removed by the owner on 2026-10-26:
        the problem section already tells the pain, and the tiles promised more than The Foundation includes. Their copy
        stays in copy.md (Instead, Hero blocks). -->
+  <!-- 2026-12-13 (owner: "the value equation with some bars… add it somewhere as a small section here"): the VSL's
+       "four things match" card as a small section, where the copy has match.title (system/copy.md). The page's own
+       look, not the video's dark window: the heading on the left, four lines with a bar each on the right. The bars
+       are a picture, not figures: when the section comes into view, the two we raise grow long and the two we cut
+       shrink short (at their end lengths without motion). Styles: system.css, at the end. -->
+  {{#if match.title}}<section class="section sy-match" id="match" aria-labelledby="match-title">
+    <div class="container sy-match-grid">
+      <div class="reveal">
+        <h2 id="match-title"><span class="mask"><span class="mask-in">{{ match.title }}</span></span></h2>
+      </div>
+      <ul class="sy-match-rows reveal">
+        {{#each match.rows}}<li><span class="sy-match-top"><span class="sy-match-what" data-dir="{{{ dir }}}">{{ text }}</span>{{#if action}}<b>{{ action }}</b>{{/if}}</span><i aria-hidden="true"></i></li>{{/each}}
+      </ul>
+    </div>
+  </section>{{/if}}
   <!-- How it works, as the 1 2 3 4 of working together (owner, 2026-10-26: "there is redundancy between Imagine instead
        and How it works… the 1 2 3 4 could be used like they do", after funnelarchitektinnen.de's numbered phases): the
        free call, two strategy calls, we build and you review, the handover. The five Loop steps that slid over each other
        are gone (Imagine instead tells the stages); their copy stays in copy.md. -->
-  <section class="section c-band" id="how" aria-labelledby="how-title">
+  <!-- 2026-12-13 (owner: "Your part… it's for the Starter Loop with the bouncing elements"): where the copy has
+       part.title (system/copy.md: /system/, /client-loop/ and the lab version), the client's own three steps stand in the
+       place of the four steps of working together: a numbered card each, her list in it, and the time it all takes under
+       them. The cards are the white ones of "What's included"; the numbers are the offer's. Every other page keeps the
+       method chart below (the Spanish page). Styles: system.css, at the end. -->
+  {{#if part.title}}<section class="section c-band sy-part-band" id="how" aria-labelledby="how-title">
+    <div class="container sy-offer-wrap">
+      <div class="sy-head reveal">
+        <p class="eyebrow">{{ part.eyebrow }}</p>
+        <h2 id="how-title"><span class="mask"><span class="mask-in">{{ part.title }}</span></span></h2>
+      </div>
+      <ol class="sy-part stagger">
+        {{#each part.steps}}<li class="sy-card">
+          {{#if icon}}<div class="sy-part-pic">{{#if picture}}<img src="/assets/images/icons-3d/{{{ picture }}}.webp" alt="" width="{{{ picture_w }}}" height="320" loading="lazy">{{else}}<svg class="li" aria-hidden="true"><use href="#li-{{{ icon }}}"/></svg>{{/if}}{{#if when}}<p class="hand sy-part-when">{{ when }}</p>{{/if}}</div>{{/if}}
+          <div class="sy-part-top"><span class="sy-num" aria-hidden="true">{{ @n }}</span><h3>{{ title }}</h3></div>
+          <ul>{{#each items}}<li>{{ this }}</li>{{/each}}</ul>
+        </li>{{/each}}
+      </ol>
+      {{#if part.under}}<p class="sy-part-sum reveal">{{ part.under }}</p>{{/if}}
+    </div>
+  </section>{{else}}  <section class="section c-band" id="how" aria-labelledby="how-title">
     <div class="container c-narrow">
       <div class="centred stack-sm reveal" style="margin-bottom: 48px">
         <p class="eyebrow">{{ how.eyebrow }}</p>
@@ -142,7 +287,7 @@
       <!-- "Two Loops, for example" was removed on 2026-10-26 (owner: "that is what is included and what we could do, that's
            all"): the offer is the Loop Starter and the "much more" box. Its copy stays in copy.md (How). -->
     </div>
-  </section>
+  </section>{{/if}}
 
 {{#if price.outcomes}}
   <!-- The Loop Starter (owner's spec §7, 2026-11-05: "the offer is nice… very clear"), where the copy has price.outcomes
@@ -173,7 +318,7 @@
           <ul class="sy-checks">{{#each price.card_points}}<li>{{ this }}</li>{{/each}}</ul>
           <p class="sy-price-line">{{ price.card_line }}</p>
           <a class="btn btn-primary" href="#lead" data-lead-open data-topic="The System" data-source="price">{{#if booking.button}}{{ booking.button }}{{else}}{{ hero.primary }}{{/if}}<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-          <p class="sy-subtext">{{ price.card_small }}</p>
+          {{#if price.card_small}}<p class="sy-subtext">{{ price.card_small }}</p>{{/if}}
         </aside>
       </div>
       <div class="sy-included-wrap reveal">
@@ -184,23 +329,30 @@
             <ul>{{#each items}}<li>{{ this }}</li>{{/each}}</ul>
           </div>{{/each}}
         </div>
-        <p class="sy-lines"><span>{{ price.platform }}</span><span>{{ price.ownership }}</span></p>
+        <!-- the offer's small print, in one place under the lists (owner, 2026-12-13: "this last part is not properly
+             designed… identify which section this will belong… seems unfinished"): where it is built, whose it is, what
+             is not included and what comes after. "Not included" and "After the Starter" used to stand apart, one
+             above and one below the button. -->
+        <ul class="sy-fine">
+          <li>{{ price.platform }}</li>
+          <li>{{ price.ownership }}</li>
+          <li><strong>{{ price.not_included_title }}:</strong> {{ price.not_included }}</li>
+          <li>{{ price.after }}</li>
+        </ul>
       </div>
-      <div class="sy-included-wrap reveal">
-        <h3 class="sy-h3">{{ price.risk_heading }}</h3>
-        <div class="sy-risks">
-          {{#each price.risks}}<div class="sy-risk"><h4>{{ title }}</h4><p>{{ text }}</p></div>{{/each}}
+      <!-- the offer ends on its two promises and the button, in one panel: what we stand for on the left, the next step
+           on the right. They were two boxes of unequal height with nothing over them, a row of notes, a button and a
+           last line. "Do I need ads for this to work?" is a question, so it moved to the FAQ (copy: FAQ items). -->
+      {{#if price.risk_heading}}<h3 class="sy-h3 reveal">{{ price.risk_heading }}</h3>{{/if}}
+      <div class="sy-end reveal">
+        <div class="sy-end-vows">
+          {{#each price.risks}}<div class="sy-end-vow"><h4>{{ title }}</h4><p>{{ text }}</p></div>{{/each}}
         </div>
-      </div>
-      <div class="sy-notes reveal">
-        <div><h4>{{ price.not_included_title }}</h4><p>{{ price.not_included }}</p></div>
-        <div><h4>{{ price.ads_q }}</h4><p>{{ price.ads_a }}</p></div>
-        <div class="sy-notes-cta">
+        <div class="sy-end-cta">
           <a class="btn btn-primary" href="#lead" data-lead-open data-topic="The System" data-source="price: end">{{#if booking.button}}{{ booking.button }}{{else}}{{ hero.primary }}{{/if}}<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
           <p class="sy-subtext">{{ hero.subtext }}</p>
         </div>
       </div>
-      <p class="sy-later reveal">{{ price.after }}</p>
     </div>
   </section>
 {{else}}

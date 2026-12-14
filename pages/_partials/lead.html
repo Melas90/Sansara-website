@@ -17,7 +17,8 @@
       <div class="stack-sm">
         {{#if shared.lead.kicker}}<p class="lead-kicker">{{ shared.lead.kicker }}</p>{{/if}}
         <h2 id="lead-title">{{ shared.lead.title }}</h2>
-        <p>{{ shared.lead.intro }}</p>
+        <!-- A page can give the form its own intro (copy section Lead, intro); without one, the shared intro. -->
+        <p>{{#if lead.intro}}{{ lead.intro }}{{else}}{{ shared.lead.intro }}{{/if}}</p>
         {{#if shared.lead.reply_time}}<p class="lead-reply"><span class="lead-reply-dot" aria-hidden="true"></span>{{ shared.lead.reply_time }}</p>{{/if}}
       </div>
       <button class="close-btn" type="button" data-lead-close aria-label="{{{ shared.lead.close }}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -119,8 +120,11 @@
         <button class="btn btn-primary" type="submit"><span class="btn-label">{{ shared.lead.submit }}</span><span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
       </div>
       <!-- The "Prefer WhatsApp? Message us" line (2026-10-25) is off since 2026-11-10: the WhatsApp field and the channel choice cover it. -->
-      <!-- Owner, 2026-11-10: the form first ("leave your details"), and underneath, for whoever prefers it, the calendar straight away. Pixel `BookingClick`. -->
-      {{#if shared.lead.calendar_url}}<p class="lead-wa-direct lead-cal-direct"><a href="{{{ shared.lead.calendar_url }}}" target="_blank" rel="noopener" data-cal-direct>{{ shared.lead.calendar_direct }}</a></p>{{/if}}
+      <!-- Owner, 2026-11-10: the form first ("leave your details"), and underneath, for whoever prefers it, the calendar straight away. Pixel `BookingClick`.
+           One link. On a page whose copy has Lead, or_book (the System pages; owner, 2026-12-10: "or you can book your call here
+           directly") it carries those words and data-book-open: where the page has the booking pop-up (_partials/book.html)
+           lead.js opens it in place of the form; without the pop-up, or without JavaScript, it opens Calendly in a new tab. -->
+      {{#if shared.lead.calendar_url}}{{#if lead.or_book}}<p class="lead-or-book"><a href="{{{ shared.lead.calendar_url }}}" target="_blank" rel="noopener" data-cal-direct data-book-open data-source="form: book directly">{{ lead.or_book }}</a></p>{{else}}<p class="lead-wa-direct lead-cal-direct"><a href="{{{ shared.lead.calendar_url }}}" target="_blank" rel="noopener" data-cal-direct>{{ shared.lead.calendar_direct }}</a></p>{{/if}}{{/if}}
     </form>
     <div class="form-state form-success" hidden role="status">
       <svg class="check-draw" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25"/><path d="M18 29l7 7 14-15"/></svg>

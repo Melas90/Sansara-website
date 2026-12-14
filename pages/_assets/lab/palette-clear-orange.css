@@ -1,0 +1,17 @@
+/*
+ * Lab, 2026-12-04 · Proposal A "Clear orange": the orange stays the brand (owner: "our branding is orange, and we were
+ * first before AI"), only cleaner and more saturated, away from the soft clay shade generated pages use. Paper unchanged.
+ * The darker orange for text passes 4.5:1 on cream, sand and white (today's #b65a2e is 4.05 on sand).
+ * Raw values are allowed here: a lab proposal, not tokens yet. Adopting it means editing brand/tokens.css.
+ */
+:root {
+  --orange: #f47a2a;
+  --orange-dk: #b3470f;
+  --peach: #fde4d0;
+  --sand-3: #fbdcc4;
+  --gold: #f0a15e;
+  --grad-orange: linear-gradient(160deg, #f47a2a, #e2601a); /* @allow-raw */
+  --grad-orb-ember: radial-gradient(circle at 32% 28%, #fff1e4 0%, #f9b07a 40%, #f47a2a 70%, #b3470f 110%); /* @allow-raw */
+  --grad-warm: linear-gradient(120deg, #fff0e2 0%, #fdd9bd 55%, #f9b07a 120%); /* @allow-raw */
+  --glow-ember: 0 0 120px 20px rgba(244, 122, 42, 0.35);
+}

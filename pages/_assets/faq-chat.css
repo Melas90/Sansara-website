@@ -1,0 +1,83 @@
+/* Lab, 2026-12-04 (owner: "present them like WhatsApp discussions, a bit more dynamic: we say the question and the
+   answer"). The questions of /consulting/monthly/ as a chat, as on her phone: her question on the right (sent), our
+   answer on the left (received). Reuses the System page's WhatsApp pieces (.sy-wa-head, .sy-wa-chat, avatar) and
+   colours (--wa-*). Same words and the same <details> underneath: without JavaScript it falls back to the plain list.
+   /lab/pocket-chat/: the whole conversation, each answer "types" in when it scrolls into view.
+   /lab/pocket-chat-tap/: tap a question to see the answer. */
+
+#faq .fq-chat { max-width: 46rem; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; border-radius: var(--radius-card); box-shadow: var(--shadow-float); overflow: hidden; text-align: left; }
+#faq .fq-chat .sy-wa-chat { display: grid; gap: 12px; padding: 22px 14px 28px; }
+#faq .fq-chat .fx-item, #faq .fq-chat .fx-item:last-child { border: 0; display: grid; gap: 6px; }
+
+/* her question: a sent bubble, right, with its tail */
+#faq .fq-chat .fx-item summary { position: relative; justify-self: end; display: block; max-width: 82%; min-height: 0; margin-right: 8px; padding: 7px 10px 8px; background: var(--wa-sent); border-radius: 10px 0 10px 10px; box-shadow: 0 1px 0.5px var(--wa-doodle); font-size: clamp(15px, 1.4vw, 16.5px); font-weight: 400; line-height: 1.4; color: var(--wa-text); text-wrap: pretty; }
+#faq .fq-chat .fx-item summary::after { content: ''; position: absolute; top: 0; right: -8px; width: 0; height: 0; border-style: solid; border-width: 0 0 10px 8px; border-color: transparent transparent transparent var(--wa-sent); transform: none; margin: 0; }
+#faq .fq-chat .fx-item summary:hover { color: var(--wa-text); }
+#faq .fq-chat .fx-item[open] summary::after { transform: none; }
+#faq .fq-chat .fx-item summary:focus-visible { outline: 2px solid var(--orange-dk); outline-offset: 2px; }
+
+/* our answer: a received bubble, left, with its tail */
+#faq .fq-chat .fx-a { position: relative; justify-self: start; max-width: 82%; margin-left: 8px; padding: 7px 10px 8px; background: var(--bg); border-radius: 0 10px 10px 10px; box-shadow: 0 1px 0.5px var(--wa-doodle); }
+#faq .fq-chat .fx-a::before { content: ''; position: absolute; top: 0; left: -8px; width: 0; height: 0; border-style: solid; border-width: 0 8px 10px 0; border-color: transparent var(--bg) transparent transparent; }
+#faq .fq-chat .fx-a p { margin: 0; font-size: clamp(15px, 1.4vw, 16.5px); line-height: 1.45; color: var(--wa-text); text-wrap: pretty; }
+html.motion #faq .fq-chat .fx-item[open] .fx-a { animation: none; }
+
+/* "typing…" for a moment, then the answer (only with motion on; faq-chat.js sets .is-typing / .is-waiting) */
+#faq .fq-chat .is-waiting summary, #faq .fq-chat .is-waiting .fx-a { visibility: hidden; }
+#faq .fq-chat .is-typing .fx-a p, #faq .fq-chat .is-typing .fx-a .fq-voice, #faq .fq-chat .is-typing .fx-a .fq-read { display: none; }
+#faq .fq-chat .is-typing .fx-a::after { content: ''; display: block; width: 7px; height: 7px; margin: 7px 30px 7px 6px; border-radius: 50%; background: var(--wa-time); box-shadow: 12px 0 0 var(--wa-time), 24px 0 0 var(--wa-time); animation: fq-dots calc(var(--fast) * 2 / var(--speed)) var(--ease) infinite alternate; }
+#faq .fq-chat .is-in summary { animation: fq-in calc(var(--fast) / var(--speed)) var(--ease) both; }
+#faq .fq-chat .is-said .fx-a { animation: fq-in calc(var(--fast) / var(--speed)) var(--ease) both; }
+@keyframes fq-dots { from { opacity: 0.35; } to { opacity: 1; } }
+@keyframes fq-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* long answers as voice notes (faq-chat.js): play button, waveform, length; the words stay as the transcript */
+#faq .fq-chat .fq-voice { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 320px; padding: 2px 0 8px; }
+#faq .fq-chat .fq-play { flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--wa-icon); cursor: pointer; }
+#faq .fq-chat .fq-play svg { width: 28px; height: 28px; fill: currentColor; }
+#faq .fq-chat .fq-play .fq-i-pause, #faq .fq-chat .is-playing .fq-play .fq-i-play { display: none; }
+#faq .fq-chat .is-playing .fq-play .fq-i-pause { display: inline; }
+#faq .fq-chat .fq-play:focus-visible { outline: 2px solid var(--orange-dk); outline-offset: 2px; }
+#faq .fq-chat .fq-wave { flex: 1; display: flex; align-items: center; gap: 2px; height: 28px; }
+#faq .fq-chat .fq-wave i { flex: 1 1 0; min-width: 2px; min-height: 3px; border-radius: 2px; background: var(--wa-time); opacity: 0.45; }
+#faq .fq-chat .fq-wave i.on { background: var(--wa-icon); opacity: 1; }
+#faq .fq-chat .fq-dur { flex: none; font-size: 12px; color: var(--wa-time); }
+#faq .fq-chat .is-missing .fq-play { opacity: 0.35; cursor: default; }
+#faq .fq-chat .is-missing .fq-dur { color: var(--orange-dk); }
+#faq .fq-chat .fq-has-audio p { display: none; }
+#faq .fq-chat .fq-has-audio.fq-show-text p { display: block; padding-top: 4px; border-top: 1px solid var(--line); }
+#faq .fq-chat .fq-read { display: block; margin: 6px 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 600; color: var(--orange-dk); cursor: pointer; }
+#faq .fq-chat .fq-read[hidden] { display: none; }
+
+@media (max-width: 640px) {
+  #faq .fq-chat .fx-item summary, #faq .fq-chat .fx-a { max-width: 90%; }
+}
+
+/* the phones (since 2026-12-05 on /consulting/monthly/): the conversation as phone screenshots side by side (faq-chat.js cuts
+   it into phones). The phone pieces are not tied to #faq, so "Real situations" uses them too (pocket.css). */
+body[data-chat="phones"] #faq .editorial { display: block; }
+body[data-chat="phones"] #faq .editorial > .stack-sm { margin-bottom: 28px; }
+.fq-phones, #faq .fq-phones { max-width: none; display: flex; gap: 28px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 14px 6px 30px; border-radius: 0; box-shadow: none; overflow-y: hidden; scrollbar-width: thin; }
+.fq-phone { flex: none; width: 320px; padding: 10px; border-radius: 46px; background: var(--ink); box-shadow: var(--shadow-float); scroll-snap-align: start; }
+.fq-phone:nth-child(odd) { transform: rotate(-1deg); }
+.fq-phone:nth-child(even) { transform: rotate(1deg); }
+.fq-phone-in { display: flex; flex-direction: column; height: 680px; border-radius: 36px; overflow: hidden; background: var(--wa-chat); }
+.fq-status { position: relative; display: flex; justify-content: space-between; align-items: center; padding: 12px 26px 6px; background: var(--wa-head); font-size: 14px; font-weight: 600; color: var(--wa-text); }
+.fq-island { position: absolute; left: 50%; top: 8px; width: 96px; height: 26px; margin-left: -48px; border-radius: var(--radius-pill); background: var(--ink); }
+.fq-sig { display: flex; align-items: end; gap: 2px; height: 11px; }
+.fq-sig i { width: 3px; border-radius: 1px; background: var(--wa-text); }
+.fq-sig i:nth-child(1) { height: 4px; } .fq-sig i:nth-child(2) { height: 6px; } .fq-sig i:nth-child(3) { height: 8px; } .fq-sig i:nth-child(4) { height: 11px; }
+.fq-phone .sy-wa-head { flex: none; }
+.fq-screen { flex: 1; overflow-y: auto; align-content: start; scrollbar-width: none; }
+#faq .fq-phone .fx-item summary, #faq .fq-phone .fx-a { max-width: 88%; }
+#faq .fq-phone .fx-item summary, #faq .fq-phone .fx-a p { font-size: 14.5px; }
+.fq-nav { display: flex; justify-content: center; gap: 12px; margin-top: 4px; }
+.fq-nav button { width: var(--target); height: var(--target); border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--ink); font-size: 18px; cursor: pointer; }
+.fq-nav button:hover { border-color: var(--orange-dk); color: var(--orange-dk); }
+@media (max-width: 640px) {
+  .fq-phone { width: 82vw; }
+  .fq-phone-in { height: 620px; }
+}
+#faq .fq-chat .fq-voice.is-missing { flex-wrap: wrap; row-gap: 0; }
+#faq .fq-chat .is-missing .fq-dur { flex-basis: 100%; padding-left: 46px; }
+body[data-chat="phones"] #faq .fq-long:not(.fq-has-audio):not(.fq-show-text) p { display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }

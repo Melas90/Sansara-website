@@ -79,6 +79,7 @@
   --wa-time: #667781;   /* time inside the bubble */
   --wa-avatar: #dfe5e7; /* default avatar */
   --wa-doodle: #e5ddd3; /* the wallpaper's faint pattern */
+  --wa-sent: #d9fdd3;   /* a sent bubble (lab: the pocket questions as a chat, 2026-12-04) */
   --grad-dark: linear-gradient(135deg, #2a1e14, #3e2a19);
   --grad-orange: linear-gradient(160deg, #ee8b5e, #d8703f);
 

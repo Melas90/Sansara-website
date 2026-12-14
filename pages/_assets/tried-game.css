@@ -1,0 +1,195 @@
+/* "What have you already tried?" as a game, 2026-12-10 (lab: /lab/tried-game/), on /system/ and /client-loop/ since 2026-12-13 (owner: "grab things on a table and
+   draw it into the trash or into the money"; later "several buckets: didn't work at all, work a little bit, work
+   excellent, I never tried" and "if they are moving and people need to fetch them and put them into the baskets").
+   On top of home.css and system.css (the turn and the three paths at the end reuse .sy-tried-*). Tokens only.
+   The table is a darker board on the brown band; the things on it are the same paper cards as on /system/ (cream, ink
+   border, orange offset shadow), each lying a little crooked. With motion allowed, tried-game.js lets them drift slowly
+   round the table and bump into each other; a card stops while the pointer is on it. The four boxes under the table are
+   line drawings (a bin, a jar with one coin, a money bag, a bulb) whose lids lift when a card comes over them.
+   Each box has its own tone, graded from dull to bright (owner: "each bucket a small colour grading, because they are
+   all brown now"): ash for "didn't work at all", gold for "a little bit", orange for "excellently", and peach with the
+   dashed edge for "never tried". The same tones mark the choice buttons, the reply line and the pop-up's lists.
+   With body.imp (lab/system-imp.css) the stress words stand upright, as on /lab/system-impeccable/. */
+
+.tg {
+  --tone-none: color-mix(in srgb, var(--on-dark) 62%, var(--ink));
+  --tone-little: var(--gold);
+  --tone-great: var(--orange);
+  --tone-never: var(--peach);
+}
+
+.tg .container { display: grid; gap: 28px; }
+.tg-head { display: grid; gap: 14px; max-width: 760px; }
+.tg-note { margin: 0; font-size: 32px; line-height: 1; color: var(--orange); rotate: -3deg; justify-self: start; }
+/* room under the heading for the System page's pen line under the stress word */
+.tg-head h2 { margin: 0 0 8px; font-family: var(--font-serif); font-weight: 400; font-size: var(--text-h2); line-height: 1.05; }
+.tg .tg-head h2 em { color: var(--orange); } /* system.css's orange-dk is for cream; on the band it read too dark (Impeccable: low contrast) */
+/* "Drag the items into the boxes." in full light; the way without a mouse after it, quieter */
+.tg-how { margin: 0; max-width: 62ch; font-size: 19px; font-weight: 600; line-height: 1.5; color: var(--on-dark); text-wrap: pretty; }
+.tg-tap { font-size: 16px; font-weight: 400; color: var(--on-dark-muted); }
+
+/* the table, then the four boxes under it */
+.tg-play { display: grid; gap: 20px; }
+.tg-play[hidden] { display: none; }
+.tg-table {
+  position: relative; list-style: none; margin: 0; padding: 34px 28px; min-height: 300px;
+  display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 22px 18px;
+  border-radius: 18px; background: color-mix(in srgb, var(--brown) 55%, var(--ink));
+  box-shadow: inset 0 2px 0 var(--line-on-dark), inset 0 -14px 30px -18px color-mix(in srgb, var(--ink) 80%, transparent);
+}
+.tg-slip { position: relative; display: grid; rotate: var(--r, 0deg); transition: opacity var(--fast); }
+.tg-slip:nth-child(5n + 1) { --r: -2.5deg; }
+.tg-slip:nth-child(5n + 2) { --r: 1.8deg; }
+.tg-slip:nth-child(5n + 3) { --r: -1deg; }
+.tg-slip:nth-child(5n + 4) { --r: 2.6deg; }
+.tg-slip:nth-child(5n + 5) { --r: -1.8deg; }
+/* drifting: tried-game.js measures the table above, then places each card itself (translate) and moves it */
+.tg-table.is-drifting { display: block; }
+.tg-table.is-drifting .tg-slip { position: absolute; left: 0; top: 0; }
+.tg-slip.is-away { opacity: 0.22; }
+/* a card that went into a box leaves its spot empty; on a drifting table the others float into it */
+.tg-slip.is-gone { visibility: hidden; }
+/* the card whose choice is open sits above its neighbours, so the choice isn't hidden under them */
+.tg-slip.is-picking { z-index: 10; }
+
+.tg-card {
+  min-height: 52px; padding: 12px 16px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  font: 600 16px/1.25 var(--font-sans); color: var(--ink); text-align: left;
+  background: var(--bg); border: 2px solid var(--ink); border-radius: 6px; box-shadow: 5px 5px 0 var(--orange);
+}
+.tg-card:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+@media (hover: hover) { .tg-card:hover { box-shadow: 7px 7px 0 var(--orange); } }
+/* a card answers the touch (owner, 2026-12-13: "when you touch on them, I want the elements to be interactive"): it
+   lifts a little off the table while the finger or the mouse is down on it; tried-game.js pushes its neighbours aside */
+html.motion .tg-card { transition: scale var(--fast) var(--ease); }
+.tg-slip.is-touched { z-index: 9; }
+.tg-slip.is-touched .tg-card { scale: 1.07; }
+
+/* the card in the hand: it follows the finger, straight, a little bigger, with a longer shadow */
+.tg-ghost {
+  position: fixed; left: 0; top: 0; z-index: 80; margin: 0; pointer-events: none; cursor: grabbing; white-space: nowrap;
+  box-shadow: 9px 12px 0 var(--orange), 0 18px 30px -12px color-mix(in srgb, var(--ink) 60%, transparent);
+}
+/* the floating "Get in touch" button steps aside while the game is on screen (tried-game.js) */
+html.tg-on-screen .lead-float { visibility: hidden; }
+html.tg-dragging, html.tg-dragging * { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+html.motion .tg-ghost.is-flying { transition: transform var(--base) var(--ease), opacity var(--base) var(--ease); }
+
+/* the choice under a tapped card (the way in without a mouse): the four boxes as buttons */
+.tg-pick {
+  position: absolute; z-index: 5; left: 50%; top: calc(100% + 10px);
+  translate: calc(-50% + var(--dx, 0px)) 0; rotate: calc(var(--r, 0deg) * -1);
+  display: flex; gap: 6px; padding: 6px; border-radius: 26px; background: var(--bg);
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--ink) 70%, transparent);
+}
+.tg-pick.is-up { top: auto; bottom: calc(100% + 10px); }
+.tg-pick[hidden] { display: none; }
+.tg-pick button {
+  min-height: var(--target); padding: 0 14px; border: 0; border-radius: var(--radius-pill); cursor: pointer; white-space: nowrap;
+  font: 600 14px/1 var(--font-sans); color: var(--ink); background: var(--sand-2);
+}
+.tg-pick button[data-pick="none"] { background: color-mix(in srgb, var(--ink) 10%, var(--bg)); }
+.tg-pick button[data-pick="little"] { background: color-mix(in srgb, var(--gold) 50%, var(--bg)); }
+.tg-pick button[data-pick="great"] { background: var(--orange); }
+.tg-pick button[data-pick="never"] { background: var(--bg); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 28%, transparent); }
+.tg-pick button:focus-visible { outline: 3px solid var(--orange-dk); outline-offset: 2px; }
+
+/* the four boxes, each in its own tone */
+.tg-bins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.tg-bin {
+  --tone: var(--tone-great);
+  position: relative; display: grid; place-items: center; align-content: center; gap: 8px; padding: 18px 10px 16px;
+  border: 2px dashed color-mix(in srgb, var(--tone) 45%, transparent); border-radius: 18px; text-align: center;
+  color: var(--tone); background: color-mix(in srgb, var(--tone) 7%, transparent);
+  transition: border-color var(--fast), background-color var(--fast), scale var(--fast) var(--ease);
+}
+.tg-bin-none { --tone: var(--tone-none); }
+.tg-bin-little { --tone: var(--tone-little); }
+.tg-bin-great { --tone: var(--tone-great); }
+.tg-bin-never { --tone: var(--tone-never); }
+.tg-bin.is-over { border-color: var(--tone); background: color-mix(in srgb, var(--tone) 18%, transparent); scale: 1.05; }
+.tg-ico { width: 72px; height: 72px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.tg-lid { transform-box: fill-box; transform-origin: 50% 100%; transition: transform var(--fast) var(--ease); }
+.tg-bin-none .tg-lid { transform-origin: 0% 100%; }
+.tg-bin-none.is-over .tg-lid { transform: translate(-2px, -7px) rotate(-22deg); }
+.tg-bin-little.is-over .tg-lid, .tg-bin-great.is-over .tg-lid { transform: translate(0, -6px) rotate(-10deg); }
+.tg-rays { opacity: 0.5; transition: opacity var(--fast); }
+.tg-bin.is-over .tg-rays { opacity: 1; }
+.tg-bin-label { font-size: 25px; line-height: 1; color: var(--tone); text-wrap: balance; }
+.tg-count {
+  position: absolute; top: 10px; right: 10px; min-width: 30px; height: 30px; padding: 0 8px; display: grid; place-items: center;
+  border-radius: var(--radius-pill); background: var(--tone); color: var(--ink); font: 700 15px/1 var(--font-sans);
+}
+.tg-count[data-n="0"] { opacity: 0.35; }
+html.motion .tg-count.is-bump { animation: tg-bump var(--base) var(--ease); }
+@keyframes tg-bump { 30% { scale: 1.35; } }
+
+/* what usually happens, after each card, and the figure where we have one */
+.tg-said { margin: 0; min-height: 3em; max-width: 70ch; font-family: var(--font-serif); font-size: var(--text-h3); line-height: 1.3; color: var(--on-dark); text-wrap: pretty; }
+.tg-said b { display: block; margin-bottom: 4px; font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--orange); }
+.tg-said[data-bucket="none"] b { color: var(--tone-none); }
+.tg-said[data-bucket="little"] b { color: var(--tone-little); }
+.tg-said[data-bucket="never"] b { color: var(--tone-never); }
+/* the figure sits on a soft orange tint (Impeccable: no bar down one side of a box) */
+.tg-fact-line { display: block; width: fit-content; max-width: 100%; margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: color-mix(in srgb, var(--orange) 13%, transparent); font-family: var(--font-sans); font-size: 16px; line-height: 1.45; color: var(--on-dark); }
+.tg-fact-line cite { display: block; margin-top: 4px; font-size: var(--text-small); font-style: normal; color: var(--on-dark-muted); }
+
+/* the cleared table pops up: what went where (no score), then "Send it to us" opens the form. A cream sheet like the
+   form's pop-up, so the one can follow the other. */
+.tg-pop {
+  width: min(720px, 100% - 2 * var(--pad)); max-height: calc(100dvh - 32px); padding: 34px 34px 30px; overflow: auto;
+  border: 0; border-radius: var(--radius-card); background: var(--bg); color: var(--ink); box-shadow: var(--shadow-float);
+}
+.tg-pop[open] { display: grid; gap: 18px; }
+.tg-pop::backdrop { background: color-mix(in srgb, var(--ink) 50%, transparent); backdrop-filter: blur(3px); }
+html.motion .tg-pop[open] { animation: lead-in var(--base) var(--ease); }
+html.motion .tg-pop[open]::backdrop { animation: lead-fade var(--base) var(--ease); }
+.tg-pop-close { position: absolute; top: 12px; right: 12px; }
+.tg-pop-note { margin: 0; font-size: 28px; line-height: 1; color: var(--orange-dk); rotate: -3deg; justify-self: start; }
+/* .band-dark colours its headings light; the pop-up is cream, so its title is ink again */
+.tg .tg-pop-title { margin: 0; font-family: var(--font-serif); font-weight: 400; font-size: var(--text-h2); line-height: 1.05; color: var(--ink); }
+.tg .tg-pop-title em { color: var(--orange-dk); }
+.tg-done-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--sand-2); }
+.tg-done-cols > div { padding-top: 12px; border-top: 3px solid var(--line-tone); }
+.tg-done-cols > div[hidden] { display: none; }
+/* the same four tones, a step darker for the cream sheet */
+.tg-done-cols > div:nth-child(1) { --line-tone: color-mix(in srgb, var(--ink) 30%, var(--bg)); --label-tone: var(--brown); }
+.tg-done-cols > div:nth-child(2) { --line-tone: var(--gold); --label-tone: var(--gold-dk); }
+.tg-done-cols > div:nth-child(3) { --line-tone: var(--orange); --label-tone: var(--orange-dk); }
+.tg-done-cols > div:nth-child(4) { --line-tone: var(--sand-3); --label-tone: var(--brown-2-text); border-top-style: dashed; }
+.tg-done-label { margin: 0 0 8px; font-size: 22px; line-height: 1; color: var(--label-tone); }
+.tg-done-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 15px; line-height: 1.35; color: var(--ink); }
+.tg-pop-text { margin: 0; max-width: 56ch; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.tg-pop-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
+.tg-pop .tg-again { color: var(--ink-2); }
+
+.tg-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding-top: 18px; border-top: 1px solid var(--line-on-dark); }
+.tg-bar[hidden] { display: none; }
+.tg-progress { margin: 0; font-size: 16px; color: var(--on-dark-muted); }
+.tg-progress b { font-size: 22px; color: var(--on-dark); }
+.tg-again { min-height: var(--target); padding: 0 4px; border: 0; background: none; cursor: pointer; font: 600 15px/1 var(--font-sans); color: var(--on-dark-muted); text-decoration: underline; text-underline-offset: 4px; }
+.tg-send-note { flex-basis: 100%; margin: 0; font-size: var(--text-small); color: var(--on-dark-muted); }
+.tg-close { margin-top: 26px; }
+
+@media (max-width: 760px) {
+  .tg-done-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* narrow screens: the four boxes stay at the bottom of the screen while the table is in view, so a card never travels
+   off-screen; the choice under a tapped card goes two by two */
+@media (max-width: 900px) {
+  .tg-table { padding: 24px 14px; gap: 16px 10px; min-height: 0; }
+  .tg-card { min-height: 46px; padding: 10px 12px; font-size: 15px; box-shadow: 4px 4px 0 var(--orange); }
+  .tg-bins { position: sticky; bottom: 8px; z-index: 20; gap: 6px; }
+  .tg-bin { gap: 4px; padding: 8px 4px 9px; border-style: solid; border-radius: 14px; background: color-mix(in srgb, var(--tone) 10%, var(--ink-2)); }
+  .tg-bin-never { border-style: dashed; }
+  .tg-ico { width: 34px; height: 34px; }
+  .tg-bin-label { font-size: 17px; }
+  .tg-count { top: -9px; right: -4px; min-width: 24px; height: 24px; padding: 0 6px; font-size: 12px; }
+  .tg-pick { display: grid; grid-template-columns: repeat(2, max-content); }
+  .tg-pick button { padding: 0 12px; }
+  .tg-pop { padding: 28px 20px 24px; }
+}
+@media (max-width: 520px) {
+  .tg-done-cols { grid-template-columns: minmax(0, 1fr); }
+}

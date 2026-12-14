@@ -1,0 +1,12 @@
+/* Lab, 2026-12-13 night: the VSL as the first thing on the Client Loop landing (owner: "should the VSL go as hero like
+   Atomic Funnels? or the very first thing with a title"). One markup (system-body.html, the vsltop hero), two placings:
+   .vt-a = the video in the photo's place (video left, words right; phone: video on top), below;
+   .vt-b = Atomic's order, centred, and .vt-c = B with Miguel's words of 2026-12-14: chosen for the landing on
+   2026-12-14, so their rules (and the hero's base rules) moved to assets/system.css. */
+@media (min-width: 900px) {
+  .vt-a .sy-vtop-grid { min-height: min(86vh, 800px); padding-block: 48px; column-gap: clamp(36px, 4.5vw, 72px);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto auto auto auto auto 1fr;
+    grid-template-areas: "video ." "video for" "video hello" "video h1" "video sub" "video cta" "video ."; }
+  .vt-a .sy-vtop-video { align-self: center; margin-bottom: 0; }
+}
