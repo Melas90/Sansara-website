@@ -20,7 +20,8 @@ description: For coaches, entrepreneurs and business owners. A free 30-minute ca
      "For coaches and business owners with paying clients" / "Turn strangers into clients *who keep coming back*." / "We
      build your lead generation, landing pages, payments and bookings for you. As one connected system, or piece by
      piece." "Done with you", not the spec's "Done for you" (owner: "it's actually DWY"). -->
-eyebrow: For coaches, therapists and course creators who already have paying clients
+<!-- 2026-12-20: the page is for people with a funnel and people without one; "who already have paying clients" is out. -->
+eyebrow: For coaches, therapists and course creators
 title: The one sales funnel your coaching business *actually needs.*
 subtitle: **Done with you, live in under 4 weeks.** Your offer, made so clear that even someone who's never heard of you can't find a reason not to buy or book.
 lead: On the tools you already use, at a fixed price per package.
@@ -189,10 +190,34 @@ for: Network marketing
 who: Content creator starting her own network marketing business, shaping her offer and her audience from scratch.
 react: ❤️
 time: 18:28
-duration: 1:16
+<!-- 2026-12-20: her picture plays her clip (`file`, sy-clip.js): our subtitled short, 48 s. `duration` is the clip's length.
+     Delete the `file` line to go back to the picture alone. -->
+duration: 0:48
+file: /assets/video/alice-testimonial.mp4
+play_label: Play Alice's video message, 48 seconds, with sound and English subtitles
+close: Close the video
 said: So: my warmest recommendation.
 image_alt: Alice in her video message, with our subtitle: “So: my warmest recommendation.”
 note: From her WhatsApp video, translated from German.
+
+## Quote 4
+
+<!-- 2026-12-20: Alice Molteni, coach (not the Alice of Quote 3). A tap on her picture plays our edited short, 58 s, in a
+     pop-up (sy-clip.js). `said` is three subtitles of the clip in a row, word for word. `for` is an item of "This works
+     for", as on the other phones. No `time`: the clip comes from a call, not a message, so the phone shows no clock. -->
+by: Alice Molteni
+channel: Video call
+for: Coaching programmes
+who: Alice Molteni, coach. Now selling something more specific: one type of client and one type of problem.
+duration: 0:58
+file: /assets/video/alice-molteni-testimonial.mp4
+said: Selling something more specific, with one type of client and not thousands, one type of problem and not several.
+<!-- Her phone shows the clip's whole frame, full screen, not a chat bubble (`channel` is not shown). -->
+<!-- The picture is the clip's frame at 44.2 s. -->
+image_alt: Alice Molteni in her video testimonial, under the large words “Loads of conversations”, with our subtitle: “I've connected with many women.”
+play_label: Play Alice Molteni's testimonial, 58 seconds, with sound and subtitles
+close: Close the video
+note: From her video testimonial, recorded on a call. Subtitles translated from Spanish.
 
 ## Website
 
@@ -212,7 +237,8 @@ case_note: for example
 case_sent: I want to launch my high-ticket coaching offer in four weeks. I need the copy, a landing page and the funnel, and I want sales calls with people who are really a fit.
 case_reply: Then we start with your offer, not the page. In two strategy calls we decide with you who it's for, what they book first, and why they'd pick you. We find the words your clients use and give you the copy structure section by section; you fill in the details, and we write the copy from them. Then we build the page and the booking, and test it as a stranger before launch. It's what we did for our own offer.
 case_leave_label: You leave with:
-case_leave: one page on your domain, a booking that confirms and sends reminders, and a launch kit for your first week. Live in four weeks.
+<!-- 2026-12-20: the launch kit is out of the offer, the video is in. -->
+case_leave: one page on your domain, your video, and a booking that confirms and sends reminders. Live in four weeks.
 isnt:
 - A five-page website about you. It's one page with one job.
 <!-- 2026-12-14 (Miguel: "I will remove this"; "this is just the funnel. Traffic goes apart"): one item out. It was:
@@ -501,9 +527,10 @@ note: be honest with yourself here
 <!-- 2026-12-14, evening (Miguel, the balance for a reader who already sells): a second line for the one who sells
      from Instagram or referrals and wants it steady; "every month, not only in the good ones" follows a lead's own
      words ("cada mes y no de vez en cuando por suerte"). The other four lines are untouched. -->
+<!-- 2026-12-20: the first line of yes is new; the line on offers people have paid for is out of both lists (see the eyebrow). -->
 ### yes
 
-- People have already paid for what you do. You want more of them, without chasing
+- You have a funnel and want it to work better. Or you don't have one yet, and want it built
 - You already sell, mostly from Instagram or referrals, and you want it to happen every month, not only in the good ones
 - You get attention (followers, likes, messages) but no steady route to bookings
 - Everything runs through you. Your phone, your DMs, your evenings
@@ -511,7 +538,6 @@ note: be honest with yourself here
 
 ### no
 
-- You don't have an offer people have paid for yet. A system can't fix that, and we'll say so
 - You only want content made. That's [Content and Social Media](/content/)
 - You'd rather not question how you've done things so far
 
@@ -554,7 +580,7 @@ method_label: Our *method*.
   text: We build your page on your domain and connect how your clients say yes. You get the copy structure section by section; you fill in the details, and we write the copy from them.
 - title: Closing call, handover and five support tickets
   icon: key
-  text: We walk you through everything, and you keep a written guide and every login. Then five support tickets, a question or a small fix under 30 minutes each.
+  text: We walk you through everything, and you keep a written guide and every login. Then five support tickets for questions and small fixes, up to five hours in total.
 
 ### example_ads
 
@@ -705,6 +731,39 @@ title: Live in four weeks. *All you have to do is:*
      change: the armchair with the speech bubble (tell us), the puzzle (your pieces, fitted together with us), the
      stairs with the flag (go live). A card without `picture` falls back to its line `icon`. -->
 
+<!-- 2026-12-20 (Miguel): the plan she holds after week 1, as a drawing. `or_…` is the second way to say yes. `later: yes`
+     draws a step with a dashed edge: the emails are not in the Starter (Price, not_included), and the drawing says so. -->
+### map
+
+when: After week 1
+title: Your funnel, drawn before we build it
+note: An example. Yours depends on your offer.
+or: or
+steps:
+- icon: social
+  icon_b: ads
+  title: Traffic
+  text: Organic or ads
+- icon: page
+  title: Landing page
+  text: One offer, one page
+- icon: video
+  title: Your video
+  text: A VSL of up to 3 minutes
+- icon: book
+  title: Book a call
+  or_icon: pay
+  or_title: Buy directly
+- icon: thanks
+  title: Confirmation
+  text: And reminders before a call
+- icon: email
+  title: 3 follow-up emails
+  text: Later, as a separate step
+  later: yes
+
+<!-- 2026-12-20, the scope: one funnel, not a choice of funnels; a video of up to 3 minutes is in the price (we draft the
+     script, the client records, we edit); longer formats are quoted separately (Price, `longer_video`). -->
 ### steps
 
 - title: Tell us about your business
@@ -716,8 +775,8 @@ title: Live in four weeks. *All you have to do is:*
   - "**One short questionnaire.** Tap answers and short typed answers, about 45 minutes"
   - "**Your clients, in their words,** and what you've already tried"
   - "**Two strategy calls** with both of us"
-  - "**We decide together** how your offer reads on the page, and **which funnel fits it:** a free community, a webinar, a freebie or a quiz"
-  gets: A first draft of your funnel: how your offer reads on your page, and which funnel fits it.
+  - "**We decide together** how your offer reads on the page, and **what a stranger does first:** book a call, apply or pay"
+  gets: A first draft of your funnel: how your offer reads on your page, and the path from first click to booking.
 - title: Approve the plan, then we build
   icon: pen
   picture: puzzle
@@ -727,8 +786,9 @@ title: Live in four weeks. *All you have to do is:*
   - "**The key decisions come before the build:** your offer, the funnel, and the path a client takes from first click to booking"
   - "**You fill in your page with us:** one question and one example for every spot, only what you know best"
   - "**We write the copy** from what you fill in. You never start from a blank page"
+  - "**Your video, up to 3 minutes:** we draft the script, you record it, we edit it"
   - "**Then we build it:** the funnel, the pages and every step in between"
-  gets: Your funnel, built: the pages with your copy, the booking or checkout, and every step in between.
+  gets: Your funnel, built: the pages with your copy, your video, the booking or checkout, and every step in between.
 - title: Test it, say yes, go live
   icon: key
   picture: staircase
@@ -745,7 +805,8 @@ title: Live in four weeks. *All you have to do is:*
 
 <!-- 2026-10-26 (owner): the first package, in her words. Price as given; VAT not stated. -->
 name: Sansara Loop Starter
-price: €2,500
+<!-- 2026-12-20: in US dollars, with the video of up to 3 minutes in it. Was: €2,500. The Spanish copy (parked) keeps 2.500 €. -->
+price: $3,150
 lead: The base your clients find, trust and say yes to. Works with whatever brings people to you: Instagram, your list, referrals or ads.
 included_title: Included
 <!-- 2026-10-26 (owner): "something in the offer, like there are many things we can do, just ask, and a flexible payment
@@ -772,7 +833,7 @@ title: Everything your funnel needs, *decided and built.*
 intro: In four weeks, we find where strangers leave your path, decide with you which offer leads, and build the funnel that lets them book or pay without you having to chase them. Decided with you, done with you, whether we build it from scratch or scale what already works.
 card_label: Loop Starter
 from: From
-terms: Fixed before we start.
+terms: In US dollars. Fixed before we start.
 <!-- 2026-11-07 (owner): "remove the one or two clients… keep the funnel". Was: One or two clients pay for it. You keep the funnel. -->
 card_line: You keep the funnel.
 <!-- 2026-12-13 (owner: "yes the price is fixed, so line goes"): the small line under the card's button is off. It read:
@@ -785,6 +846,10 @@ ownership: **100% yours:** everything in your own accounts.
      ("I prefer to leave it in a gray area, like can"). It was: risk_heading: You carry none of the risk -->
 not_included_title: Not included
 not_included: Ad spend, software subscriptions and follow-up email sequences. Those come after your funnel converts, as a separate step.
+<!-- 2026-12-20: the offer is one funnel; the other funnels are this one line under the lists, with a link to the form
+     (`longer_video_link`). Delete both lines to drop it. -->
+longer_video: **Want a two-step VSL, a gated VSL, a longer video or a webinar?** We build those too, quoted separately.
+longer_video_link: Talk to us
 <!-- 2026-12-13: "Do I need ads for this to work?" and its answer moved to the FAQ (FAQ items), word for word: it is a
      question, and it stood among the offer's notes. -->
 after: **After the Starter:** ads, follow-up and automations, once your funnel converts. We don't send ads to a page that doesn't.
@@ -806,14 +871,17 @@ after: **After the Starter:** ads, follow-up and automations, once your funnel c
 
 - Strategy and offer, decided with you
 - Your funnel, built or fixed on your tools
-- Launch kit and a stranger test before you go live
-- Five support tickets, all in your name
+- Your video and a stranger test before you go live
+- Five support tickets after launch
 
 <!-- 2026-11-06 (owner, going through the four lists line by line): "two one-on-one strategy sessions"; the offer review
      "after interviewing and studying your offer"; testimonials "collected and written up, if you don't have it, it's
      also okay" (was "Testimonial coaching: 2–3 client testimonials…"); 5 offer graphics (was 3); "reminders, DM, or
      similar automations" (was "Reminders before every booked call"); the launch kit without "a message to past clients";
      the closing call "one-on-one". The rest she read and kept. -->
+<!-- 2026-12-20: out: the 5 offer graphics, photo selection and retouch, the launch kit, the DM replies. In: the video,
+     tracking, and the tickets with their five hours in total. -->
+<!-- 2026-12-20: the page copy line was "The copy structure for your page"; the weeks say "We write the copy". -->
 ### groups
 
 - label: Strategy and offer
@@ -828,25 +896,24 @@ after: **After the Starter:** ads, follow-up and automations, once your funnel c
 - label: Copy and content
   icon: pen
   items:
-  - The copy structure for your page
+  - "Your page copy: you fill in the details, we write it"
   - Testimonials collected and written up. If you don't have any yet, that's okay too
-  - 5 offer graphics in your brand style
-  - Photo selection and retouch
+  - "One video of up to 3 minutes: we draft the script, you record it, we edit it"
 - label: Page and funnel
   icon: page
   items:
   - One sales page on your domain, from scratch or adapted
   - Mobile versions, domain set-up, page speed
   - Booking or Stripe checkout with automatic confirmation
-  - Reminders, DM replies or similar automations
+  - Reminders before every booked call
+  - Tracking, so you see how many people visit and how many book or pay
   - A stranger test before launch
 - label: Launch and handover
   icon: key
   items:
-  - "A launch kit: bio link, 3 story frames and a DM reply with your link"
   - A one-on-one closing call and a written guide
   - All logins handed over
-  - Five support tickets
+  - Five support tickets, up to five hours in total
   - Two rounds of changes included
 
 ### risks
@@ -892,19 +959,21 @@ after: **After the Starter:** ads, follow-up and automations, once your funnel c
   text: We walk you through everything, and you keep a written guide and every login.
 - title: Five support tickets after delivery
   icon: ticket
-  text: A question or a small fix under 30 minutes each.
+  text: Questions and small fixes, up to five hours in total.
 
 ## Why
 
 eyebrow: Why a loop, not just services
 title: Value doesn't leak in the pipes. *It leaks at the joins.*
 lead: Ten years of building marketing in pieces taught us one thing. Each piece can be perfect and the business still bleeds, because a client never gets lost inside a page or an ad. They get lost between them, in the hand-off nobody owns.
-diy_title: “But I could do all of this myself.”
-diy_lead: You could. Here's the thing:
-diy_close: Every piece is doable. That's exactly why everyone has pieces, and still chases clients. Pieces don't fail loudly. They leak quietly, in the gaps between them.
+<!-- 2026-12-20 (Miguel): the answer is about building it with AI. It was “But I could do all of this myself.”, with a list on
+     ads, pages, contacts and reminders; the words are in the history (f1bad05). -->
+diy_title: “But I could build this myself with AI.”
+diy_lead: You could, and the page would be ready this afternoon. But first it needs these answers from you:
+diy_close: If you can answer each one in a sentence, build it yourself. We mean that. If you can't, that's the work we do with you before we build anything.
 followers_title: “But I already have plenty of followers.”
 followers_text: We work with businesses that have thousands, even tens of thousands of followers, and still don’t make a single sale from them. Followers are interest. Interest doesn’t pay the bills until something turns it into a booking.
-followers_close: Interest doesn’t mean sales. The Loop is what turns one into the other.
+followers_close: Interest doesn’t mean sales. A clear path is what turns one into the other.
 honest: Honest answer
 <!-- 2026-11-05 (owner, with a screenshot of the block under the objections: "remove"): no longer shown on the English pages.
      The page shows this block only where `whole` is set. Its words were:
@@ -916,10 +985,10 @@ honest: Honest answer
 
 ### diy
 
-- Yes, you can set up an ad. That doesn't make you a media buyer.
-- Yes, you can build a page. That doesn't make it convert.
-- Yes, you can keep a list of contacts. That doesn't mean anyone follows up.
-- Yes, you can send a reminder. That doesn't make clients come back.
+- Who is it for, and what should they buy first?
+- What do your clients say, in their own words, before they buy?
+- Why you, and not the next coach they find?
+- Where do people leave today, before they book?
 
 ## Team
 
@@ -976,7 +1045,7 @@ title: Things you *might be wondering*.
 - q: I've worked with an agency before and got burned.
   a: You're not alone, it's the story we hear most. Usually the ad account, the page and the data are all in the agency's name, so leaving means starting from zero. We do the opposite. Everything is set up in your name from day one. If you ever walk away, you walk away with all of it.
 - q: I'm not technical at all. Problem?
-  a: That's the whole point. We build, connect and launch everything, and you never touch it. We explain what's happening in plain words.
+  a: That's the whole point. We build, connect and launch everything, and we explain what's happening in plain words.
 - q: I don't have an audience or a big following. Does this still work?
 <!-- 2026-12-14 (Miguel: "this is just the funnel. Traffic goes apart… She can bring the audience with ads, or she can use her
      organic audience"), his words tidied. It was: "Yes, that's one of the main situations we build for. If you don't have
@@ -989,6 +1058,9 @@ title: Things you *might be wondering*.
      one. Ads come later, to bring more people to a page that already works." -->
 - q: How long until it's live?
   a: Four weeks. We'll give you a realistic timeline for your case on the free call.
+<!-- 2026-12-20 (Miguel): "the Loop" is out of the page's sentences and explained once, here. -->
+- q: Why is it called the Loop Starter?
+  a: Because it shouldn't end with one sale. A happy client comes back, or sends you the next one, and the path starts again. The Starter builds the first part, from someone who's never heard of you to a booking or a sale.
 - q: What does working with you look like?
   a: If you want your system built after the call, we agree on the setup and a fixed price. You tell us about your offer and how you like to work, and we build, connect and launch everything for you. At the end we walk you or your team through it until you can run it yourselves. Everything is in your name from day one.
 
@@ -996,7 +1068,7 @@ title: Things you *might be wondering*.
 
 eyebrow: One free call
 title: Stop chasing clients. *Let them come, and keep coming back.*
-text: One call. We find where your loop is still open, and what it would take to close it. More on your calendar. Fewer hours in your DMs. A business that keeps going while you do.
+text: One call. We find where clients slip away, and what it would take to fix it. More on your calendar. Fewer hours in your DMs. A business that keeps going while you do.
 button: Talk to us
 <!-- 2026-12-14, night (Miguel, on "5 spots a month" from the VSL: "Yeah, 5 spots a month is a real limit."). The VSL's
      words ("We only open 5 spots a month"), where the VSL says them: just before the last ask to book. Before: "Free,
