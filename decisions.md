@@ -1121,3 +1121,18 @@ leave your details, same-day reply (2026-11-10)".
     vsl"), which nobody sees and existing audiences count on. Meta has no custom conversion or website audience built
     on the address (both Sansara ad accounts checked, read only).
   - The YouTube title is Miguel's to change in YouTube Studio.
+- 2026-12-20, Miguel, the Loop Starter's offer, on /system/ and /loop-starter/ (shared copy; the parked Spanish page stays
+  as it is):
+  - one funnel, one price in US dollars ($3,150; was €2,500), with a video of up to 3 minutes (we draft the script, the client records, we
+    edit). Other funnels, a longer video or a webinar are one line under the lists, "Talk to us" (`price.longer_video`);
+  - out of the list: the 5 offer graphics, photo selection and retouch, the launch kit, DM replies. In: the video,
+    tracking, and the tickets with "up to five hours in total". The copy line says that we write it;
+  - for people with a funnel and people without one: "who already have paying clients" is out of the eyebrow, and Fit
+    follows it;
+  - a flow drawing of an example funnel after week 1 (`part.map`), not pictures of pages. The follow-up emails have a
+    dashed edge and say "Later, as a separate step". Three new icons: video, pay, thanks;
+  - the "myself" answer is about building it with AI; "the Loop" is explained once, in the FAQ; "you never touch it" is out;
+  - no refund offer on the page; the guarantee card stays the only promise.
+- 2026-12-20, Miguel, the client messages: Alice Molteni is added with her clip (copy section Quote 4), full screen in
+  the first phone; Alice (Quote 3) is the last phone and her picture plays her clip too. Both play in a pop-up
+  (`sy-clip.js`, new), fetched only on a tap. Four phones fit in one row from 1280 px; below that, the row you swipe.

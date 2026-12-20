@@ -108,6 +108,20 @@
       <!-- 2026-12-10 (owner, after Atomic Funnels): each phone carries the item of "This works for" (the band under the
            hero) it proves, and the phones follow that list's order: Therapists, Network marketing, Anyone burned by a
            funnel before. Before, the order was therapist, business coach, Alice. -->
+      {{#if quote_4.by}}<!-- 2026-12-20: Alice Molteni (copy section Quote 4): the clip's whole frame, full screen; a tap plays it large (sy-clip.js) -->
+      <figure class="sy-wa-phone" aria-label="{{{ quote_4.by }}}">
+        {{#if quote_4.for}}<p class="sy-wa-for"><span class="sr-only">{{ works.label }}: </span>{{ quote_4.for }}</p>{{/if}}
+        {{#if quote_4.who}}<p class="sy-wa-about">{{ quote_4.who }}</p>{{/if}}
+        <div class="fq-phone"><div class="fq-phone-in sy-wa-full">
+          <div class="fq-status" aria-hidden="true"><span>{{#if quote_4.time}}{{{ quote_4.time }}}{{/if}}</span><span class="fq-island"></span><span class="fq-sig"><i></i><i></i><i></i><i></i></span></div>
+          <a class="sy-wa-clip" href="{{{ quote_4.file }}}" data-clip="{{{ quote_4.file }}}" data-clip-close="{{{ quote_4.close }}}" aria-label="{{{ quote_4.play_label }}}">
+            <img src="/assets/images/clients/alice-molteni-testimonial.jpg" alt="{{{ quote_4.image_alt }}}" width="720" height="1280" loading="lazy" decoding="async">
+            <span class="sy-wa-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+            <span class="sy-wa-vid-meta" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg>{{{ quote_4.duration }}}</span>
+          </a>
+        </div></div>
+        <figcaption><span class="sy-wa-said">“{{ quote_4.said }}”</span> {{ quote_4.note }}</figcaption>
+      </figure>{{/if}}
       <figure class="sy-wa-phone" aria-label="{{{ quote.by }}}">
         {{#if quote.for}}<p class="sy-wa-for"><span class="sr-only">{{ works.label }}: </span>{{ quote.for }}</p>{{/if}}
         {{#if quote.who}}<p class="sy-wa-about">{{ quote.who }}</p>{{/if}}
@@ -119,27 +133,6 @@
         </div></div>
         <figcaption>{{ quote.note }}</figcaption>
       </figure>
-      {{#if quote_3.by}}<!-- a third client, Alice (owner, 2026-12-10): the video message she sent us, as WhatsApp shows one, with
-           the frame of our subtitled edit where she recommends us. English only (copy section Quote 3). -->
-      <figure class="sy-wa-phone" aria-label="{{{ quote_3.by }}}">
-        {{#if quote_3.for}}<p class="sy-wa-for"><span class="sr-only">{{ works.label }}: </span>{{ quote_3.for }}</p>{{/if}}
-        {{#if quote_3.who}}<p class="sy-wa-about">{{ quote_3.who }}</p>{{/if}}
-        <div class="fq-phone"><div class="fq-phone-in">
-          <div class="fq-status" aria-hidden="true"><span>{{{ quote_3.time }}}</span><span class="fq-island"></span><span class="fq-sig"><i></i><i></i><i></i><i></i></span></div>
-          <div class="sy-wa-head" aria-hidden="true"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="sy-wa-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></span><span class="sy-wa-who"><strong>{{ quote_3.by }}</strong><small>{{ quote_3.channel }}</small></span><svg class="sy-wa-ico" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M6.6 3.5l2.7 3.2-1.8 2.4a12 12 0 0 0 7.4 7.4l2.4-1.8 3.2 2.7-1.6 3a3 3 0 0 1-3.2 1.3A18 18 0 0 1 2.3 8.3 3 3 0 0 1 3.6 5.1z"/></svg></div>
-          <div class="sy-wa-chat">{{#if quote.day}}<span class="wa-day" aria-hidden="true">{{ quote.day }}</span>{{/if}}
-            <div class="sy-wa-msg sy-wa-vid">
-              <img src="/assets/images/clients/alice-recommendation.jpg" alt="{{{ quote_3.image_alt }}}" width="600" height="722" loading="lazy" decoding="async">
-              <span class="sy-wa-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
-              <span class="sy-wa-vid-meta" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg>{{{ quote_3.duration }}}</span>
-              <span class="sy-wa-time" aria-hidden="true">{{{ quote_3.time }}}</span>
-              {{#if quote_3.react}}<span class="wa-react" aria-hidden="true">{{ quote_3.react }}</span>{{/if}}
-            </div>
-          </div>
-          <div class="sy-wa-bar" aria-hidden="true"><span class="sy-wa-input"><svg class="sy-wa-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>{{ quote.placeholder }}<span class="wa-input-end"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7.1"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span></span><span class="sy-wa-mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span></div>
-        </div></div>
-        <figcaption><span class="sy-wa-said">“{{ quote_3.said }}”</span> {{ quote_3.note }}</figcaption>
-      </figure>{{/if}}
       <!-- a second client: a business coach after the first call booked through the Loop (owner, 2026-10-22) -->
       <figure class="sy-wa-phone" aria-label="{{{ quote_2.by }}}">
         {{#if quote_2.for}}<p class="sy-wa-for"><span class="sr-only">{{ works.label }}: </span>{{ quote_2.for }}</p>{{/if}}
@@ -152,6 +145,33 @@
         </div></div>
         <figcaption>{{ quote_2.note }}</figcaption>
       </figure>
+      <!-- 2026-12-20: Alice (copy section Quote 3) is the last phone -->
+      {{#if quote_3.by}}<!-- a third client, Alice (owner, 2026-12-10): the video message she sent us, as WhatsApp shows one, with
+           the frame of our subtitled edit where she recommends us. English only (copy section Quote 3). -->
+      <figure class="sy-wa-phone" aria-label="{{{ quote_3.by }}}">
+        {{#if quote_3.for}}<p class="sy-wa-for"><span class="sr-only">{{ works.label }}: </span>{{ quote_3.for }}</p>{{/if}}
+        {{#if quote_3.who}}<p class="sy-wa-about">{{ quote_3.who }}</p>{{/if}}
+        <div class="fq-phone"><div class="fq-phone-in">
+          <div class="fq-status" aria-hidden="true"><span>{{{ quote_3.time }}}</span><span class="fq-island"></span><span class="fq-sig"><i></i><i></i><i></i><i></i></span></div>
+          <div class="sy-wa-head" aria-hidden="true"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="sy-wa-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4.5 4.5-6 8-6s6.5 1.5 8 6"/></svg></span><span class="sy-wa-who"><strong>{{ quote_3.by }}</strong><small>{{ quote_3.channel }}</small></span><svg class="sy-wa-ico" viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M6.6 3.5l2.7 3.2-1.8 2.4a12 12 0 0 0 7.4 7.4l2.4-1.8 3.2 2.7-1.6 3a3 3 0 0 1-3.2 1.3A18 18 0 0 1 2.3 8.3 3 3 0 0 1 3.6 5.1z"/></svg></div>
+          <div class="sy-wa-chat">{{#if quote.day}}<span class="wa-day" aria-hidden="true">{{ quote.day }}</span>{{/if}}
+            <div class="sy-wa-msg sy-wa-vid">
+              {{#if quote_3.file}}<a class="sy-wa-clip" href="{{{ quote_3.file }}}" data-clip="{{{ quote_3.file }}}" data-clip-close="{{{ quote_3.close }}}" aria-label="{{{ quote_3.play_label }}}">
+                <img src="/assets/images/clients/alice-recommendation.jpg" alt="{{{ quote_3.image_alt }}}" width="600" height="722" loading="lazy" decoding="async">
+                <span class="sy-wa-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+              </a>{{else}}
+              <img src="/assets/images/clients/alice-recommendation.jpg" alt="{{{ quote_3.image_alt }}}" width="600" height="722" loading="lazy" decoding="async">
+              <span class="sy-wa-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+              {{/if}}
+              <span class="sy-wa-vid-meta" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg>{{{ quote_3.duration }}}</span>
+              <span class="sy-wa-time" aria-hidden="true">{{{ quote_3.time }}}</span>
+              {{#if quote_3.react}}<span class="wa-react" aria-hidden="true">{{ quote_3.react }}</span>{{/if}}
+            </div>
+          </div>
+          <div class="sy-wa-bar" aria-hidden="true"><span class="sy-wa-input"><svg class="sy-wa-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/></svg>{{ quote.placeholder }}<span class="wa-input-end"><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7.1"/></svg><svg class="sy-wa-ico" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span></span><span class="sy-wa-mic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></span></div>
+        </div></div>
+        <figcaption><span class="sy-wa-said">“{{ quote_3.said }}”</span> {{ quote_3.note }}</figcaption>
+      </figure>{{/if}}
     </div>
     {{#if quote.instagram_url}}<p class="sy-wa-ig reveal"><a href="{{{ quote.instagram_url }}}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="0.6"/></svg>{{ quote.instagram_text }} <b>{{ quote.instagram_handle }}</b></a></p>{{/if}}
   </section>
@@ -253,7 +273,21 @@
           <div class="sy-part-top"><span class="sy-num" aria-hidden="true">{{ @n }}</span><h3>{{ title }}</h3></div>
           <ul>{{#each items}}<li>{{ this }}</li>{{/each}}</ul>
           {{#if gets}}<p class="sy-part-gets"><b>{{ part.gets_label }}</b> {{ gets }}</p>{{/if}}
-        </li>{{/each}}
+        </li>{{#if @first}}{{#if part.map.title}}
+        <!-- 2026-12-20: what the client holds after week 1, as a flow drawing. In the list right after week 1, so on a phone it
+             comes under that card; on a wide screen it runs under the three cards (system.css, .sy-map). -->
+        <li class="sy-map">
+          <p class="hand sy-map-when">{{ part.map.when }}</p>
+          <h3>{{ part.map.title }}</h3>
+          <ol class="sy-map-flow">
+            {{#each part.map.steps}}<li{{#if later}} class="is-later"{{/if}}>
+              <span class="sy-map-box"><svg class="li" aria-hidden="true"><use href="#li-{{{ icon }}}"/></svg>{{#if icon_b}}<svg class="li" aria-hidden="true"><use href="#li-{{{ icon_b }}}"/></svg>{{/if}}<b>{{ title }}</b></span>
+              {{#if or_title}}<span class="sy-map-or">{{ part.map.or }}</span><span class="sy-map-box"><svg class="li" aria-hidden="true"><use href="#li-{{{ or_icon }}}"/></svg><b>{{ or_title }}</b></span>{{/if}}
+              {{#if text}}<span class="sy-map-text">{{ text }}</span>{{/if}}
+            </li>{{/each}}
+          </ol>
+          <p class="sy-map-note">{{ part.map.note }}</p>
+        </li>{{/if}}{{/if}}{{/each}}
       </ol>
       {{#if part.under}}<p class="sy-part-sum reveal">{{ part.under }}</p>{{/if}}
       <!-- 2026-12-14, Miguel: "I feel like there is very little buttons": on a phone, 10 screens without one between the hero and the price. After the four weeks, the hero's two doors (landing only). -->
@@ -332,6 +366,7 @@
           <li>{{ price.platform }}</li>
           <li>{{ price.ownership }}</li>
           <li><strong>{{ price.not_included_title }}:</strong> {{ price.not_included }}</li>
+          {{#if price.longer_video}}<li>{{ price.longer_video }}{{#if price.longer_video_link}} <a href="#lead" data-lead-open data-topic="The System" data-source="price: other funnels">{{ price.longer_video_link }}</a>{{/if}}</li>{{/if}}
           <li>{{ price.after }}</li>
         </ul>
       </div>

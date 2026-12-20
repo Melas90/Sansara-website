@@ -653,6 +653,46 @@ html.motion .sy-band-box .sy-hero-mq .mq-track { animation-duration: calc(var(--
 .sy-wa-vid-meta { position: absolute; left: 10px; top: 10px; display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: var(--bg); text-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 70%, transparent); }
 .sy-wa-vid-meta svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .sy-wa-phone .sy-wa-vid .sy-wa-time { position: absolute; right: 10px; top: 10px; float: none; margin: 0; font-weight: 600; color: var(--bg); text-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 70%, transparent); }
+/* Four phones (2026-12-20):
+   narrower phones so four fit, and the last one, Alice of Quote 3, a little smaller. With two or three phones nothing changes. */
+@media (min-width: 1280px) {
+  .sy-wa-phones:has(> .sy-wa-phone:nth-child(4)) { gap: 24px; max-width: 1320px; }
+  .sy-wa-phones:has(> .sy-wa-phone:nth-child(4)) .fq-phone { width: 290px; }
+  .sy-quote .sy-wa-phone:nth-child(4) { margin-top: 52px; }
+}
+.sy-wa-phone:nth-child(4) { zoom: 0.88; }
+.sy-wa-phone:nth-child(4) .fq-phone { rotate: 1.2deg; }
+@media (max-width: 1279px) {
+  .sy-wa-phones:has(> .sy-wa-phone:nth-child(4)) { justify-content: flex-start; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 14px 22px 10px; margin-inline: 0; max-width: none; }
+  .sy-wa-phones:has(> .sy-wa-phone:nth-child(4)) .sy-wa-phone { flex: none; scroll-snap-align: center; margin-top: 0; }
+}
+/* a client's clip (Quote 4): the picture in the bubble is a link that plays it large, in a pop-up (sy-clip.js);
+   without the script the link opens the file */
+.sy-wa-clip { position: relative; display: block; border-radius: 8px; }
+.sy-wa-clip:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+/* Alice Molteni's phone (2026-12-20): the clip's whole frame fills the screen, as a video open on a phone, with the phone's
+   status bar over it. The screen takes the frame's own shape, 9:16 (the same 480 px as the others at 290 px wide,
+   taller on a wider phone), so nothing of the frame is cut. Play button and length sit in the frame's empty part,
+   under the subtitle, so they cover nothing. */
+.sy-wa-phone .fq-phone-in.sy-wa-full { position: relative; height: auto; aspect-ratio: 9 / 16; background: var(--ink); }
+/* the phone's edge (same day): the frame of the clip is as
+   dark as the other phones' case, so here the case is brown and the screen keeps a thin lighter rim; the island too */
+.sy-wa-phone .fq-phone:has(.sy-wa-full) { background: var(--brown); }
+.sy-wa-full { outline: 2px solid var(--brown-2); outline-offset: -2px; }
+.sy-wa-full .fq-island { background: var(--brown); }
+.sy-wa-full .fq-status { position: absolute; inset: 0 0 auto 0; z-index: 1; background: none; color: var(--bg); pointer-events: none; }
+.sy-wa-full .fq-sig i { background: var(--bg); }
+.sy-wa-full .sy-wa-clip { flex: 1; min-height: 0; border-radius: 0; }
+.sy-wa-full .sy-wa-clip img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.sy-wa-full .sy-wa-clip:focus-visible { outline-offset: -4px; }
+.sy-wa-full .sy-wa-play { top: auto; bottom: 26px; width: 56px; height: 56px; margin: 0 0 0 -28px; background: var(--orange); }
+.sy-wa-full .sy-wa-play svg { width: 26px; height: 26px; }
+.sy-wa-full .sy-wa-vid-meta { left: 18px; top: auto; bottom: 44px; font-size: 13px; }
+.sy-clip { padding: 0; border: 0; background: transparent; max-width: none; max-height: none; overflow: visible; }
+.sy-clip::backdrop { background: color-mix(in srgb, var(--ink) 84%, transparent); }
+.sy-clip video { display: block; height: min(88vh, 900px); max-width: 94vw; aspect-ratio: 9 / 16; border-radius: var(--radius-card-sm); background: var(--ink); }
+.sy-clip-close { position: absolute; top: 10px; right: 10px; width: var(--target); height: var(--target); display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; font-size: 26px; line-height: 1; color: var(--bg); background: color-mix(in srgb, var(--ink) 70%, transparent); cursor: pointer; }
+.sy-clip-close:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
 @media (max-width: 1100px) {
   .sy-wa-phones { justify-content: flex-start; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 14px 22px 10px; margin-inline: 0; max-width: none; }
   .sy-wa-phone { flex: none; scroll-snap-align: center; }
@@ -713,6 +753,32 @@ html.motion .sy-band-box .sy-hero-mq .mq-track { animation-duration: calc(var(--
   font-size: 16px; line-height: 1.5; font-weight: 600; color: var(--ink); text-wrap: pretty; }
 .sy-part-gets b { font-family: var(--font-hand); font-size: 24px; font-weight: 700; line-height: 1; color: var(--orange-dk); }
 @media (max-width: 600px) { .sy-part-gets { --pad-x: 20px; --pad-b: 22px; } }
+/* the funnel as a flow drawing, what she holds after week 1 (Miguel, 2026-12-20): one panel under the three cards; on a
+   phone right under the first, the steps one below the other. The dashed box is a step that comes later. */
+.sy-map { grid-column: 1 / -1; order: 1; margin-top: 20px; padding: 28px 26px; border-radius: 22px; background: var(--white); display: grid; gap: 8px; }
+.sy-map-when { margin: 0; font-size: 26px; line-height: 1; color: var(--orange-dk); }
+.sy-part .sy-map h3 { margin: 0; font-family: var(--font-sans); font-weight: 800; font-size: 21px; line-height: 1.25; letter-spacing: 0; color: var(--ink); }
+.sy-map-note { margin: 0; font-size: 15px; line-height: 1.5; color: var(--brown-2-text); }
+.sy-map-flow { --gap: 34px; list-style: none; margin: 14px 0 10px; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); align-items: center; }
+.sy-map-flow > li { position: relative; display: grid; gap: 8px; justify-items: center; text-align: center; }
+.sy-map-box { width: 100%; min-height: 112px; padding: 14px 8px; display: flex; flex-wrap: wrap; align-content: center; align-items: center; justify-content: center; gap: 8px 10px; border: 1.5px solid var(--ink); border-radius: 16px; background: var(--bg); }
+.sy-map-box .li { width: 44px; height: 44px; }
+.sy-map-box b { flex-basis: 100%; font-weight: 700; font-size: 16px; line-height: 1.25; color: var(--ink); }
+.sy-map-text { font-size: 14px; line-height: 1.4; color: var(--brown); text-wrap: balance; }
+.sy-map-or { font-size: 14px; line-height: 1; font-weight: 600; color: var(--brown-2-text); }
+.sy-map-flow .is-later .sy-map-box { border-style: dashed; border-color: var(--brown-2); background: none; }
+/* the arrow to the next step, in the gap */
+.sy-map-flow > li + li::before { content: ''; position: absolute; left: calc(-1 * var(--gap) + 7px); top: 50%; width: calc(var(--gap) - 14px); height: 12px; margin-top: -6px; background: var(--orange); clip-path: polygon(0 42%, 62% 42%, 62% 0, 100% 50%, 62% 100%, 62% 58%, 0 58%); }
+@media (min-width: 981px) and (max-width: 1279px) { .sy-map-box .li { width: 36px; height: 36px; } }
+@media (max-width: 980px) {
+  .sy-map { order: 0; padding: 22px 20px; }
+  .sy-part .sy-map + .sy-card { margin-top: 20px; }
+  .sy-map-flow { --gap: 30px; grid-template-columns: minmax(0, 1fr); }
+  .sy-map-box { min-height: 0; justify-content: flex-start; padding: 12px 16px; }
+  .sy-map-box b { flex: 1; text-align: left; }
+  .sy-map-box .li { width: 36px; height: 36px; }
+  .sy-map-flow > li + li::before { left: 50%; top: calc(-0.5 * var(--gap)); width: 20px; margin: -6px 0 0 -10px; rotate: 90deg; }
+}
 .sy-part-sum { margin: 0; text-align: center; font-size: 19px; line-height: 1.5; font-weight: 600; color: var(--ink); }
 /* the orange half of the headline starts on its own line; it stays inline, so the pen follows each line of it on a phone */
 .sy-part-band h2 em::before { content: '\A'; white-space: pre; }
