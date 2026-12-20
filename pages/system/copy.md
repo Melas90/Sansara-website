@@ -749,7 +749,7 @@ steps:
   text: One offer, one page
 - icon: video
   title: Your video
-  text: A VSL of up to 3 minutes
+  text: A video of up to 1 minute
 - icon: book
   title: Book a call
   or_icon: pay
@@ -762,8 +762,9 @@ steps:
   text: Later, as a separate step
   later: yes
 
-<!-- 2026-12-20, the scope: one funnel, not a choice of funnels; a video of up to 3 minutes is in the price (we draft the
-     script, the client records, we edit); longer formats are quoted separately (Price, `longer_video`). -->
+<!-- 2026-12-20, the scope: one funnel, not a choice of funnels; a video of up to 1 minute is in the price (we draft the
+     script, the client records, we edit); longer formats are quoted separately (Price, `longer_video`). Was up to 3
+     minutes earlier the same day. -->
 ### steps
 
 - title: Tell us about your business
@@ -786,7 +787,7 @@ steps:
   - "**The key decisions come before the build:** your offer, the funnel, and the path a client takes from first click to booking"
   - "**You fill in your page with us:** one question and one example for every spot, only what you know best"
   - "**We write the copy** from what you fill in. You never start from a blank page"
-  - "**Your video, up to 3 minutes:** we draft the script, you record it, we edit it"
+  - "**Your video, up to 1 minute:** we draft the script, you record it, we edit it"
   - "**Then we build it:** the funnel, the pages and every step in between"
   gets: Your funnel, built: the pages with your copy, your video, the booking or checkout, and every step in between.
 - title: Test it, say yes, go live
@@ -805,8 +806,9 @@ steps:
 
 <!-- 2026-10-26 (owner): the first package, in her words. Price as given; VAT not stated. -->
 name: Sansara Loop Starter
-<!-- 2026-12-20: in US dollars, with the video of up to 3 minutes in it. Was: €2,500. The Spanish copy (parked) keeps 2.500 €. -->
-price: $3,150
+<!-- 2026-12-20: in US dollars, with the video of up to 1 minute in it (the same scope as the VSL's "from 2,500 euros").
+     Earlier the same day: $3,150 with a video of up to 3 minutes; before that €2,500. The Spanish copy (parked) keeps 2.500 €. -->
+price: $2,800
 lead: The base your clients find, trust and say yes to. Works with whatever brings people to you: Instagram, your list, referrals or ads.
 included_title: Included
 <!-- 2026-10-26 (owner): "something in the offer, like there are many things we can do, just ask, and a flexible payment
@@ -882,6 +884,7 @@ after: **After the Starter:** ads, follow-up and automations, once your funnel c
 <!-- 2026-12-20: out: the 5 offer graphics, photo selection and retouch, the launch kit, the DM replies. In: the video,
      tracking, and the tickets with their five hours in total. -->
 <!-- 2026-12-20: the page copy line was "The copy structure for your page"; the weeks say "We write the copy". -->
+<!-- 2026-12-20 (later): out: "Testimonials collected and written up. If you don't have any yet, that's okay too". -->
 ### groups
 
 - label: Strategy and offer
@@ -897,8 +900,7 @@ after: **After the Starter:** ads, follow-up and automations, once your funnel c
   icon: pen
   items:
   - "Your page copy: you fill in the details, we write it"
-  - Testimonials collected and written up. If you don't have any yet, that's okay too
-  - "One video of up to 3 minutes: we draft the script, you record it, we edit it"
+  - "One video of up to 1 minute: we draft the script, you record it, we edit it"
 - label: Page and funnel
   icon: page
   items:

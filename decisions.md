@@ -1136,3 +1136,8 @@ leave your details, same-day reply (2026-11-10)".
 - 2026-12-20, Miguel, the client messages: Alice Molteni is added with her clip (copy section Quote 4), full screen in
   the first phone; Alice (Quote 3) is the last phone and her picture plays her clip too. Both play in a pop-up
   (`sy-clip.js`, new), fetched only on a tap. Four phones fit in one row from 1280 px; below that, the row you swipe.
+- 2026-12-20, later, Miguel: back to the first price, **$2,800** (the €2,500 the VSL says, "from 2,500 euros", in US
+  dollars), with **a video of up to 1 minute** (we draft the script, the client records, we edit). The VSL stays as it
+  is, so the page follows it. $3,150 was that price plus two more minutes of video. The drawing says "A video of up to
+  1 minute", not a VSL. Out of the list: "Testimonials collected and written up". Kept: two rounds of changes, five
+  support tickets (up to five hours). A longer video stays in the `longer_video` line, quoted separately.
