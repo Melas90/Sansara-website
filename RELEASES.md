@@ -9,6 +9,23 @@ how it was checked, and what is still open. Newest first. The deploy procedure i
 Nothing waits on `develop`. Still open from the backlog: privacy policy and legal notice, cookie consent for the
 Pixel (and for Calendly and YouTube on /client-loop/).
 
+## 2026-12-20
+
+Outside the calendar, on Miguel's go ("Can you do the deploy now?"). From `feature/hero-button-band` (`7dbce36`). The why
+is in `decisions.md` (2026-12-20).
+
+- **Live:** https://sansara-media.com/loop-starter/ and /system/ (shared copy), Netlify deploy
+  `6b27d29925e809123bcf4c7b` (Netlify's build of `main`). **Code:** `main` = `2e0ac0a`, tag `release-2026-12-20`.
+- **The offer:** one funnel with a video of up to 3 minutes, from $3,150 (was €2,500). Other funnels, longer videos and
+  webinars are one line under the lists, with a link to the form (source "price: other funnels").
+- **New:** the drawing of an example funnel after week 1; Alice Molteni as a client message; her clip and Alice's play in
+  a pop-up (`sy-clip.js`; 3.8 and 4.7 MB, fetched only on a tap); the AI answer; "Why is it called the Loop Starter?".
+- **Checked before:** `npm run verify`; production build from a clean worktree, no `/lab/`, `/consulting/monthly/` or
+  `/pocket/`; 13 pages at 1366 and 390 px (errors, images, sideways scroll); the form with its POST intercepted.
+- **Checked after:** the pages answer, the internal ones are 404, /client-loop/ forwards with its ad tags; price, drawing
+  and clips on both pages; the form on the live page with its POST intercepted (its code did not change, so no test lead).
+- **Open:** the Spanish page keeps 2.500 € (parked, on purpose); the Loop Starter ads still say "From €2,500".
+
 ## 2026-12-14, fifth upload
 
 Miguel: "We need to have the same exact same name everywhere… landing page, VSL, domain", then "Please upload." From
