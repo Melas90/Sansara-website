@@ -9,6 +9,20 @@ how it was checked, and what is still open. Newest first. The deploy procedure i
 Nothing waits on `develop`. Still open from the backlog: privacy policy and legal notice, cookie consent for the
 Pixel (and for Calendly and YouTube on /client-loop/).
 
+## 2026-12-21
+
+A fix to the day before's release, on Miguel's go ("Publish this in dollars"). The why is in `decisions.md`
+(2026-12-20, later).
+
+- **Live:** https://sansara-media.com/loop-starter/ and /system/, Netlify deploy `6b292599986c24f7a6c084a0` (Netlify's
+  build of `main`). **Code:** `main` = `a3c5473`, tag `release-2026-12-21`.
+- **Changed:** from $2,800 (was $3,150), the same price as the VSL's "from 2,500 euros"; the video is up to 1 minute (was
+  3), and the drawing calls it a video, not a VSL; "Testimonials collected and written up" is out of the included list.
+- **Checked before:** `npm run verify`; production build from a clean worktree of `develop` (15 pages, no `/lab/`,
+  `/consulting/monthly/` or `/pocket/`); the price card, the drawing and the included list at 1440 and 390 px.
+- **Checked after:** the new words on both pages and none of the old; the other pages answer, the internal ones are 404,
+  /client-loop/ forwards with its ad tags; the Spanish page unchanged. Only the copy changed, so no new form test.
+
 ## 2026-12-20
 
 Outside the calendar, on Miguel's go ("Can you do the deploy now?"). From `feature/hero-button-band` (`7dbce36`). The why
