@@ -8,6 +8,27 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# One address per page (2026-12-25): Netlify's own host served a full copy of the site (200), which search engines see as
+# a duplicate. It now forwards to the domain, keeping the path and query string.
+[[redirects]]
+  from = "https://sansara-website-v2.netlify.app/*"
+  to = "https://sansara-media.com/:splat"
+  status = 301
+  force = true
+
+# The file name of a page is not an address: /index.html and /system/index.html answered 200 as copies (2026-12-25).
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/*/index.html"
+  to = "/:splat/"
+  status = 301
+  force = true
+
 # Ad address: loop.sansara-media.com opens straight on the Client Loop landing.
 # Netlify passes the query string along, so utm_* and fbclid from the ad reach the page.
 [[redirects]]

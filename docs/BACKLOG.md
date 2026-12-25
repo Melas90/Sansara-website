@@ -87,6 +87,20 @@ them); this file says why they matter and who has to act. Done items move to `RE
       HTTPS certificate does not cover it: browsers show a security warning), and redirect `business.sansara-media.com`
       (an old page whose booking buttons point to a placeholder link).
 
+## 5b. Search (from the SEO audit, `agencia/marketing/seo/SEO-PLAN-2026-12-24.md`)
+
+- [x] robots.txt, sitemap.xml, a canonical on every page, Organization and founder data, the netlify.app host
+      forwarding to the domain (release 2026-12-25).
+- [ ] **Search Console and Bing Webmaster Tools** verified by the owner (DNS record in Netlify DNS), sitemap submitted,
+      indexing of `/` requested; IndexNow ping after each release.
+- [ ] **Decide the Loop Starter address**: `/loop-starter/` is `noindex` with a canonical to `/system/` (one body, two
+      pages, 2026-10-10), so the name is not in Google. Keep, or make it the one indexable page.
+- [ ] **Titles and descriptions with the audience word** (A/B per page in the plan, the owner's wording), `og:locale`,
+      description lengths; a Service block with the price once a price is on an indexable page.
+- [ ] **The parked Spanish page**: stays indexable with hreflang, or `noindex` until the Spanish site returns (ask).
+- [ ] Smaller items from the plan: `defer` on the Pixel script, a branded 404 page, `favicon.ico`, AVIF/WebP pictures
+      with sizes, headings that are tags (`h3` "Free") as paragraphs, IndexNow key file.
+
 ## 6. Spanish version
 
 - [ ] **Translate the site into native Spanish** (Spain, "tú"). About 9,200 words across the 11 live

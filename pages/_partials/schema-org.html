@@ -1,0 +1,19 @@
+<!-- Organization data for search engines and AI assistants (2026-12-25). Only facts that are visible on the site: name,
+     address of the site, logo, the Instagram account and the two founders by first name. No mailbox: none is shown on the
+     site. No description: the Spanish page shares this partial and the words would be English. A JSON-LD block is data,
+     not a script, so the CSP's script-src does not apply to it. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "{{{ site.url }}}/#organization",
+  "name": "{{{ site.name }}}",
+  "url": "{{{ site.url }}}/",
+  "logo": "{{{ site.url }}}/assets/images/logo-sansara-media.png",
+  "sameAs": ["https://www.instagram.com/sansaramedia/"],
+  "founder": [
+    { "@type": "Person", "name": "Miguel" },
+    { "@type": "Person", "name": "Christiane" }
+  ]
+}
+</script>

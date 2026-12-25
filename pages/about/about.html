@@ -6,6 +6,23 @@
   <link rel="stylesheet" href="/assets/home.css">
   <link rel="stylesheet" href="/assets/about.css">
   <script src="/assets/home.js" defer></script>
+  <!-- The two founders as Person data for search engines and AI assistants (2026-12-25): the names and bios of the
+       People section, nothing else. Data block, not a script, so the CSP does not apply. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {{#each people.list}}{
+        "@type": "Person",
+        "name": "{{{{ name }}}}",
+        "description": "{{{{ bio }}}}",
+        "worksFor": { "@id": "{{{ site.url }}}/#organization" },
+        "url": "{{{ site.url }}}/about/"
+      }{{#if @last}}{{else}},{{/if}}
+      {{/each}}
+    ]
+  }
+  </script>
 </head>
 <body class="c ph ph-3">
   <!-- About: same language as the home (photo-led Cris direction). Copy from the Astro site's About page, waiting for approval. -->
