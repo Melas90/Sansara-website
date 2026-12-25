@@ -10,6 +10,20 @@ Nothing waits on `develop`. From the SEO plan (`agencia/marketing/seo/SEO-PLAN-2
 word: the Loop Starter address, titles and descriptions with the audience word, the parked Spanish page. Still open from
 the backlog: privacy policy and legal notice, cookie consent for the Pixel (and for Calendly and YouTube on the landing).
 
+## 2026-12-25, hotfix (Search Console verification)
+
+Same day, a second push to `main`, on the owner's word ("la 3": verify Search Console through the site because the
+all-inkl KAS password was not at hand). From `fix/search-console-verification` (`03bf712`), merged into `develop`.
+
+- **Live:** every page carries `<meta name="google-site-verification" …>`; Netlify deploy `6b2e4e13ef12ceb87d3e1283`.
+  **Code:** `main` = `88a08e8`, tag `release-2026-12-25-hotfix`.
+- **Changed:** one line in `pages/_partials/head.html`. Nothing a visitor sees.
+- **Checked:** `npm run verify` ok; the tag on `/` and `/system/` live; the owner verified the URL-prefix property
+  `https://sansara-media.com/` in Search Console right after (API lists it as `siteOwner`).
+- **Open:** the Domain property (`sc-domain:sansara-media.com`) stays unverified until the DNS TXT is added at
+  all-inkl; keep the meta tag forever (removing it un-verifies). An old `wp-sitemap.xml` (2024) in the property is
+  to be removed by the owner; `sitemap.xml` submitted.
+
 ## 2026-12-25
 
 Outside the calendar, the third of December, on the owner's word ("deliver and implement what you already have in the
