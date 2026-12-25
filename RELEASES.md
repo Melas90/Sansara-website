@@ -6,8 +6,31 @@ how it was checked, and what is still open. Newest first. The deploy procedure i
 
 ## Next release (planned 2027-01-15)
 
-Nothing waits on `develop`. Still open from the backlog: privacy policy and legal notice, cookie consent for the
-Pixel (and for Calendly and YouTube on /client-loop/).
+Nothing waits on `develop`. From the SEO plan (`agencia/marketing/seo/SEO-PLAN-2026-12-24.md`), pending the owner's
+word: the Loop Starter address, titles and descriptions with the audience word, the parked Spanish page. Still open from
+the backlog: privacy policy and legal notice, cookie consent for the Pixel (and for Calendly and YouTube on the landing).
+
+## 2026-12-25
+
+Outside the calendar, the third of December, on the owner's word ("deliver and implement what you already have in the
+website, make a release now"). From `feature/seo-technical` (`1abdb34`). The why is in `decisions.md` (2026-12-25).
+
+- **Live:** https://sansara-media.com/robots.txt, /sitemap.xml and every page, Netlify deploy `6b2dbb941b9cdb527452856c`
+  (Netlify's build of `main`). **Code:** `main` = `057d408`, tag `release-2026-12-25`.
+- **Changed:** nothing a visitor sees. `robots.txt`; `sitemap.xml` written by the build (seven pages: `/`, `/about/`,
+  `/consulting/`, `/content/`, `/services/`, `/system/`, `/es/sistema/`); a canonical on every page (the ads landing
+  keeps its canonical to `/system/`, now absolute); Organization data on every page and the two founders as Person data
+  on `/about/`; `npm run verify` checks all of it; `sansara-website-v2.netlify.app` and the `index.html` file names
+  forward to the one address.
+- **Checked before:** `npm run verify` with the new checks; production build from a clean worktree (15 pages, no
+  `/lab/`, no `/pocket/`); eight pages at 1366 and 390 px in headless Edge: no console errors, no failed requests, no
+  sideways scroll, structured data parses; two independent reviews (code, SEO), their fixes applied (no mailbox in the
+  schema, JSON-safe values, canonical read in any attribute order).
+- **Checked after:** robots and sitemap answer 200 with the right content; canonicals and structured data on the live
+  pages; the netlify.app host, `/index.html` and `/system/index.html` answer 301; `/lab/` and `/pocket/` 404;
+  `/client-loop/` forwards with its query string; all pages 200. The form's code did not change, so no test lead.
+- **Open:** Search Console and Bing Webmaster Tools are not verified yet (owner); the sitemap is submitted after that.
+  `/loop-starter/` is still `noindex` with a canonical to `/system/` (owner's decision pending). No 404 page of our own.
 
 ## 2026-12-21
 
