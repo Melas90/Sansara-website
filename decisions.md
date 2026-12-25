@@ -1141,3 +1141,17 @@ leave your details, same-day reply (2026-11-10)".
   is, so the page follows it. $3,150 was that price plus two more minutes of video. The drawing says "A video of up to
   1 minute", not a VSL. Out of the list: "Testimonials collected and written up". Kept: two rounds of changes, five
   support tickets (up to five hours). A longer video stays in the `longer_video` line, quoted separately.
+- 2026-12-25, the owner ("deliver and implement what you already have in the website, make a release now"), from the
+  SEO audit of 2026-12-24 (`agencia/marketing/seo/SEO-PLAN-2026-12-24.md`): the technical pack that changes no word and
+  no design. `public/robots.txt` (allow all, names the sitemap); `sitemap.xml` written by the build from the indexable
+  pages (not the 404, the lab, a `noindex` page or a page whose canonical is another page; no `lastmod`); every page
+  names its one address with a canonical (the build adds it where a page has none; the ads landing keeps its canonical
+  to `/system/`, the Spanish page its own); Organization data on every page (`_partials/schema-org.html`: name, URL,
+  logo, the public mailbox, the Instagram account, the two founders by first name) and the two founders as Person data
+  on `/about/`, from the About copy; `npm run verify` now fails on a page without exactly one canonical, on structured
+  data that is not valid JSON, and on a sitemap that lists a page it should not; Netlify's own host
+  (`sansara-website-v2.netlify.app`, which served a full copy of the site) forwards to the domain. **Left for the
+  owner:** whether `/loop-starter/` stays `noindex` with its canonical to `/system/` (decision of 2026-10-10: one body,
+  two pages; it means the name "Loop Starter" is not in Google) or becomes the one indexable page; whether the parked
+  Spanish page stays indexable; titles and descriptions with the audience word (A/B in the plan, her wording); a
+  Service block with the price once a price is on an indexable page. Third deploy of December, on the owner's word.

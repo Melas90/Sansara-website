@@ -9,6 +9,7 @@
  *   <!-- @include _partials/header.html --> inline another file (recursive)
  *   {{ hero.headline }}                   a value from copy.md (inline markdown rendered)
  *   {{{ hero.headline }}}                 the same, as plain text (for attributes, <title>)
+ *   {{{{ hero.headline }}}}               the same, escaped for a JSON string (structured data), no HTML entities
  *   {{#each what_we_do.offers}} … {{name}} … {{@index}} … {{/each}}  (also @number "01", @n "1", @first, @last)
  *   {{#if founders.people}} … {{else}} … {{/if}}
  *   {{ shared.nav.system }}               values from pages/_partials/copy.md
@@ -147,12 +148,13 @@ export function inline(value) {
     .replace(/(^|[\s(])'/g, '$1‘').replace(/'/g, '’');
 }
 
-const plain = (value) => {
+const stripMarkdown = (value) => {
   if (value == null) return '';
   const s = String(value);
   if (/^PENDING/.test(s)) return 'Pending';
-  return escapeHtml(s.replace(/\*\*?(.+?)\*\*?/g, '$1').replace(/\[(.+?)\]\(.+?\)/g, '$1'));
+  return s.replace(/\*\*?(.+?)\*\*?/g, '$1').replace(/\[(.+?)\]\(.+?\)/g, '$1');
 };
+const plain = (value) => escapeHtml(stripMarkdown(value));
 
 /* ---------- templates ---------- */
 
@@ -225,6 +227,13 @@ export function render(tpl, scope, file) {
     const truthy = Array.isArray(v) ? v.length > 0 : Boolean(v) && !/^PENDING/.test(String(v));
     tpl = block.before + render(truthy ? yes : no, scope, file) + block.after;
   }
+  // {{{{ }}}} first: a JSON string value, markdown stripped, escaped for JSON and not for HTML (a <script> element
+  // does not decode entities, so &amp; would reach the reader as text).
+  tpl = tpl.replace(/{{{{\s*([^}]+?)\s*}}}}/g, (_, expr) => {
+    const v = lookup(scope, expr);
+    if (v === undefined) warn(file, expr);
+    return JSON.stringify(stripMarkdown(v)).slice(1, -1);
+  });
   tpl = tpl.replace(/{{{\s*([^}]+?)\s*}}}/g, (_, expr) => {
     const v = lookup(scope, expr);
     if (v === undefined) warn(file, expr);
@@ -295,6 +304,7 @@ export async function build() {
   }
 
   const written = [];
+  const sitemap = [];
   for (const lang of site.languages) {
     const shared = (await readCopy(path.join(PAGES, '_partials'), lang)) ?? {};
     for (const p of pages) {
@@ -318,15 +328,30 @@ export async function build() {
       const year = new Date().getFullYear();
       const scope = [{ site: { ...site, year }, page: { route: prefix + route, lang, name: p.name }, shared, ...copy }];
       html = render(html, scope, p.file);
+      // Every page names its one address (2026-12-25): a page that sets its own canonical keeps it (the ads landing
+      // points at /system/, the Spanish page at itself); the rest get their own route. The 404 page has no address of its own.
+      if (!route.endsWith('.html') && !/rel="canonical"/.test(html)) {
+        html = html.replace('</head>', `<link rel="canonical" href="${site.url}${prefix + route}">\n</head>`);
+      }
       const out = route.endsWith('.html')
         ? path.join(DIST, prefix, route)
         : path.join(DIST, prefix, route, 'index.html');
       await fs.mkdir(path.dirname(out), { recursive: true });
       await fs.writeFile(out, html);
       written.push(prefix + route);
+      // sitemap.xml lists the pages search engines may index: not the 404 page, not the lab, and not a page that says
+      // noindex or whose canonical is another page (2026-12-25). No lastmod: a date that moves without a change is noise.
+      const canonical = html.match(/<link[^>]*rel="canonical"[^>]*>/)?.[0]?.match(/href="([^"]+)"/)?.[1];
+      const indexable = !/name="robots" content="[^"]*noindex/.test(html)
+        && !route.endsWith('.html') && !route.startsWith('/lab/')
+        && canonical === `${site.url}${prefix + route}`;
+      if (indexable) sitemap.push(`${site.url}${prefix + route}`);
     }
   }
-  return { written, warnings: [...warnings] };
+  const xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...sitemap.sort().map((u) => `  <url><loc>${u.replace(/&/g, '&amp;')}</loc></url>`), '</urlset>', ''].join('\n');
+  await fs.writeFile(path.join(DIST, 'sitemap.xml'), xml);
+  return { written, sitemap, warnings: [...warnings] };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {

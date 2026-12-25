@@ -69,7 +69,48 @@ for (const f of files.filter((f) => f.endsWith('.html'))) {
 }
 if (planned.size) console.log('note  links to routes not built yet: ' + [...planned].sort().join(', '));
 
-// 3. pending markers
+// 3. one canonical per page, robots.txt and a sitemap that lists only indexable pages (2026-12-25)
+for (const f of files.filter((f) => f.endsWith('.html'))) {
+  const html = await fs.readFile(f, 'utf8');
+  const rel = '/' + path.relative(DIST, f).split(path.sep).join('/');
+  const n = (html.match(/rel="canonical"/g) ?? []).length;
+  const expected = rel.endsWith('index.html') ? 1 : 0; // a page has one; a bare .html route (the 404) none
+  if (n !== expected) fail(`${rel}: ${n} canonical links, expected ${expected}`);
+  const ld = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g) ?? [];
+  for (const block of ld) {
+    const body = block.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, '');
+    try { JSON.parse(body); } catch (e) { fail(`${rel}: structured data is not valid JSON (${e.message})`); }
+    if (/[<>]|&(amp|lt|gt|quot);/.test(body)) fail(`${rel}: structured data contains HTML or entities, use {{{{ }}}} for its values`);
+  }
+}
+const canonicalOf = (html) => html.match(/<link[^>]*rel="canonical"[^>]*>/)?.[0]?.match(/href="([^"]+)"/)?.[1];
+if (!exists.has('/robots.txt')) fail('robots.txt missing from dist');
+if (!exists.has('/sitemap.xml')) fail('sitemap.xml missing from dist');
+else {
+  const xml = await fs.readFile(path.join(DIST, 'sitemap.xml'), 'utf8');
+  const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (!urls.length) fail('sitemap.xml lists no pages');
+  for (const u of urls) {
+    const route = u.replace(site.url, '');
+    const file = path.join(DIST, route, 'index.html');
+    let html = '';
+    try { html = await fs.readFile(file, 'utf8'); } catch { fail(`sitemap lists ${route} but it is not built`); continue; }
+    if (/name="robots" content="[^"]*noindex/.test(html)) fail(`sitemap lists ${route} which says noindex`);
+    if (canonicalOf(html) !== u) fail(`sitemap lists ${route} whose canonical is another page`);
+    if (route.startsWith('/lab/')) fail(`sitemap lists the lab: ${route}`);
+  }
+  // and the other way round: every indexable page is listed
+  for (const f of files.filter((f) => f.endsWith('index.html'))) {
+    const html = await fs.readFile(f, 'utf8');
+    const route = '/' + path.relative(DIST, path.dirname(f)).split(path.sep).join('/').replace(/^\.$/, '').replace(/^\/+/, '');
+    const url = site.url + (route === '/' ? '/' : route.replace(/\/?$/, '/'));
+    const indexable = !/name="robots" content="[^"]*noindex/.test(html) && !route.startsWith('/lab') && canonicalOf(html) === url;
+    if (indexable && !urls.includes(url)) fail(`${url} is indexable but missing from the sitemap`);
+  }
+  console.log('note  sitemap: ' + urls.map((u) => u.replace(site.url, '')).join(', '));
+}
+
+// 4. pending markers
 const pending = new Map();
 for (const f of files.filter((f) => f.endsWith('.html'))) {
   const html = await fs.readFile(f, 'utf8');

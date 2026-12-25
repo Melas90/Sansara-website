@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sansara-media.com/sitemap.xml
